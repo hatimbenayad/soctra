@@ -1,0 +1,166 @@
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+
+class SoctraError(Exception):
+    """Base plain-language exception for all Soctra errors."""
+
+
+class ConfigError(SoctraError):
+    """Raised when configuration is invalid or unreadable."""
+
+
+class UnsupportedURLError(SoctraError):
+    """Raised when a URL is not a supported video link."""
+
+
+class PrivateVideoError(SoctraError):
+    """Raised when a video belongs to a private account or is restricted."""
+
+
+class VideoNotFoundError(SoctraError):
+    """Raised when a video is deleted, removed, or unavailable."""
+
+
+class CookiesRequiredError(SoctraError):
+    """Raised when a public video requires cookies/authentication to access."""
+
+
+class NoSpeechError(SoctraError):
+    """Raised when a video contains no audio or no detectable speech."""
+
+
+class NetworkError(SoctraError):
+    """Raised when a network or connection failure occurs."""
+
+
+class ToolMissingError(SoctraError):
+    """Raised when an external dependency (yt-dlp, ffmpeg, faster-whisper) is missing."""
+
+
+VALID_MODEL_SIZES: frozenset[str] = frozenset(
+    {
+        "tiny",
+        "tiny.en",
+        "base",
+        "base.en",
+        "small",
+        "small.en",
+        "medium",
+        "medium.en",
+        "large-v1",
+        "large-v2",
+        "large-v3",
+        "turbo",
+        "distil-large-v2",
+        "distil-large-v3",
+        "distil-medium.en",
+        "distil-small.en",
+    }
+)
+
+
+@dataclass
+class SoctraConfig:
+    """Runtime configuration for Soctra."""
+
+    model_size: str = "small"
+    device: str = "cpu"
+    compute_type: str = "int8"
+    language: str | None = None
+    vad_filter: bool = True
+    cookies_file: Path | None = None
+    cache_dir: Path = field(default_factory=lambda: Path(".soctra_cache"))
+    output_dir: Path = field(default_factory=lambda: Path("output"))
+    temp_dir: Path = field(default_factory=lambda: Path(".soctra_tmp"))
+    keep_audio: bool = False
+    check_ytdlp_updates: bool = True
+
+
+@dataclass(frozen=True)
+class VideoRef:
+    """Normalized reference to a supported social media video."""
+
+    platform: str
+    video_id: str
+    url: str
+
+
+@dataclass(frozen=True)
+class Segment:
+    """A single timestamped transcript segment."""
+
+    start: float
+    end: float
+    text: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"start": round(self.start, 3), "end": round(self.end, 3), "text": self.text}
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> Segment:
+        return cls(
+            start=float(data["start"]),
+            end=float(data["end"]),
+            text=str(data["text"]),
+        )
+
+
+@dataclass
+class TranscriptResult:
+    """Complete transcript output for a single video."""
+
+    video: VideoRef
+    language: str
+    source: str  # "captions" or "whisper"
+    segments: list[Segment]
+    text: str
+    cached: bool = False
+    output_files: dict[str, Path] = field(default_factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "platform": self.video.platform,
+            "video_id": self.video.video_id,
+            "url": self.video.url,
+            "language": self.language,
+            "source": self.source,
+            "text": self.text,
+            "segments": [s.to_dict() for s in self.segments],
+            "output_files": {k: str(v) for k, v in self.output_files.items()},
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> TranscriptResult:
+        video = VideoRef(
+            platform=str(data["platform"]),
+            video_id=str(data["video_id"]),
+            url=str(data["url"]),
+        )
+        segments = [Segment.from_dict(s) for s in data.get("segments", [])]
+        output_files = {str(k): Path(v) for k, v in data.get("output_files", {}).items()}
+        return cls(
+            video=video,
+            language=str(data["language"]),
+            source=str(data["source"]),
+            segments=segments,
+            text=str(data["text"]),
+            cached=bool(data.get("cached", False)),
+            output_files=output_files,
+        )
+
+
+@dataclass
+class JobStatus:
+    """Status snapshot for a queued or running transcription job."""
+
+    job_id: str
+    url: str
+    state: str  # queued, fetching_captions, downloading, transcribing, exporting, cached, done, failed
+    progress: float = 0.0
+    message: str = ""
+    result: TranscriptResult | None = None
+    error: str | None = None
