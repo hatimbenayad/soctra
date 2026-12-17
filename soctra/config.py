@@ -1,0 +1,70 @@
+from __future__ import annotations
+
+import tomllib
+from pathlib import Path
+from typing import Any
+
+from soctra.models import VALID_MODEL_SIZES, ConfigError, SoctraConfig
+
+_PATH_FIELDS = ("cookies_file", "cache_dir", "output_dir", "temp_dir")
+
+
+def load_config(
+    config_path: Path | str | None = None,
+    overrides: dict[str, Any] | None = None,
+) -> SoctraConfig:
+    """Load SoctraConfig from a TOML file (default: ./soctra.toml if present) and apply overrides."""
+    raw: dict[str, Any] = {}
+
+    resolved_path: Path | None = None
+    if config_path is not None:
+        resolved_path = Path(config_path)
+        if not resolved_path.is_file():
+            raise ConfigError(f"Config file not found: {resolved_path}")
+    else:
+        default_path = Path("soctra.toml")
+        if default_path.is_file():
+            resolved_path = default_path
+
+    if resolved_path is not None:
+        try:
+            with resolved_path.open("rb") as f:
+                raw = tomllib.load(f)
+        except tomllib.TOMLDecodeError as exc:
+            raise ConfigError(f"Invalid TOML in {resolved_path}: {exc}") from exc
+        except OSError as exc:
+            raise ConfigError(f"Could not read config file {resolved_path}: {exc}") from exc
+
+    if overrides:
+        for key, value in overrides.items():
+            if value is not None:
+                raw[key] = value
+
+    cfg = SoctraConfig()
+    valid_fields = set(SoctraConfig.__dataclass_fields__.keys())
+    for key, value in raw.items():
+        if key not in valid_fields:
+            raise ConfigError(f"Unknown config option '{key}' in {resolved_path or 'overrides'}.")
+        if key in _PATH_FIELDS and value is not None:
+            value = Path(value)
+        setattr(cfg, key, value)
+
+    _validate_config(cfg)
+    return cfg
+
+
+def _validate_config(cfg: SoctraConfig) -> None:
+    if not isinstance(cfg.model_size, str) or cfg.model_size not in VALID_MODEL_SIZES:
+        valid = ", ".join(sorted(VALID_MODEL_SIZES))
+        raise ConfigError(f"Invalid model_size '{cfg.model_size}'. Valid options: {valid}.")
+
+    if cfg.language is not None:
+        if not isinstance(cfg.language, str) or not cfg.language.strip():
+            raise ConfigError("Invalid 'language' setting: must be a non-empty language code (e.g. 'en') or omitted.")
+        cfg.language = cfg.language.strip()
+
+    if cfg.cookies_file is not None and not cfg.cookies_file.is_file():
+        raise ConfigError(
+            f"Configured cookies_file does not exist: {cfg.cookies_file}. "
+            "Provide a valid Netscape-format cookies file or remove the setting."
+        )
