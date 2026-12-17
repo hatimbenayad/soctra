@@ -11,7 +11,10 @@ from typing import Any
 from soctra.models import SoctraError, ToolMissingError, VoiceResult
 
 DEFAULT_VIDEO_DIR = Path(__file__).resolve().parent.parent / "video"
-VALID_SCENE_TYPES = frozenset({"panel", "code", "table", "popup"})
+VALID_SCENE_TYPES = frozenset({"panel", "code", "table", "popup", "diagram", "stat"})
+MIN_DIAGRAM_STEPS = 2
+MAX_DIAGRAM_STEPS = 6
+MAX_STATS = 5
 
 
 @dataclass
@@ -28,6 +31,8 @@ class SceneSpec:
     headers: list[str] = field(default_factory=list)
     rows: list[list[str]] = field(default_factory=list)
     badge: str | None = None
+    steps: list[str] = field(default_factory=list)
+    stats: list[dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
@@ -48,7 +53,34 @@ class SceneSpec:
             payload["rows"] = self.rows
         if self.badge is not None:
             payload["badge"] = self.badge
+        if self.steps:
+            payload["steps"] = self.steps
+        if self.stats:
+            payload["stats"] = self.stats
         return payload
+
+
+def _validate_scene(index: int, scene: SceneSpec) -> None:
+    """Raise a plain-language SoctraError when a scene cannot be rendered."""
+    label = f"Scene {index + 1} ('{scene.title}')"
+    if scene.type not in VALID_SCENE_TYPES:
+        raise SoctraError(f"Unsupported scene type '{scene.type}'. Must be one of {sorted(VALID_SCENE_TYPES)}.")
+
+    if scene.type == "diagram":
+        steps = [s for s in scene.steps if isinstance(s, str) and s.strip()]
+        if len(steps) != len(scene.steps) or not (MIN_DIAGRAM_STEPS <= len(steps) <= MAX_DIAGRAM_STEPS):
+            raise SoctraError(
+                f"{label}: a diagram needs {MIN_DIAGRAM_STEPS}-{MAX_DIAGRAM_STEPS} non-empty steps."
+            )
+
+    if scene.type == "stat":
+        if not (1 <= len(scene.stats) <= MAX_STATS):
+            raise SoctraError(f"{label}: a stat scene needs 1-{MAX_STATS} stats.")
+        for stat in scene.stats:
+            value = stat.get("value") if isinstance(stat, dict) else None
+            is_number = isinstance(value, (int, float)) and not isinstance(value, bool)
+            if not is_number or not str(stat.get("label", "")).strip():
+                raise SoctraError(f"{label}: every stat needs a non-empty 'label' and a numeric 'value'.")
 
 
 def render_video(
@@ -62,9 +94,8 @@ def render_video(
     """Render a 1080x1920 Remotion video synced to Kokoro voice audio and word timings."""
     if not scenes:
         raise SoctraError("Cannot render video with an empty scene list.")
-    for scene in scenes:
-        if scene.type not in VALID_SCENE_TYPES:
-            raise SoctraError(f"Unsupported scene type '{scene.type}'. Must be one of {sorted(VALID_SCENE_TYPES)}.")
+    for idx, scene in enumerate(scenes):
+        _validate_scene(idx, scene)
 
     if theme_mode not in {"dark", "light"}:
         raise SoctraError(f"Unsupported theme_mode '{theme_mode}'. Must be 'dark' or 'light'.")

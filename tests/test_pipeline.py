@@ -119,3 +119,50 @@ def test_run_pipeline_background_reports_failure(tmp_path: Path) -> None:
     thread.join(timeout=5.0)
     assert holder["status"].stage == "failed"
     assert "empty" in (holder["status"].error or "").lower()
+
+
+def test_script_scene_steps_and_stats_reach_scene_specs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    wav = tmp_path / "demo.wav"
+    wav.write_bytes(b"RIFF")
+    timing = tmp_path / "demo.timing.json"
+    timing.write_text("{}", encoding="utf-8")
+    fake_vr = VoiceResult(
+        audio_path=wav,
+        sample_rate=24000,
+        total_duration=4.0,
+        language="a",
+        voice="af_heart",
+        segments=[
+            VoiceSegment(0, "Flow.", 0.0, 2.0, 2.0),
+            VoiceSegment(1, "Numbers.", 2.0, 4.0, 2.0),
+        ],
+        words=[],
+        timing_json_path=timing,
+    )
+    captured: list = []
+    monkeypatch.setattr("soctra.pipeline.synthesize_voice", lambda *a, **kw: fake_vr)
+
+    def fake_render(scenes, vr, out_path, **kwargs):
+        captured.extend(scenes)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_bytes(b"mp4")
+        return out_path
+
+    monkeypatch.setattr("soctra.pipeline.render_video", fake_render)
+    monkeypatch.setattr("shutil.which", lambda name: f"/usr/bin/{name}")
+
+    def fake_ff(cmd, *args, **kwargs):
+        Path(cmd[-1]).write_bytes(b"jpg")
+        return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+    monkeypatch.setattr("subprocess.run", fake_ff)
+
+    scenes = [
+        ScriptScene(type="diagram", title="Flow", narration="Flow.", steps=["A", "B"]),
+        ScriptScene(type="stat", title="Numbers", narration="Numbers.", stats=[{"label": "X", "value": 5}]),
+    ]
+    build_video_from_script("T", scenes, "Cap", tmp_path, stem="demo")
+    assert captured[0].steps == ["A", "B"]
+    assert captured[1].stats == [{"label": "X", "value": 5}]

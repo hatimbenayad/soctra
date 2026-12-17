@@ -26,6 +26,8 @@ class ScriptScene:
     headers: list[str] = field(default_factory=list)
     rows: list[list[str]] = field(default_factory=list)
     badge: str | None = None
+    steps: list[str] = field(default_factory=list)
+    stats: list[dict[str, Any]] = field(default_factory=list)
 
 
 @dataclass
@@ -137,6 +139,8 @@ def build_video_from_script(
                 headers=scene.headers,
                 rows=scene.rows,
                 badge=scene.badge,
+                steps=scene.steps,
+                stats=scene.stats,
             )
         )
 
