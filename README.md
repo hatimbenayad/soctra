@@ -66,6 +66,22 @@ statuses = transcribe_batch(
 )
 ```
 
+### Content Engine & Remotion v2 (`1080×1920`)
+Install Remotion dependencies once (`cd video && npm install`) and Kokoro (`pip install -e ".[dev,voice]"`):
+```python
+from pathlib import Path
+from soctra import ScriptScene, build_video_from_script
+
+scenes = [
+    ScriptScene(type="popup", title="Free Local AI", badge="ZERO PAID APIS", body=["Runs on CPU"], narration="Run everything locally with zero paid APIs."),
+    ScriptScene(type="diagram", title="How It Works", steps=["Link", "Audio", "Transcript", "Video"], narration="One pipeline turns any video link into a finished short."),
+    ScriptScene(type="stat", title="Daily Limits", stats=[{"label": "Reels/session", "value": 30}], narration="Built-in budgets cap each session safely."),
+]
+result = build_video_from_script("SOCTRA ENGINE", scenes, "Local AI pipeline #python", Path("output/demo"))
+# result.approved is False until you inspect result.video_path and confirm
+```
+Supported Remotion v2 scene types: `popup`, `panel`, `table`, `code`, `diagram`, `stat`. All palette colors, glows, and fonts live in [video/src/theme.ts](video/src/theme.ts).
+
 ---
 
 ## Configuration (`soctra.toml`)
@@ -83,6 +99,21 @@ output_dir = "output"
 temp_dir = ".soctra_tmp"
 keep_audio = false
 check_ytdlp_updates = true
+
+[research]
+max_reels_per_session = 30
+max_sessions_per_day = 2
+
+[voice]
+lang = "a"
+name = "af_heart"
+speed = 1.0
+
+[blender]
+width = 1080
+height = 1920
+fps = 30
+render_dir = "output/blender"
 ```
 
 ---
@@ -101,3 +132,18 @@ By default, Soctra runs **without any login or cookies**.
 - **"No speech detected":** The video is silent, music-only, or an image post without speech; VAD filtering intentionally prevents hallucinated text.
 - **Slow CPU transcription:** Set `model_size = "tiny"` or `"base"` in `soctra.toml` for faster transcription on older CPUs.
 - **Private video / login required:** Private accounts cannot be accessed without authorization, and Soctra will report a plain-language error without crashing.
+
+---
+
+## Optional 3D Style (`SafeBlenderMCP` / `smcp`)
+
+If you use the optional 3D style (`soctra.video_3d`), build `safe-blender-mcp` (`cargo build --release --locked`) and configure its `policy.toml` with `preset = "render"` and `allow_write` pointing to Soctra's `[blender].render_dir` (default `output/blender`):
+
+```toml
+preset = "render"
+read_only = false
+allow_read = ["C:\\Users\\hatim\\Downloads\\soctra\\output\\blender"]
+allow_write = ["C:\\Users\\hatim\\Downloads\\soctra\\output\\blender"]
+```
+
+Soctra's `[blender]` defaults in `soctra.toml` (`width = 1080`, `height = 1920`, `fps = 30`) match TikTok's 9:16 portrait format.

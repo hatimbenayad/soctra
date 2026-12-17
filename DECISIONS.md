@@ -59,3 +59,12 @@ This log records key technical choices made during the design and construction o
 ## D-014: Remotion 1080×1920 2D Template Library with Single `theme.ts`
 - **Choice**: House the Remotion project in `video/` with all colors, fonts, and safe-zone dimensions in `video/src/theme.ts`, driven from Python via `soctra/video.py` (`render_video`).
 - **Why**: Keeps visual styling isolated in one file so colors/fonts can change without rewriting scenes, while Python remains the single orchestration entrypoint.
+
+## D-015: Keep Soctra in Python; Integrate `SafeBlenderMCP` (`smcp`) Unmodified
+- **Choice**: Keep Soctra's orchestration in Python and integrate `SafeBlenderMCP` (`smcp`) as an external MCP server using its `render` policy preset + `[blender]` settings (`1080×1920`, `30 fps`, `output/blender`) in `soctra.toml`.
+- **Why**: Heavy compute in Soctra (`faster-whisper`, `kokoro-onnx`, `ffmpeg`, Remotion) already runs in native C/C++/Chromium, and `yt-dlp` has no Rust equivalent for fast-changing social platforms. Keeping `smcp` unmodified preserves its security invariants (`policy.toml`, path jail, IPC auth).
+
+## D-016: Remotion v2 — Motion-First Templates with `diagram` and `stat` Scenes
+- **Choice**: Upgrade the Remotion templates with a living background stage (drifting grid, glow, particles, progress bar, scene counter), scene enter/exit transitions, staggered per-element animation, typed/syntax-colored code, and two new explainer scene types: `diagram` (animated node → arrow flow) and `stat` (count-up bars). All colors/glows stay in `video/src/theme.ts`.
+- **Why**: The v1 output was static and bland (user feedback). Visual explainers (`diagram`, `stat`) let the video *show* how something works rather than only listing text, while Kokoro voice, scene structure and word-highlighted captions (all approved by the user) are unchanged.
+- **Validation**: `diagram` requires 2-6 non-empty steps; `stat` requires 1-5 stats with a label and numeric value, so bad agent output fails fast with a plain-language `SoctraError` instead of a broken render.

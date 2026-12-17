@@ -1,5 +1,6 @@
 import React from "react";
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { clamp, springAt } from "../anim";
 import { THEME, type ThemePalette } from "../theme";
 
 interface PopupBadgeProps {
@@ -18,9 +19,14 @@ export const PopupBadge: React.FC<PopupBadgeProps> = ({
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const pop = spring({ frame, fps, config: { damping: 12, stiffness: 180 } });
-  const scale = interpolate(pop, [0, 1], [0.85, 1]);
-  const opacity = interpolate(pop, [0, 1], [0, 1]);
+  const words = title.split(" ");
+  const badgeIn = springAt(frame, fps, 0, 10, 190);
+  const bob = Math.sin(frame / 11) * 4;
+  const pulse = 0.5 + 0.5 * Math.sin(frame / 9);
+
+  const wordsDone = 8 + words.length * 4;
+  const underline = interpolate(frame, [wordsDone, wordsDone + 14], [0, 1], clamp);
+  const bodyIn = springAt(frame, fps, wordsDone + 6, 16, 120);
 
   return (
     <div
@@ -29,23 +35,25 @@ export const PopupBadge: React.FC<PopupBadgeProps> = ({
         backgroundColor: palette.panelBg,
         border: `3px solid ${palette.accent}`,
         borderRadius: THEME.radius,
-        padding: "48px 44px",
-        transform: `scale(${scale})`,
-        opacity,
+        padding: "56px 52px 60px",
         boxSizing: "border-box",
+        boxShadow: `0 0 ${36 + pulse * 34}px ${palette.glowStrong}`,
       }}
     >
       <div
         style={{
           display: "inline-block",
           fontFamily: THEME.fonts.mono,
-          fontSize: 24,
+          fontSize: 26,
           fontWeight: 800,
+          letterSpacing: 2,
           color: palette.accentText,
-          backgroundColor: palette.accent,
-          padding: "8px 20px",
+          backgroundImage: `linear-gradient(90deg, ${palette.accent}, ${palette.accent2})`,
+          padding: "10px 24px",
           borderRadius: 999,
-          marginBottom: 24,
+          marginBottom: 34,
+          transform: `translateY(${bob}px) scale(${interpolate(badgeIn, [0, 1], [0.4, 1])})`,
+          opacity: Math.min(1, badgeIn),
         }}
       >
         {badge}
@@ -54,23 +62,54 @@ export const PopupBadge: React.FC<PopupBadgeProps> = ({
       <div
         style={{
           fontFamily: THEME.fonts.sans,
-          fontSize: 50,
-          fontWeight: 800,
-          lineHeight: 1.2,
+          fontSize: 74,
+          fontWeight: 900,
+          lineHeight: 1.08,
           color: palette.textPrimary,
+          letterSpacing: -1,
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "0 20px",
         }}
       >
-        {title}
+        {words.map((word, i) => {
+          const p = springAt(frame, fps, 8 + i * 4, 13, 170);
+          return (
+            <span
+              key={i}
+              style={{
+                display: "inline-block",
+                opacity: Math.min(1, p),
+                transform: `translateY(${interpolate(p, [0, 1], [44, 0])}px)`,
+              }}
+            >
+              {word}
+            </span>
+          );
+        })}
       </div>
+
+      <div
+        style={{
+          height: 8,
+          width: `${underline * 100}%`,
+          borderRadius: 999,
+          marginTop: 28,
+          backgroundImage: `linear-gradient(90deg, ${palette.accent}, ${palette.accent2})`,
+          boxShadow: `0 0 20px ${palette.glowStrong}`,
+        }}
+      />
 
       {body.length > 0 && (
         <div
           style={{
-            marginTop: 22,
+            marginTop: 30,
             fontFamily: THEME.fonts.sans,
-            fontSize: 34,
+            fontSize: 38,
             lineHeight: 1.4,
             color: palette.textSecondary,
+            opacity: Math.min(1, bodyIn),
+            transform: `translateY(${interpolate(bodyIn, [0, 1], [24, 0])}px)`,
           }}
         >
           {body.join(" ")}

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 (2026-12-18)
+- Upgraded Remotion 1080×1920 templates to **v2 motion design** (`video/src/`):
+  - Living `BackgroundStage` with drifting grid, radial glow, floating particles, top progress bar, and scene counter.
+  - Smooth `SceneFrame` enter/exit transitions (slide, scale, fade).
+  - Kinetic word-by-word `PopupBadge`, staggered `PanelCard` & `TableCard` with active-item sweep, and typed syntax-highlighted `CodeCard`.
+  - New `DiagramCard` (`type="diagram"`) with self-drawing arrows, traveling pulse dots, and glowing active nodes.
+  - New `StatCard` (`type="stat"`) with eased count-up metrics and animated comparison bars.
+  - Added strict scene validation for `diagram` (2–6 non-empty steps) and `stat` (1–5 numeric items) in `soctra.video` and `soctra.pipeline`.
+- Added `[blender]` config (`1080×1920`, `30 fps`, `output/blender`) and `SafeBlenderMCP` (`smcp`) integration workflow (`blender_render_settings`).
+
 ## 0.2.0 (2026-12-17)
 - Added `soctra-content-engine` agent skill (`.agents/skills/soctra-content-engine/SKILL.md`) and `[research]` budget config.
 - Added local `Kokoro-82M` (`kokoro-onnx`) TTS with word-by-word timing (`soctra.voice`).

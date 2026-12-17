@@ -81,6 +81,16 @@ class VoiceConfig:
 
 
 @dataclass
+class BlenderConfig:
+    """Render target settings for SafeBlenderMCP (smcp) 3D style."""
+
+    width: int = 1080
+    height: int = 1920
+    fps: int = 30
+    render_dir: Path = field(default_factory=lambda: Path("output/blender"))
+
+
+@dataclass
 class SoctraConfig:
     """Runtime configuration for Soctra."""
 
@@ -97,6 +107,7 @@ class SoctraConfig:
     check_ytdlp_updates: bool = True
     research: ResearchConfig = field(default_factory=ResearchConfig)
     voice: VoiceConfig = field(default_factory=VoiceConfig)
+    blender: BlenderConfig = field(default_factory=BlenderConfig)
 
 
 @dataclass(frozen=True)

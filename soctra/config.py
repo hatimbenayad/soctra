@@ -4,7 +4,14 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
-from soctra.models import VALID_MODEL_SIZES, ConfigError, ResearchConfig, SoctraConfig, VoiceConfig
+from soctra.models import (
+    VALID_MODEL_SIZES,
+    BlenderConfig,
+    ConfigError,
+    ResearchConfig,
+    SoctraConfig,
+    VoiceConfig,
+)
 
 _PATH_FIELDS = ("cookies_file", "cache_dir", "output_dir", "temp_dir")
 
@@ -63,6 +70,17 @@ def load_config(
                     raise ConfigError(f"Unknown option '{vk}' in [voice].")
                 setattr(cfg.voice, vk, vv)
             continue
+        if key == "blender":
+            if not isinstance(value, dict):
+                raise ConfigError("Config section [blender] must be a table.")
+            valid_blender = set(BlenderConfig.__dataclass_fields__.keys())
+            for bk, bv in value.items():
+                if bk not in valid_blender:
+                    raise ConfigError(f"Unknown option '{bk}' in [blender].")
+                if bk == "render_dir" and bv is not None:
+                    bv = Path(bv)
+                setattr(cfg.blender, bk, bv)
+            continue
         if key in _PATH_FIELDS and value is not None:
             value = Path(value)
         setattr(cfg, key, value)
@@ -99,3 +117,10 @@ def _validate_config(cfg: SoctraConfig) -> None:
     if not isinstance(cfg.voice.speed, (int, float)) or not (0.5 <= float(cfg.voice.speed) <= 2.0):
         raise ConfigError("Invalid [voice].speed: must be between 0.5 and 2.0.")
     cfg.voice.speed = float(cfg.voice.speed)
+
+    if not isinstance(cfg.blender.width, int) or cfg.blender.width <= 0:
+        raise ConfigError("Invalid [blender].width: must be a positive integer.")
+    if not isinstance(cfg.blender.height, int) or cfg.blender.height <= 0:
+        raise ConfigError("Invalid [blender].height: must be a positive integer.")
+    if not isinstance(cfg.blender.fps, int) or cfg.blender.fps <= 0:
+        raise ConfigError("Invalid [blender].fps: must be a positive integer.")
