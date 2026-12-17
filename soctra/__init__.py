@@ -3,6 +3,7 @@
 from soctra.api import TranscriptQueue, transcribe, transcribe_batch
 from soctra.config import load_config
 from soctra.models import (
+    BlenderConfig,
     ConfigError,
     CookiesRequiredError,
     JobStatus,
@@ -50,7 +51,11 @@ from soctra.research import (
     save_research_report,
 )
 from soctra.video import SceneSpec, render_video
-from soctra.video_3d import generate_word_highlight_ass, render_blender_3d_video
+from soctra.video_3d import (
+    blender_render_settings,
+    generate_word_highlight_ass,
+    render_blender_3d_video,
+)
 from soctra.voice import synthesize_voice
 
 __version__ = "0.2.0"
@@ -59,6 +64,7 @@ __all__ = [
     "__version__",
     "BudgetExceededError",
     "ApprovalRequiredError",
+    "BlenderConfig",
     "ConfigError",
     "CookiesRequiredError",
     "JobStatus",
@@ -91,6 +97,7 @@ __all__ = [
     "VoiceSegment",
     "WordTiming",
     "authorize_tiktok_publish",
+    "blender_render_settings",
     "build_video_from_script",
     "check_page_safety",
     "collect_reel_observation",

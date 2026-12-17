@@ -5,7 +5,19 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from soctra.models import SoctraError, ToolMissingError, VoiceResult, WordTiming
+from soctra.config import load_config
+from soctra.models import SoctraConfig, SoctraError, ToolMissingError, VoiceResult, WordTiming
+
+
+def blender_render_settings(config: SoctraConfig | None = None) -> dict[str, object]:
+    """Return portrait 9:16 render settings for SafeBlenderMCP (smcp)."""
+    cfg = config or load_config()
+    return {
+        "width": cfg.blender.width,
+        "height": cfg.blender.height,
+        "fps": cfg.blender.fps,
+        "render_dir": str(cfg.blender.render_dir),
+    }
 
 
 def _format_ass_time(seconds: float) -> str:

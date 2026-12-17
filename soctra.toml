@@ -35,3 +35,9 @@ max_sessions_per_day = 2
 lang = "a"
 name = "af_heart"
 speed = 1.0
+
+[blender]
+width = 1080
+height = 1920
+fps = 30
+render_dir = "output/blender"

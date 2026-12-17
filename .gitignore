@@ -16,3 +16,5 @@ output/
 cookies.txt
 video/node_modules/
 video/public/staged_*
+safe-blender-mcp.zip
+safe-blender-mcp/
