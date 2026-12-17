@@ -17,6 +17,9 @@ dependencies = [
 dev = [
     "pytest>=8.0.0",
 ]
+voice = [
+    "kokoro-onnx>=0.6.1",
+]
 
 [project.scripts]
 soctra = "soctra.cli:main"

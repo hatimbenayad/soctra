@@ -9,6 +9,7 @@ from soctra.models import (
     NetworkError,
     NoSpeechError,
     PrivateVideoError,
+    ResearchConfig,
     Segment,
     SoctraConfig,
     SoctraError,
@@ -17,7 +18,12 @@ from soctra.models import (
     UnsupportedURLError,
     VideoNotFoundError,
     VideoRef,
+    VoiceConfig,
+    VoiceResult,
+    VoiceSegment,
+    WordTiming,
 )
+from soctra.voice import synthesize_voice
 
 __version__ = "0.1.0"
 
@@ -29,6 +35,7 @@ __all__ = [
     "NetworkError",
     "NoSpeechError",
     "PrivateVideoError",
+    "ResearchConfig",
     "Segment",
     "SoctraConfig",
     "SoctraError",
@@ -38,7 +45,12 @@ __all__ = [
     "UnsupportedURLError",
     "VideoNotFoundError",
     "VideoRef",
+    "VoiceConfig",
+    "VoiceResult",
+    "VoiceSegment",
+    "WordTiming",
     "load_config",
+    "synthesize_voice",
     "transcribe",
     "transcribe_batch",
 ]
