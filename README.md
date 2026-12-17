@@ -101,3 +101,18 @@ By default, Soctra runs **without any login or cookies**.
 - **"No speech detected":** The video is silent, music-only, or an image post without speech; VAD filtering intentionally prevents hallucinated text.
 - **Slow CPU transcription:** Set `model_size = "tiny"` or `"base"` in `soctra.toml` for faster transcription on older CPUs.
 - **Private video / login required:** Private accounts cannot be accessed without authorization, and Soctra will report a plain-language error without crashing.
+
+---
+
+## Optional 3D Style (`SafeBlenderMCP` / `smcp`)
+
+If you use the optional 3D style (`soctra.video_3d`), build `safe-blender-mcp` (`cargo build --release --locked`) and configure its `policy.toml` with `preset = "render"` and `allow_write` pointing to Soctra's `[blender].render_dir` (default `output/blender`):
+
+```toml
+preset = "render"
+read_only = false
+allow_read = ["C:\\Users\\hatim\\Downloads\\soctra\\output\\blender"]
+allow_write = ["C:\\Users\\hatim\\Downloads\\soctra\\output\\blender"]
+```
+
+Soctra's `[blender]` defaults in `soctra.toml` (`width = 1080`, `height = 1920`, `fps = 30`) match TikTok's 9:16 portrait format.

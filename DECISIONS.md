@@ -59,3 +59,7 @@ This log records key technical choices made during the design and construction o
 ## D-014: Remotion 1080×1920 2D Template Library with Single `theme.ts`
 - **Choice**: House the Remotion project in `video/` with all colors, fonts, and safe-zone dimensions in `video/src/theme.ts`, driven from Python via `soctra/video.py` (`render_video`).
 - **Why**: Keeps visual styling isolated in one file so colors/fonts can change without rewriting scenes, while Python remains the single orchestration entrypoint.
+
+## D-015: Keep Soctra in Python; Integrate `SafeBlenderMCP` (`smcp`) Unmodified
+- **Choice**: Keep Soctra's orchestration in Python and integrate `SafeBlenderMCP` (`smcp`) as an external MCP server using its `render` policy preset + `[blender]` settings (`1080×1920`, `30 fps`, `output/blender`) in `soctra.toml`.
+- **Why**: Heavy compute in Soctra (`faster-whisper`, `kokoro-onnx`, `ffmpeg`, Remotion) already runs in native C/C++/Chromium, and `yt-dlp` has no Rust equivalent for fast-changing social platforms. Keeping `smcp` unmodified preserves its security invariants (`policy.toml`, path jail, IPC auth).

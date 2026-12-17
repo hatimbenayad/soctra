@@ -3,8 +3,25 @@ from pathlib import Path
 from types import SimpleNamespace
 import pytest
 
-from soctra.models import SoctraError, ToolMissingError, VoiceResult, WordTiming
-from soctra.video_3d import generate_word_highlight_ass, render_blender_3d_video
+from soctra.config import load_config
+from soctra.models import ConfigError, SoctraError, ToolMissingError, VoiceResult, WordTiming
+from soctra.video_3d import blender_render_settings, generate_word_highlight_ass, render_blender_3d_video
+
+
+def test_blender_config_and_render_settings(tmp_path: Path) -> None:
+    toml_path = tmp_path / "soctra.toml"
+    toml_path.write_text('[blender]\nwidth = 1080\nheight = 1920\nfps = 30\nrender_dir = "out/3d"\n', encoding="utf-8")
+    cfg = load_config(config_path=toml_path)
+    settings = blender_render_settings(cfg)
+    assert settings["width"] == 1080
+    assert settings["height"] == 1920
+    assert settings["fps"] == 30
+    assert Path(str(settings["render_dir"])) == Path("out/3d")
+
+    bad_toml = tmp_path / "bad.toml"
+    bad_toml.write_text("[blender]\nfps = 0\n", encoding="utf-8")
+    with pytest.raises(ConfigError, match="fps"):
+        load_config(config_path=bad_toml)
 
 
 def _sample_voice(tmp_path: Path) -> VoiceResult:
