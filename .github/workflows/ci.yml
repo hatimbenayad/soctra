@@ -7,6 +7,19 @@ on:
     branches: [develop, main, "feat/**", "bugfix/**", "hotfix/**", "release/**", "chore/**", "docs/**"]
 
 jobs:
+  branch-name:
+    if: github.event_name == 'pull_request' || (github.ref_name != 'main' && github.ref_name != 'develop')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enforce GitFlow branch prefix
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          if [[ ! "$BRANCH" =~ ^(feat|bugfix|hotfix|release|chore|docs)/.+ ]]; then
+            echo "Branch '$BRANCH' must start with feat/, bugfix/, hotfix/, release/, chore/, or docs/."
+            exit 1
+          fi
+
   test:
     runs-on: ubuntu-latest
     steps:
