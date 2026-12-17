@@ -157,8 +157,8 @@ def render_video(
     for idx, scene in enumerate(scenes):
         _validate_scene(idx, scene)
 
-    if theme_mode not in {"dark", "light"}:
-        raise SoctraError(f"Unsupported theme_mode '{theme_mode}'. Must be 'dark' or 'light'.")
+    if theme_mode not in {"swiss", "paper", "ember", "dark", "light"}:
+        raise SoctraError(f"Unsupported theme_mode '{theme_mode}'. Must be 'swiss', 'paper', or 'ember'.")
 
     audio_src = Path(voice_result.audio_path)
     timing_src = Path(voice_result.timing_json_path)

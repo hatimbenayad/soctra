@@ -1,11 +1,11 @@
 import React from "react";
 import { spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { THEME, type ThemePalette } from "../theme";
+import { THEME, type Palette } from "../theme";
 import type { WordTiming } from "../types";
 
 interface WordCaptionsProps {
   words: WordTiming[];
-  palette: ThemePalette;
+  palette: Palette;
 }
 
 const WORDS_PER_CHUNK = 5;
@@ -40,25 +40,25 @@ export const WordCaptions: React.FC<WordCaptionsProps> = ({ words, palette }) =>
     <div
       style={{
         position: "absolute",
-        left: THEME.safeZone.left,
-        right: THEME.safeZone.right,
-        bottom: THEME.safeZone.captionBottom,
+        left: THEME.safeBox.left,
+        right: THEME.safeBox.right,
+        bottom: THEME.safeBox.captionBottom,
         display: "flex",
-        justifyContent: "center",
+        justifyContent: "flex-start",
       }}
     >
       <div
         style={{
-          backgroundColor: palette.captionBg,
-          border: `2px solid ${palette.panelBorder}`,
-          borderRadius: 24,
-          padding: "20px 30px",
+          background: palette.surface,
+          border: `2px solid ${palette.surfaceBorder}`,
+          borderRadius: 20,
+          padding: "18px 26px",
           display: "flex",
           flexWrap: "wrap",
-          justifyContent: "center",
+          justifyContent: "flex-start",
           alignItems: "center",
-          gap: "12px 16px",
-          boxShadow: "0 18px 44px rgba(0, 0, 0, 0.5)",
+          gap: "10px 14px",
+          boxShadow: palette.shadow,
         }}
       >
         {visibleWords.map((w, idx) => {
@@ -70,25 +70,25 @@ export const WordCaptions: React.FC<WordCaptionsProps> = ({ words, palette }) =>
               ? spring({
                   frame: Math.max(0, Math.round((now - w.start) * fps)),
                   fps,
-                  config: { damping: 10, stiffness: 220 },
+                  config: { damping: 12, stiffness: 220 },
                 })
               : 0;
-          const scale = isKeyword && spoken ? 1 + 0.14 * Math.min(1.25, keywordPop) : 1;
+          const scale = isKeyword && spoken ? 1 + 0.12 * Math.min(1.2, keywordPop) : 1;
 
           return (
             <span
               key={globalIdx}
               style={{
                 display: "inline-block",
-                fontFamily: THEME.fonts.sans,
+                fontFamily: palette.fonts.display,
                 fontSize: 48,
-                fontWeight: isKeyword ? 900 : 700,
-                color: isKeyword && spoken ? palette.accentText : spoken ? palette.textPrimary : palette.captionText,
-                backgroundColor: isKeyword && spoken ? palette.captionActive : "transparent",
+                fontWeight: isKeyword ? 900 : 800,
+                color: isKeyword && spoken ? palette.accentInk : spoken ? palette.text : palette.textMuted,
+                backgroundColor: isKeyword && spoken ? palette.highlight : "transparent",
                 padding: isKeyword && spoken ? "4px 14px" : "4px 2px",
-                borderRadius: 12,
+                borderRadius: 10,
                 transform: `scale(${scale})`,
-                opacity: spoken ? 1 : 0.65,
+                opacity: spoken ? 1 : 0.72,
               }}
             >
               {w.word}

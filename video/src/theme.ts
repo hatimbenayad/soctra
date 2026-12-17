@@ -1,84 +1,182 @@
-export type ThemeMode = "dark" | "light";
+import { loadFont as loadArchivo } from "@remotion/google-fonts/Archivo";
+import { loadFont as loadBricolage } from "@remotion/google-fonts/BricolageGrotesque";
+import { loadFont as loadFiraCode } from "@remotion/google-fonts/FiraCode";
+import { loadFont as loadPlexMono } from "@remotion/google-fonts/IBMPlexMono";
+import { loadFont as loadJetBrainsMono } from "@remotion/google-fonts/JetBrainsMono";
+import { loadFont as loadSora } from "@remotion/google-fonts/Sora";
 
-export interface ThemePalette {
+export type ThemeMode = "swiss" | "paper" | "ember" | "dark" | "light";
+export type CanonicalTheme = "swiss" | "paper" | "ember";
+export type ThemePalette = Palette;
+
+export type Palette = {
   bg: string;
-  panelBg: string;
-  panelBorder: string;
-  codeBg: string;
-  textPrimary: string;
-  textSecondary: string;
+  bgAlt: string;
+  spot: string;
+  spot2: string;
+  vignette: string;
+  grain: number;
+  surface: string;
+  surfaceBorder: string;
+  shadow: string;
+  text: string;
+  textMuted: string;
   accent: string;
+  accentInk: string;
   accent2: string;
-  accentText: string;
-  success: string;
-  warning: string;
-  glow: string;
-  glowStrong: string;
-  gridLine: string;
-  captionBg: string;
-  captionText: string;
-  captionActive: string;
-}
+  highlight: string;
+  good: string;
+  bad: string;
+  fonts: { display: string; mono: string };
+  invert?: { bg: string; text: string; accent: string; accentInk: string };
+};
 
-export const PALETTES: Record<ThemeMode, ThemePalette> = {
-  dark: {
-    bg: "#070910",
-    panelBg: "#111827",
-    panelBorder: "#25324B",
-    codeBg: "#0B111E",
-    textPrimary: "#F8FAFC",
-    textSecondary: "#9AA8BE",
-    accent: "#38BDF8",
-    accent2: "#A855F7",
-    accentText: "#050A14",
-    success: "#34D399",
-    warning: "#F59E0B",
-    glow: "rgba(56, 189, 248, 0.22)",
-    glowStrong: "rgba(56, 189, 248, 0.60)",
-    gridLine: "rgba(148, 163, 184, 0.11)",
-    captionBg: "rgba(7, 9, 16, 0.88)",
-    captionText: "#E2E8F0",
-    captionActive: "#38BDF8",
+const FONT_LOADERS: Record<CanonicalTheme, () => { display: string; mono: string }> = {
+  swiss: () => {
+    const d = loadArchivo("normal", { weights: ["800", "900"], subsets: ["latin"] });
+    const m = loadPlexMono("normal", { weights: ["500", "600"], subsets: ["latin"] });
+    return { display: d.fontFamily, mono: m.fontFamily };
   },
-  light: {
-    bg: "#F4F7FB",
-    panelBg: "#FFFFFF",
-    panelBorder: "#DCE4EF",
-    codeBg: "#EEF3F9",
-    textPrimary: "#0F172A",
-    textSecondary: "#52617A",
-    accent: "#0284C7",
-    accent2: "#7C3AED",
-    accentText: "#FFFFFF",
-    success: "#059669",
-    warning: "#D97706",
-    glow: "rgba(2, 132, 199, 0.18)",
-    glowStrong: "rgba(2, 132, 199, 0.45)",
-    gridLine: "rgba(71, 85, 105, 0.10)",
-    captionBg: "rgba(255, 255, 255, 0.92)",
-    captionText: "#334155",
-    captionActive: "#0284C7",
+  paper: () => {
+    const d = loadBricolage("normal", { weights: ["800"], subsets: ["latin"] });
+    const m = loadJetBrainsMono("normal", { weights: ["600"], subsets: ["latin"] });
+    return { display: d.fontFamily, mono: m.fontFamily };
+  },
+  ember: () => {
+    const d = loadSora("normal", { weights: ["800"], subsets: ["latin"] });
+    const m = loadFiraCode("normal", { weights: ["500", "600"], subsets: ["latin"] });
+    return { display: d.fontFamily, mono: m.fontFamily };
   },
 };
+
+export const SWISS_BASE: Omit<Palette, "fonts"> = {
+  bg: "#0A0A0A",
+  bgAlt: "#111111",
+  spot: "rgba(212,255,58,0.10)",
+  spot2: "rgba(255,255,255,0.05)",
+  vignette: "rgba(0,0,0,0.55)",
+  grain: 0.08,
+  surface: "#161616",
+  surfaceBorder: "rgba(255,255,255,0.16)",
+  shadow: "0 30px 60px rgba(0,0,0,0.5)",
+  text: "#F4F4F0",
+  textMuted: "#A5A5A0",
+  accent: "#D4FF3A",
+  accentInk: "#0A0A0A",
+  accent2: "#FF4D2E",
+  highlight: "#D4FF3A",
+  good: "#5BE584",
+  bad: "#FF4D2E",
+  invert: { bg: "#F4F4F0", text: "#0A0A0A", accent: "#FF4D2E", accentInk: "#FFFFFF" },
+};
+
+export const PAPER_BASE: Omit<Palette, "fonts"> = {
+  bg: "#F2EDE4",
+  bgAlt: "#E8E1D4",
+  spot: "rgba(255,250,240,0.90)",
+  spot2: "rgba(232,69,44,0.06)",
+  vignette: "rgba(60,40,20,0.18)",
+  grain: 0.1,
+  surface: "#FBF8F2",
+  surfaceBorder: "#14110F",
+  shadow: "8px 8px 0 #14110F",
+  text: "#14110F",
+  textMuted: "#5B544B",
+  accent: "#E8452C",
+  accentInk: "#14110F",
+  accent2: "#2B3A67",
+  highlight: "#FFD84D",
+  good: "#2F7D4F",
+  bad: "#C2331F",
+};
+
+export const EMBER_BASE: Omit<Palette, "fonts"> = {
+  bg: "#0B0908",
+  bgAlt: "#141010",
+  spot: "rgba(255,106,43,0.28)",
+  spot2: "rgba(77,240,181,0.14)",
+  vignette: "rgba(0,0,0,0.60)",
+  grain: 0.07,
+  surface: "linear-gradient(160deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03))",
+  surfaceBorder: "rgba(255,255,255,0.14)",
+  shadow: "0 40px 80px rgba(0,0,0,0.55)",
+  text: "#F6F1EA",
+  textMuted: "rgba(246,241,234,0.68)",
+  accent: "#FF6A2B",
+  accentInk: "#1A0C05",
+  accent2: "#4DF0B5",
+  highlight: "#FF6A2B",
+  good: "#4DF0B5",
+  bad: "#FF5C5C",
+};
+
+const BASES: Record<CanonicalTheme, Omit<Palette, "fonts">> = {
+  swiss: SWISS_BASE,
+  paper: PAPER_BASE,
+  ember: EMBER_BASE,
+};
+
+const CACHE: Partial<Record<CanonicalTheme, Palette>> = {};
+
+export function resolveThemeMode(mode: ThemeMode): CanonicalTheme {
+  if (mode === "dark") return "swiss";
+  if (mode === "light") return "paper";
+  if (mode in BASES) return mode as CanonicalTheme;
+  return "swiss";
+}
+
+/** Load only the active palette's fonts and return the full Palette object. */
+export function getPalette(mode: ThemeMode, invertScene = false): Palette {
+  const key = resolveThemeMode(mode);
+  if (!CACHE[key]) {
+    const fonts = FONT_LOADERS[key]();
+    CACHE[key] = { ...BASES[key], fonts };
+  }
+  const base = CACHE[key]!;
+  if (invertScene && base.invert) {
+    return {
+      ...base,
+      bg: base.invert.bg,
+      text: base.invert.text,
+      accent: base.invert.accent,
+      accentInk: base.invert.accentInk,
+      highlight: base.invert.accent,
+      textMuted: "rgba(10,10,10,0.65)",
+      spot: "rgba(255,77,46,0.10)",
+      spot2: "rgba(10,10,10,0.04)",
+      vignette: "rgba(0,0,0,0.14)",
+    };
+  }
+  return base;
+}
 
 export const THEME = {
   width: 1080,
   height: 1920,
   fps: 30,
-  fonts: {
-    sans: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-    mono: "JetBrains Mono, Consolas, Menlo, monospace",
-  },
-  safeZone: {
-    top: 120,
-    bottom: 610, // Clears even 2-line captions cleanly above bottom 20%
+  safeBox: {
     left: 64,
-    right: 148, // Keeps clear of TikTok right-edge action icons
+    right: 148, // x: 64..932 -> 868px wide
+    width: 868,
+    top: 140,
+    bottom: 610, // y: 140..1310 -> 1170px tall
+    height: 1170,
     captionBottom: 400,
   },
-  motion: {
-    cameraPushIn: 0.055,
-    cameraDriftPx: 14,
+  typeScale: {
+    hero: 220,
+    h1: 150,
+    h2: 96,
+    body: 60,
+    label: 38,
   },
-  radius: 30,
+  motion: {
+    cameraPushIn: 0.04,
+    cameraDriftPx: 10,
+  },
+  radius: 24,
+  fonts: {
+    sans: "Inter, system-ui, sans-serif",
+    mono: "JetBrains Mono, monospace",
+  },
 } as const;
