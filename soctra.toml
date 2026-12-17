@@ -1,0 +1,28 @@
+# Soctra configuration (optional — all settings have sensible defaults)
+
+# Whisper model size: tiny, base, small, medium, large-v2, large-v3, turbo
+model_size = "small"
+
+# Inference device & compute type (CPU default)
+device = "cpu"
+compute_type = "int8"
+
+# Language code (e.g., "en", "fr", "es", "ar"). Omit or comment out for auto-detect.
+# language = "en"
+
+# Built-in voice activity filter to prevent hallucinations on silence/music
+vad_filter = true
+
+# Optional Netscape-format cookies file (ONLY use with a throwaway account if a public video fails)
+# cookies_file = "cookies.txt"
+
+# Directories
+cache_dir = ".soctra_cache"
+output_dir = "output"
+temp_dir = ".soctra_tmp"
+
+# Keep temporary audio files after transcription? (false = delete after transcription)
+keep_audio = false
+
+# Check for yt-dlp updates on CLI startup
+check_ytdlp_updates = true

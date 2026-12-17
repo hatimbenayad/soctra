@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soctra"
+version = "0.1.0"
+description = "Local, 100% free social media video link to timestamped transcript tool"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "yt-dlp>=2024.1.1",
+    "faster-whisper>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+soctra = "soctra.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["soctra*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
