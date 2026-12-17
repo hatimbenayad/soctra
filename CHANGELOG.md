@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 (2026-12-18)
+- **Cardless Editorial Motion System (`video/src/`)**:
+  - Removed default rounded-rectangle card borders, scene counters, and multi-glow clutter; anchored layouts left-aligned in the top third of the safe box (`x: 64..932`, `y: 140..1310`).
+  - Added three full-theme palettes (`PAPER` default, `SWISS`, `EMBER`) in `video/src/theme.ts` with lazy `@remotion/google-fonts` loading (`Bricolage Grotesque` + `JetBrains Mono`, `Archivo` + `IBM Plex Mono`, `Sora` + `Fira Code`) and a `220/150/96/60/38` editorial type scale.
+  - Rebuilt `BackgroundStage` with 4 depth layers: drifting spotlight, counterpoint glow, 5%-opacity parallax ghost word, `256px` tiled `grain.png`, and vignette.
+  - Rebuilt core scenes without cards: `KineticTextScene` (`MaskLine` + sweeping `Highlight` + self-drawing `EditorialGlyph` via `@remotion/paths`), `BigNumberScene` (`fitText` via `@remotion/layout-utils`, tabular figures, animated fill rule), and `DiagramCard` (vertical `evolvePath` flow with active node highlight and 40% inactive dim).
+  - Updated `WordCaptions` and `soctra.video` / `soctra.pipeline` to default to `theme_mode="paper"`.
+
 ## 0.4.0 (2026-12-18)
 - **Sound Effects & Relative-to-Voice Mixing (`soctra.sfx`)**:
   - Integrated Wyzowl SFX Kit (`CC0-1.0`, pinned commit `92780e7ab0cdfb557497a988089c7412`, documented in `ASSETS.md`).
