@@ -65,6 +65,14 @@ This log records key technical choices made during the design and construction o
 - **Why**: Heavy compute in Soctra (`faster-whisper`, `kokoro-onnx`, `ffmpeg`, Remotion) already runs in native C/C++/Chromium, and `yt-dlp` has no Rust equivalent for fast-changing social platforms. Keeping `smcp` unmodified preserves its security invariants (`policy.toml`, path jail, IPC auth).
 
 ## D-016: Remotion v2 — Motion-First Templates with `diagram` and `stat` Scenes
+- **Choice**: Upgrade the Remotion templates with a living background stage, scene enter/exit transitions, staggered per-element animation, typed/syntax-colored code, and `diagram` / `stat` scenes.
+- **Why**: Visual explainers let the video show how something works rather than only listing text.
+
+## D-017: Relative-to-Voice SFX Placement & Sample-Accurate Mixing (`soctra.sfx`)
+- **Choice**: Use Wyzowl SFX Kit (`CC0-1.0`, pinned commit `92780e7ab0cdfb557497a988089c7412`), place every cue at `max(0, event_time - sync.at)` (trimming negative starts), compute gain **relative to measured voice loudness** (`(voice_lufs + sfx_relative_db) - entry.lufs`, default `-10 dB` under voice), and mix/duck in Python/NumPy at 48 kHz stereo using `words` speech intervals + `under_voiceover_db`.
+- **Why**: SFX Kit files are already mastered between `-30` and `-17` LUFS; subtracting a fixed `-14 dB` would bury quieter pops/clicks. Relative loudness + per-sound `under_voiceover_db` ducking keeps SFX crisp while preserving voice clarity, and sample-accurate NumPy mixing avoids brittle `ffmpeg` filtergraph quoting/limits.
+
+## D-016: Remotion v2 — Motion-First Templates with `diagram` and `stat` Scenes
 - **Choice**: Upgrade the Remotion templates with a living background stage (drifting grid, glow, particles, progress bar, scene counter), scene enter/exit transitions, staggered per-element animation, typed/syntax-colored code, and two new explainer scene types: `diagram` (animated node → arrow flow) and `stat` (count-up bars). All colors/glows stay in `video/src/theme.ts`.
 - **Why**: The v1 output was static and bland (user feedback). Visual explainers (`diagram`, `stat`) let the video *show* how something works rather than only listing text, while Kokoro voice, scene structure and word-highlighted captions (all approved by the user) are unchanged.
 - **Validation**: `diagram` requires 2-6 non-empty steps; `stat` requires 1-5 stats with a label and numeric value, so bad agent output fails fast with a plain-language `SoctraError` instead of a broken render.

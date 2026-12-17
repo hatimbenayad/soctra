@@ -1,68 +1,56 @@
 import React from "react";
-import { AbsoluteFill, interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
-import { pad2 } from "../anim";
+import { AbsoluteFill, random, useCurrentFrame } from "remotion";
 import { THEME, type ThemePalette } from "../theme";
 
 interface BackgroundStageProps {
   palette: ThemePalette;
-  title: string;
-  sceneIndex: number;
-  sceneCount: number;
   children?: React.ReactNode;
 }
 
-const PARTICLES = 14;
+const PARTICLES = 22;
 
-export const BackgroundStage: React.FC<BackgroundStageProps> = ({
-  palette,
-  title,
-  sceneIndex,
-  sceneCount,
-  children,
-}) => {
+export const BackgroundStage: React.FC<BackgroundStageProps> = ({ palette, children }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
-  const progress = interpolate(frame, [0, Math.max(1, durationInFrames - 1)], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
 
-  const drift = (frame * 0.35) % 64;
-  const glowX = 50 + Math.sin(frame / 90) * 20;
-  const glowY = 36 + Math.cos(frame / 130) * 10;
-  const glow2X = 78 + Math.cos(frame / 110) * 12;
-  const glow2Y = 72 + Math.sin(frame / 80) * 8;
+  // Parallax drift & slow organic glow movement (no slide-deck counters, logos, or progress bars)
+  const driftX = (frame * 0.55) % 64;
+  const driftY = (frame * 0.42) % 64;
+  const glow1X = 45 + Math.sin(frame / 42) * 26;
+  const glow1Y = 30 + Math.cos(frame / 55) * 14;
+  const glow2X = 72 + Math.cos(frame / 48) * 20;
+  const glow2Y = 66 + Math.sin(frame / 36) * 14;
 
-  const gridMask = "radial-gradient(ellipse at 50% 42%, black 20%, transparent 72%)";
+  const gridMask = "radial-gradient(ellipse at 50% 44%, black 25%, transparent 78%)";
 
   return (
-    <AbsoluteFill style={{ backgroundColor: palette.bg }}>
-      {/* Slow-moving colored glows */}
+    <AbsoluteFill style={{ backgroundColor: palette.bg, overflow: "hidden" }}>
+      {/* Slow-moving ambient gradient mesh */}
       <AbsoluteFill
         style={{
-          backgroundImage: `radial-gradient(circle at ${glowX}% ${glowY}%, ${palette.glow} 0%, transparent 52%), radial-gradient(circle at ${glow2X}% ${glow2Y}%, ${palette.glow} 0%, transparent 42%)`,
+          backgroundImage: `radial-gradient(circle at ${glow1X}% ${glow1Y}%, ${palette.glow} 0%, transparent 56%), radial-gradient(circle at ${glow2X}% ${glow2Y}%, rgba(168, 85, 247, 0.16) 0%, transparent 48%)`,
         }}
       />
 
-      {/* Drifting grid, faded toward the edges */}
+      {/* Parallax drifting grid */}
       <AbsoluteFill
         style={{
-          backgroundImage: `linear-gradient(${palette.gridLine} 1px, transparent 1px), linear-gradient(90deg, ${palette.gridLine} 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(${palette.gridLine} 1.5px, transparent 1.5px), linear-gradient(90deg, ${palette.gridLine} 1.5px, transparent 1.5px)`,
           backgroundSize: "64px 64px",
-          backgroundPosition: `${drift}px ${drift}px`,
+          backgroundPosition: `${driftX}px ${driftY}px`,
           maskImage: gridMask,
           WebkitMaskImage: gridMask,
         }}
       />
 
-      {/* Floating particles */}
+      {/* Floating ambient particles */}
       {Array.from({ length: PARTICLES }).map((_, i) => {
-        const x = random(`px-${i}`) * THEME.width;
-        const size = 4 + random(`ps-${i}`) * 7;
-        const speed = 0.8 + random(`pv-${i}`) * 1.6;
+        const xBase = random(`px-${i}`) * THEME.width;
+        const x = xBase + Math.sin(frame / 28 + i) * 18;
+        const size = 5 + random(`ps-${i}`) * 8;
+        const speed = 1.4 + random(`pv-${i}`) * 2.2;
         const y0 = random(`py-${i}`) * THEME.height;
         const y = (((y0 - frame * speed) % THEME.height) + THEME.height) % THEME.height;
-        const opacity = 0.12 + random(`po-${i}`) * 0.28;
+        const opacity = 0.16 + random(`po-${i}`) * 0.34;
         return (
           <div
             key={i}
@@ -73,75 +61,13 @@ export const BackgroundStage: React.FC<BackgroundStageProps> = ({
               width: size,
               height: size,
               borderRadius: "50%",
-              backgroundColor: i % 3 === 0 ? palette.accent2 : palette.accent,
+              backgroundColor: i % 2 === 0 ? palette.accent : palette.accent2,
+              boxShadow: `0 0 12px ${palette.glowStrong}`,
               opacity,
             }}
           />
         );
       })}
-
-      {/* Top progress bar */}
-      <div
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          height: 8,
-          backgroundColor: palette.gridLine,
-        }}
-      >
-        <div
-          style={{
-            width: `${progress * 100}%`,
-            height: "100%",
-            backgroundImage: `linear-gradient(90deg, ${palette.accent}, ${palette.accent2})`,
-            boxShadow: `0 0 18px ${palette.glowStrong}`,
-          }}
-        />
-      </div>
-
-      {/* Header: title + scene counter */}
-      <div
-        style={{
-          position: "absolute",
-          top: 70,
-          left: THEME.safeZone.horizontal,
-          right: THEME.safeZone.horizontal,
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
-        <span
-          style={{
-            fontFamily: THEME.fonts.mono,
-            fontSize: 26,
-            fontWeight: 800,
-            color: palette.accent,
-            letterSpacing: 2,
-            textTransform: "uppercase",
-          }}
-        >
-          {title}
-        </span>
-        <span
-          style={{
-            fontFamily: THEME.fonts.mono,
-            fontSize: 24,
-            fontWeight: 700,
-            color: palette.textSecondary,
-            border: `2px solid ${palette.panelBorder}`,
-            backgroundColor: palette.panelBg,
-            borderRadius: 999,
-            padding: "8px 20px",
-          }}
-        >
-          <span style={{ color: palette.textPrimary }}>{pad2(sceneIndex + 1)}</span>
-          {" / "}
-          {pad2(sceneCount)}
-        </span>
-      </div>
 
       {children}
     </AbsoluteFill>

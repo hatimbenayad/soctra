@@ -91,6 +91,21 @@ class BlenderConfig:
 
 
 @dataclass
+class AudioConfig:
+    """SFX and background music mixing levels relative to voiceover."""
+
+    sfx_enabled: bool = True
+    sfx_dir: Path = field(default_factory=lambda: Path("assets/sfx"))
+    sfx_relative_db: float = -10.0
+    sfx_duck_db: float = -5.0
+    sfx_density: str = "medium"
+    bgm_enabled: bool = False
+    bgm_path: Path | None = None
+    bgm_relative_db: float = -22.0
+    bgm_duck_db: float = -6.0
+
+
+@dataclass
 class SoctraConfig:
     """Runtime configuration for Soctra."""
 
@@ -108,6 +123,7 @@ class SoctraConfig:
     research: ResearchConfig = field(default_factory=ResearchConfig)
     voice: VoiceConfig = field(default_factory=VoiceConfig)
     blender: BlenderConfig = field(default_factory=BlenderConfig)
+    audio: AudioConfig = field(default_factory=AudioConfig)
 
 
 @dataclass(frozen=True)

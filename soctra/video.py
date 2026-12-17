@@ -8,10 +8,32 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from soctra.models import SoctraError, ToolMissingError, VoiceResult
+from soctra.captions import classify_caption_keywords
+from soctra.config import load_config
+from soctra.models import AudioConfig, SoctraConfig, SoctraError, ToolMissingError, VoiceResult, WordTiming
+from soctra.motion_check import validate_motion_rules
+from soctra.sfx import load_sfx_catalogue, measure_audio_lufs, mix_video_audio, plan_sound_cues
 
 DEFAULT_VIDEO_DIR = Path(__file__).resolve().parent.parent / "video"
-VALID_SCENE_TYPES = frozenset({"panel", "code", "table", "popup", "diagram", "stat"})
+VALID_SCENE_TYPES = frozenset(
+    {
+        "kinetic_text",
+        "big_number",
+        "diagram",
+        "code",
+        "terminal",
+        "split",
+        "table",
+        "list",
+        "icon_grid",
+        "quote",
+        "chart",
+        # Legacy aliases kept compatible
+        "popup",
+        "panel",
+        "stat",
+    }
+)
 MIN_DIAGRAM_STEPS = 2
 MAX_DIAGRAM_STEPS = 6
 MAX_STATS = 5
@@ -25,14 +47,26 @@ class SceneSpec:
     title: str
     start: float
     end: float
+    icon: str | None = None
     body: list[str] = field(default_factory=list)
     code: str | None = None
     language: str | None = None
+    command: str | None = None
+    output: list[str] = field(default_factory=list)
     headers: list[str] = field(default_factory=list)
     rows: list[list[str]] = field(default_factory=list)
     badge: str | None = None
     steps: list[str] = field(default_factory=list)
+    step_icons: list[str] = field(default_factory=list)
     stats: list[dict[str, Any]] = field(default_factory=list)
+    number: float | int | None = None
+    prefix: str | None = None
+    suffix: str | None = None
+    bars: list[dict[str, Any]] = field(default_factory=list)
+    before: list[str] = field(default_factory=list)
+    after: list[str] = field(default_factory=list)
+    tiles: list[dict[str, str]] = field(default_factory=list)
+    quote_author: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
@@ -41,12 +75,18 @@ class SceneSpec:
             "start": round(self.start, 3),
             "end": round(self.end, 3),
         }
+        if self.icon is not None:
+            payload["icon"] = self.icon
         if self.body:
             payload["body"] = self.body
         if self.code is not None:
             payload["code"] = self.code
         if self.language is not None:
             payload["language"] = self.language
+        if self.command is not None:
+            payload["command"] = self.command
+        if self.output:
+            payload["output"] = self.output
         if self.headers:
             payload["headers"] = self.headers
         if self.rows:
@@ -55,8 +95,26 @@ class SceneSpec:
             payload["badge"] = self.badge
         if self.steps:
             payload["steps"] = self.steps
+        if self.step_icons:
+            payload["stepIcons"] = self.step_icons
         if self.stats:
             payload["stats"] = self.stats
+        if self.number is not None:
+            payload["number"] = self.number
+        if self.prefix is not None:
+            payload["prefix"] = self.prefix
+        if self.suffix is not None:
+            payload["suffix"] = self.suffix
+        if self.bars:
+            payload["bars"] = self.bars
+        if self.before:
+            payload["before"] = self.before
+        if self.after:
+            payload["after"] = self.after
+        if self.tiles:
+            payload["tiles"] = self.tiles
+        if self.quote_author is not None:
+            payload["quoteAuthor"] = self.quote_author
         return payload
 
 
@@ -90,8 +148,10 @@ def render_video(
     title: str = "Soctra",
     theme_mode: str = "dark",
     video_dir: Path | None = None,
+    config: SoctraConfig | None = None,
+    enforce_motion_rules: bool = True,
 ) -> Path:
-    """Render a 1080x1920 Remotion video synced to Kokoro voice audio and word timings."""
+    """Render a 1080x1920 Remotion video synced to Kokoro voice, keyword captions, and SFX."""
     if not scenes:
         raise SoctraError("Cannot render video with an empty scene list.")
     for idx, scene in enumerate(scenes):
@@ -119,27 +179,53 @@ def render_video(
         )
 
     timing_data = json.loads(timing_src.read_text(encoding="utf-8"))
-    words = timing_data.get("words", [])
+    raw_words = timing_data.get("words", [])
+    word_objs = [
+        WordTiming(word=str(w["word"]), start=float(w["start"]), end=float(w["end"]))
+        for w in raw_words
+    ]
+    caption_words = [cw.to_dict() for cw in classify_caption_keywords(word_objs)]
     total_duration = float(timing_data.get("total_duration", voice_result.total_duration))
+
+    sound_events = validate_motion_rules(scenes, total_duration) if enforce_motion_rules else []
+
+    cfg = config or load_config()
+    audio_cfg: AudioConfig = cfg.audio
 
     public_dir = remotion_dir / "public"
     public_dir.mkdir(parents=True, exist_ok=True)
     run_id = uuid.uuid4().hex[:8]
-    staged_audio_name = f"staged_{run_id}{audio_src.suffix}"
+    staged_audio_name = f"staged_{run_id}.wav"
     staged_audio_path = public_dir / staged_audio_name
     props_path = remotion_dir / f"staged_props_{run_id}.json"
     out_file = Path(output_path).resolve()
     out_file.parent.mkdir(parents=True, exist_ok=True)
 
     try:
-        shutil.copy2(audio_src, staged_audio_path)
+        if audio_cfg.sfx_enabled and sound_events:
+            catalogue = load_sfx_catalogue(audio_cfg.sfx_dir)
+            voice_lufs = measure_audio_lufs(audio_src)
+            cues = plan_sound_cues(
+                sound_events,
+                catalogue,
+                voice_lufs=voice_lufs,
+                sfx_relative_db=audio_cfg.sfx_relative_db,
+                density=audio_cfg.sfx_density,
+            )
+            bgm = audio_cfg.bgm_path if audio_cfg.bgm_enabled else None
+            mix_video_audio(audio_src, cues, word_objs, staged_audio_path, bgm_path=bgm, audio_cfg=audio_cfg)
+        else:
+            staged_audio_name = f"staged_{run_id}{audio_src.suffix}"
+            staged_audio_path = public_dir / staged_audio_name
+            shutil.copy2(audio_src, staged_audio_path)
+
         props = {
             "title": title,
             "audioFile": staged_audio_name,
             "totalDuration": total_duration,
             "themeMode": theme_mode,
             "scenes": [s.to_dict() for s in scenes],
-            "words": words,
+            "words": caption_words,
         }
         props_path.write_text(json.dumps(props, indent=2, ensure_ascii=False), encoding="utf-8")
 
