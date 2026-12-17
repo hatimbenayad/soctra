@@ -119,8 +119,9 @@ def test_synthesize_voice_empty_raises(tmp_path: Path) -> None:
 
 def test_missing_kokoro_raises_tool_missing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     def raise_missing():
-        raise ToolMissingError("kokoro is not installed")
+        raise ToolMissingError("kokoro-onnx is not installed")
 
-    monkeypatch.setattr("soctra.voice._load_kpipeline_cls", raise_missing)
+    monkeypatch.setattr("soctra.voice._load_kpipeline_cls", lambda: None)
+    monkeypatch.setattr("soctra.voice._load_kokoro_onnx_cls", raise_missing)
     with pytest.raises(ToolMissingError, match="kokoro"):
         synthesize_voice(["Hello"], output_dir=tmp_path)

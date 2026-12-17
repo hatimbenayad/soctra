@@ -5,12 +5,15 @@ import re
 import wave
 from pathlib import Path
 from typing import Any
+from urllib.error import URLError
+from urllib.request import urlretrieve
 
 import numpy as np
 
 from soctra.config import load_config
 from soctra.models import (
     ConfigError,
+    NetworkError,
     SoctraConfig,
     SoctraError,
     ToolMissingError,
@@ -22,6 +25,13 @@ from soctra.transcriber import _get_model
 
 KOKORO_SAMPLE_RATE = 24000
 
+_KOKORO_MODEL_URL = (
+    "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx"
+)
+_KOKORO_VOICES_URL = (
+    "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin"
+)
+
 _LANG_ALIASES: dict[str, str] = {
     "a": "a",
     "en": "a",
@@ -32,6 +42,7 @@ _LANG_ALIASES: dict[str, str] = {
     "es": "e",
     "f": "f",
     "fr": "f",
+    "fr-fr": "f",
     "h": "h",
     "hi": "h",
     "i": "i",
@@ -42,6 +53,18 @@ _LANG_ALIASES: dict[str, str] = {
     "pt": "p",
     "z": "z",
     "zh": "z",
+}
+
+_ONNX_LANG_MAP: dict[str, str] = {
+    "a": "en-us",
+    "b": "en-gb",
+    "e": "es",
+    "f": "fr-fr",
+    "h": "hi",
+    "i": "it",
+    "j": "ja",
+    "p": "pt-br",
+    "z": "cmn",
 }
 
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
@@ -59,11 +82,41 @@ def resolve_kokoro_lang(lang: str) -> str:
 def _load_kpipeline_cls() -> Any:
     try:
         from kokoro import KPipeline
+
+        return KPipeline
+    except ImportError:
+        return None
+
+
+def _load_kokoro_onnx_cls() -> Any:
+    try:
+        from kokoro_onnx import Kokoro
+
+        return Kokoro
     except ImportError as exc:
         raise ToolMissingError(
-            "kokoro is not installed. Install with: pip install kokoro soundfile"
+            "kokoro-onnx is not installed. Install with: pip install kokoro-onnx"
         ) from exc
-    return KPipeline
+
+
+def _ensure_kokoro_onnx_files(cache_dir: Path) -> tuple[Path, Path]:
+    kokoro_dir = Path(cache_dir) / "kokoro"
+    kokoro_dir.mkdir(parents=True, exist_ok=True)
+    model_path = kokoro_dir / "kokoro-v1.0.onnx"
+    voices_path = kokoro_dir / "voices-v1.0.bin"
+
+    for target, url in ((model_path, _KOKORO_MODEL_URL), (voices_path, _KOKORO_VOICES_URL)):
+        if target.is_file() and target.stat().st_size > 0:
+            continue
+        tmp_path = target.with_suffix(target.suffix + ".tmp")
+        try:
+            urlretrieve(url, tmp_path)
+            tmp_path.replace(target)
+        except (URLError, OSError) as exc:
+            tmp_path.unlink(missing_ok=True)
+            raise NetworkError(f"Failed to download Kokoro model file from {url}: {exc}") from exc
+
+    return model_path, voices_path
 
 
 def _resample_24k_to_16k(audio_24k: np.ndarray) -> np.ndarray:
@@ -141,7 +194,15 @@ def synthesize_voice(
 
     lang_code = resolve_kokoro_lang(cfg.voice.lang)
     kpipeline_cls = _load_kpipeline_cls()
-    pipeline = kpipeline_cls(lang_code=lang_code)
+    onnx_kokoro = None
+    pipeline = None
+
+    if kpipeline_cls is not None:
+        pipeline = kpipeline_cls(lang_code=lang_code)
+    else:
+        kokoro_cls = _load_kokoro_onnx_cls()
+        model_path, voices_path = _ensure_kokoro_onnx_files(cfg.cache_dir)
+        onnx_kokoro = kokoro_cls(str(model_path), str(voices_path))
 
     out_dir = Path(output_dir) if output_dir is not None else Path(cfg.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -151,30 +212,45 @@ def synthesize_voice(
     all_native_words: list[WordTiming] = []
     missing_native_tokens = False
     cursor = 0.0
+    sample_rate = KOKORO_SAMPLE_RATE
 
     for idx, scene_text in enumerate(scenes):
         scene_chunks: list[np.ndarray] = []
         scene_words: list[WordTiming] = []
         chunk_cursor = cursor
 
-        for result in pipeline(scene_text, voice=cfg.voice.name, speed=cfg.voice.speed):
-            chunk = np.asarray(result.audio, dtype=np.float32).reshape(-1)
-            if chunk.size == 0:
-                continue
-            scene_chunks.append(chunk)
-            chunk_dur = chunk.size / KOKORO_SAMPLE_RATE
-            native = _extract_native_tokens(getattr(result, "tokens", None), chunk_cursor)
-            if native:
-                scene_words.extend(native)
-            else:
-                missing_native_tokens = True
-            chunk_cursor += chunk_dur
+        if pipeline is not None:
+            for result in pipeline(scene_text, voice=cfg.voice.name, speed=cfg.voice.speed):
+                chunk = np.asarray(result.audio, dtype=np.float32).reshape(-1)
+                if chunk.size == 0:
+                    continue
+                scene_chunks.append(chunk)
+                chunk_dur = chunk.size / sample_rate
+                native = _extract_native_tokens(getattr(result, "tokens", None), chunk_cursor)
+                if native:
+                    scene_words.extend(native)
+                else:
+                    missing_native_tokens = True
+                chunk_cursor += chunk_dur
+        else:
+            onnx_lang = _ONNX_LANG_MAP[lang_code]
+            samples, sr = onnx_kokoro.create(
+                scene_text,
+                voice=cfg.voice.name,
+                speed=cfg.voice.speed,
+                lang=onnx_lang,
+            )
+            sample_rate = int(sr)
+            chunk = np.asarray(samples, dtype=np.float32).reshape(-1)
+            if chunk.size > 0:
+                scene_chunks.append(chunk)
+            missing_native_tokens = True
 
         if not scene_chunks:
             raise SoctraError(f"Kokoro produced empty audio for scene {idx + 1}.")
 
         scene_audio = np.concatenate(scene_chunks)
-        duration = scene_audio.size / KOKORO_SAMPLE_RATE
+        duration = scene_audio.size / sample_rate
         start = cursor
         end = cursor + duration
         cursor = end
@@ -227,7 +303,7 @@ def synthesize_voice(
 
     timing_payload = {
         "audio_path": str(wav_path),
-        "sample_rate": KOKORO_SAMPLE_RATE,
+        "sample_rate": sample_rate,
         "total_duration": round(cursor, 3),
         "language": lang_code,
         "voice": cfg.voice.name,
@@ -238,7 +314,7 @@ def synthesize_voice(
 
     return VoiceResult(
         audio_path=wav_path,
-        sample_rate=KOKORO_SAMPLE_RATE,
+        sample_rate=sample_rate,
         total_duration=cursor,
         language=lang_code,
         voice=cfg.voice.name,

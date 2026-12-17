@@ -51,3 +51,7 @@ This log records key technical choices made during the design and construction o
 ## D-012: Configurable Research Session/Daily Budget in `soctra.toml`
 - **Choice**: Store `max_reels_per_session` (default `30`) and `max_sessions_per_day` (default `2`) under `[research]` in `soctra.toml`.
 - **Why**: Keeps rate-limiting budgets easy to adjust without editing code or the agent skill.
+
+## D-013: Use `kokoro-onnx` for Kokoro-82M Synthesis on Python 3.13+
+- **Choice**: Use `kokoro-onnx` (`onnxruntime` + `espeakng-loader`) as the primary Kokoro-82M runtime, auto-caching `kokoro-v1.0.onnx` and `voices-v1.0.bin` in `<cache_dir>/kokoro/`.
+- **Why**: The PyTorch `kokoro` package requires Python `<3.13`, whereas `kokoro-onnx` runs the exact same Apache 2.0 Kokoro-82M weights on Python 3.13+ and shares `onnxruntime` with `faster-whisper`.
