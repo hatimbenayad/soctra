@@ -1,9 +1,18 @@
+import wave
 from pathlib import Path
 from types import SimpleNamespace
 import pytest
 
 from soctra.models import NoSpeechError, SoctraError
 from soctra.transcriber import clear_model_cache, transcribe_audio
+
+
+def _write_test_wav(path: Path) -> None:
+    with wave.open(str(path), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(16000)
+        wf.writeframes(b"\x00\x00" * 1600)
 
 
 class FakeWhisperModel:
@@ -15,8 +24,8 @@ class FakeWhisperModel:
     def __init__(self, model_size: str, device: str = "cpu", compute_type: str = "int8") -> None:
         self.__class__.init_calls.append((model_size, device, compute_type))
 
-    def transcribe(self, audio_path: str, **kwargs):
-        self.__class__.transcribe_calls.append({"audio_path": audio_path, **kwargs})
+    def transcribe(self, audio_data, **kwargs):
+        self.__class__.transcribe_calls.append({"audio_data": audio_data, **kwargs})
         info = SimpleNamespace(language=kwargs.get("language") or self.__class__.next_language)
         return iter(self.__class__.next_segments), info
 
@@ -34,7 +43,7 @@ def test_transcribe_audio_uses_vad_and_caches_model(tmp_path: Path, monkeypatch:
     monkeypatch.setattr("soctra.transcriber._load_whisper_model_cls", lambda: FakeWhisperModel)
 
     wav = tmp_path / "audio.wav"
-    wav.write_bytes(b"RIFF")
+    _write_test_wav(wav)
 
     segs, lang = transcribe_audio(wav, model_size="small", device="cpu", compute_type="int8")
     assert lang == "en"
@@ -55,7 +64,7 @@ def test_transcribe_audio_raises_no_speech_on_empty_segments(tmp_path: Path, mon
     monkeypatch.setattr("soctra.transcriber._load_whisper_model_cls", lambda: FakeWhisperModel)
 
     wav = tmp_path / "music.wav"
-    wav.write_bytes(b"RIFF")
+    _write_test_wav(wav)
 
     with pytest.raises(NoSpeechError, match="No speech detected"):
         transcribe_audio(wav)

@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+import wave
 from pathlib import Path
 from typing import Any
+
+import numpy as np
 
 from soctra.models import NoSpeechError, Segment, SoctraError, ToolMissingError
 
@@ -31,6 +34,17 @@ def _get_model(model_size: str, device: str, compute_type: str) -> Any:
     return _MODEL_CACHE[key]
 
 
+def _load_pcm16_wav(audio_path: Path) -> np.ndarray:
+    """Read a 16-bit PCM WAV file into a float32 numpy array normalized to [-1, 1]."""
+    try:
+        with wave.open(str(audio_path), "rb") as wf:
+            frames = wf.readframes(wf.getnframes())
+        samples = np.frombuffer(frames, dtype=np.int16).astype(np.float32) / 32768.0
+        return samples
+    except (wave.Error, OSError) as exc:
+        raise SoctraError(f"Could not read prepared WAV audio '{audio_path}': {exc}") from exc
+
+
 def transcribe_audio(
     audio_path: Path,
     model_size: str = "small",
@@ -40,12 +54,14 @@ def transcribe_audio(
     vad_filter: bool = True,
 ) -> tuple[list[Segment], str]:
     """Transcribe a 16 kHz mono WAV file locally with faster-whisper."""
-    if not Path(audio_path).is_file():
+    path = Path(audio_path)
+    if not path.is_file():
         raise SoctraError(f"Prepared audio file not found: {audio_path}")
 
+    audio_data = _load_pcm16_wav(path)
     model = _get_model(model_size, device, compute_type)
     raw_segments, info = model.transcribe(
-        str(audio_path),
+        audio_data,
         language=language,
         vad_filter=vad_filter,
     )

@@ -35,3 +35,7 @@ This log records key technical choices made during the design and construction o
 ## D-008: Plain-Language Error Hierarchy (`SoctraError`)
 - **Choice**: Define explicit exception subclasses (`UnsupportedURLError`, `PrivateVideoError`, `VideoNotFoundError`, `NoSpeechError`, `NetworkError`, `ToolMissingError`, `CookiesRequiredError`, `ConfigError`) that carry plain-language messages.
 - **Why**: Both the parent software and CLI can handle failures cleanly without raw stack traces or crashes, and batch jobs can record per-item errors without aborting the queue.
+
+## D-009: Load Prepared 16 kHz Mono WAV via `wave` + `numpy` for `faster-whisper`
+- **Choice**: Read the `ffmpeg`-converted 16 kHz mono 16-bit PCM `.wav` using Python's standard-library `wave` + `numpy` into a `float32` array before calling `WhisperModel.transcribe`.
+- **Why**: `faster-whisper 1.2.1` calls `av.open(..., metadata_errors="ignore")`, which raises `TypeError` with `av >= 19`. Passing a `float32` NumPy array bypasses `av.open` completely while keeping `ffmpeg` as the single audio decoder.
