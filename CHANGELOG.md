@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (develop)
+## 0.2.0 (2026-12-17)
 - Added `soctra-content-engine` agent skill (`.agents/skills/soctra-content-engine/SKILL.md`) and `[research]` budget config.
 - Added local `Kokoro-82M` (`kokoro-onnx`) TTS with word-by-word timing (`soctra.voice`).
 - Added Remotion `1080×1920` minimal 2D panel templates (`video/`) with single `theme.ts` and `soctra.video`.

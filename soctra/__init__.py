@@ -53,7 +53,7 @@ from soctra.video import SceneSpec, render_video
 from soctra.video_3d import generate_word_highlight_ass, render_blender_3d_video
 from soctra.voice import synthesize_voice
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",
