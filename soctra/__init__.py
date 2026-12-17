@@ -23,6 +23,7 @@ from soctra.models import (
     VoiceSegment,
     WordTiming,
 )
+from soctra.video import SceneSpec, render_video
 from soctra.voice import synthesize_voice
 
 __version__ = "0.1.0"
@@ -36,6 +37,7 @@ __all__ = [
     "NoSpeechError",
     "PrivateVideoError",
     "ResearchConfig",
+    "SceneSpec",
     "Segment",
     "SoctraConfig",
     "SoctraError",
@@ -50,6 +52,7 @@ __all__ = [
     "VoiceSegment",
     "WordTiming",
     "load_config",
+    "render_video",
     "synthesize_voice",
     "transcribe",
     "transcribe_batch",

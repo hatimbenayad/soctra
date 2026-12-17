@@ -55,3 +55,7 @@ This log records key technical choices made during the design and construction o
 ## D-013: Use `kokoro-onnx` for Kokoro-82M Synthesis on Python 3.13+
 - **Choice**: Use `kokoro-onnx` (`onnxruntime` + `espeakng-loader`) as the primary Kokoro-82M runtime, auto-caching `kokoro-v1.0.onnx` and `voices-v1.0.bin` in `<cache_dir>/kokoro/`.
 - **Why**: The PyTorch `kokoro` package requires Python `<3.13`, whereas `kokoro-onnx` runs the exact same Apache 2.0 Kokoro-82M weights on Python 3.13+ and shares `onnxruntime` with `faster-whisper`.
+
+## D-014: Remotion 1080×1920 2D Template Library with Single `theme.ts`
+- **Choice**: House the Remotion project in `video/` with all colors, fonts, and safe-zone dimensions in `video/src/theme.ts`, driven from Python via `soctra/video.py` (`render_video`).
+- **Why**: Keeps visual styling isolated in one file so colors/fonts can change without rewriting scenes, while Python remains the single orchestration entrypoint.

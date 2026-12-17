@@ -1,0 +1,98 @@
+import json
+from pathlib import Path
+from types import SimpleNamespace
+import pytest
+
+from soctra.models import SoctraError, ToolMissingError, VoiceResult
+from soctra.video import SceneSpec, render_video
+
+
+def _fake_voice_result(tmp_path: Path) -> VoiceResult:
+    wav = tmp_path / "voice.wav"
+    wav.write_bytes(b"RIFF")
+    timing = tmp_path / "voice.timing.json"
+    timing.write_text(
+        json.dumps(
+            {
+                "total_duration": 3.0,
+                "words": [{"word": "Hello", "start": 0.0, "end": 0.5}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    return VoiceResult(
+        audio_path=wav,
+        sample_rate=24000,
+        total_duration=3.0,
+        language="a",
+        voice="af_heart",
+        segments=[],
+        words=[],
+        timing_json_path=timing,
+    )
+
+
+def test_render_video_requires_non_empty_scenes(tmp_path: Path) -> None:
+    vr = _fake_voice_result(tmp_path)
+    with pytest.raises(SoctraError, match="empty"):
+        render_video([], vr, tmp_path / "out.mp4")
+
+
+def test_render_video_missing_node_raises_tool_missing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("shutil.which", lambda name: None)
+    vr = _fake_voice_result(tmp_path)
+    scenes = [SceneSpec(type="panel", title="Hi", start=0.0, end=3.0)]
+    with pytest.raises(ToolMissingError, match="Node.js"):
+        render_video(scenes, vr, tmp_path / "out.mp4")
+
+
+def test_render_video_missing_node_modules_raises_tool_missing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("shutil.which", lambda name: f"/usr/bin/{name}")
+    vr = _fake_voice_result(tmp_path)
+    video_dir = tmp_path / "video"
+    video_dir.mkdir()
+    scenes = [SceneSpec(type="panel", title="Hi", start=0.0, end=3.0)]
+    with pytest.raises(ToolMissingError, match="npm install"):
+        render_video(scenes, vr, tmp_path / "out.mp4", video_dir=video_dir)
+
+
+def test_render_video_invokes_remotion_and_cleans_staged_files(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("shutil.which", lambda name: f"/usr/bin/{name}")
+    vr = _fake_voice_result(tmp_path)
+    video_dir = tmp_path / "video"
+    (video_dir / "node_modules").mkdir(parents=True)
+    out_mp4 = tmp_path / "out" / "final.mp4"
+
+    captured: dict = {}
+
+    def fake_run(cmd, cwd=None, capture_output=True, text=True, check=False):
+        captured["cmd"] = cmd
+        captured["cwd"] = cwd
+        props_arg = [c for c in cmd if c.startswith("--props=")][0]
+        props_file = Path(props_arg.split("=", 1)[1])
+        captured["props"] = json.loads(props_file.read_text(encoding="utf-8"))
+        out_mp4.parent.mkdir(parents=True, exist_ok=True)
+        out_mp4.write_bytes(b"mp4bytes")
+        return SimpleNamespace(returncode=0, stdout="Rendered", stderr="")
+
+    monkeypatch.setattr("subprocess.run", fake_run)
+
+    scenes = [
+        SceneSpec(type="panel", title="Intro", start=0.0, end=1.5, body=["Point 1"]),
+        SceneSpec(type="code", title="Snippet", start=1.5, end=3.0, code="print('hi')", language="py"),
+    ]
+    res = render_video(scenes, vr, out_mp4, title="Demo", video_dir=video_dir)
+
+    assert res == out_mp4.resolve()
+    assert captured["cwd"] == str(video_dir)
+    assert captured["props"]["title"] == "Demo"
+    assert len(captured["props"]["scenes"]) == 2
+    assert len(captured["props"]["words"]) == 1
+    assert not list((video_dir / "public").glob("staged_*"))
+    assert not list(video_dir.glob("staged_props_*.json"))
