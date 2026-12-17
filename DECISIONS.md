@@ -80,3 +80,11 @@ This log records key technical choices made during the design and construction o
 - **Choice**: Upgrade the Remotion templates with a living background stage (drifting grid, glow, particles, progress bar, scene counter), scene enter/exit transitions, staggered per-element animation, typed/syntax-colored code, and two new explainer scene types: `diagram` (animated node → arrow flow) and `stat` (count-up bars). All colors/glows stay in `video/src/theme.ts`.
 - **Why**: The v1 output was static and bland (user feedback). Visual explainers (`diagram`, `stat`) let the video *show* how something works rather than only listing text, while Kokoro voice, scene structure and word-highlighted captions (all approved by the user) are unchanged.
 - **Validation**: `diagram` requires 2-6 non-empty steps; `stat` requires 1-5 stats with a label and numeric value, so bad agent output fails fast with a plain-language `SoctraError` instead of a broken render.
+
+### D-018: Cardless Editorial Motion System (`feat/editorial-ui`)
+- **Choice**: Remove default rounded-rectangle cards/borders, scene counters, and multi-glow clutter. Adopt a 3-level editorial type scale (`220/150/96/60/38`), left-aligned top-third anchor inside the safe box (`x: 64..932`, `y: 140..1310`), 4-layer `BackgroundStage` (spotlight, counterpoint glow, 5% parallax ghost word, `256px` tiled `grain.png`, vignette), `@remotion/google-fonts`, `@remotion/layout-utils` (`fitText`), and `@remotion/paths` (`evolvePath`, `getPointAtLength`).
+- **Why**: Full-screen typography, real SVG motion, and restrained emphasis (max 1 glow per frame) replace the generic template-card look while preserving Kokoro voice, Wyzowl SFX mix/ducking, keyword captions, and `ExplainerProps`/`SceneSpec` compatibility.
+
+### D-019: PAPER Selected as Default Editorial Theme
+- **Choice**: Lock `PAPER` (`#F2EDE4` warm paper, `#14110F` ink, `#E8452C` vermilion accent, `#2B3A67` secondary, `#FFD84D` highlighter, `Bricolage Grotesque` + `JetBrains Mono`) as the default `theme_mode` in `soctra/video.py` and `soctra/pipeline.py`, while keeping `SWISS` and `EMBER` available.
+- **Why**: User reviewed all 9 rendered preview stills (`SWISS`, `PAPER`, `EMBER` × `hook`, `bignum`, `diagram`) and selected `PAPER`.

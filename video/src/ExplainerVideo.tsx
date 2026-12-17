@@ -77,7 +77,13 @@ export const ExplainerVideo: React.FC<ExplainerProps> = ({
     }
   }
   const palette = getPalette(themeMode, Boolean(activeScene?.invert));
-  const ghost = activeScene?.ghost ?? (activeScene?.number !== undefined ? String(activeScene.number) : undefined);
+  const ghost =
+    activeScene?.ghost ??
+    (activeScene?.number !== undefined
+      ? String(activeScene.number)
+      : activeScene?.title
+        ? activeScene.title.trim().split(/\s+/)[0].replace(/[^A-Za-z0-9]/g, "").toUpperCase()
+        : undefined);
 
   return (
     <BackgroundStage palette={palette} ghost={ghost}>

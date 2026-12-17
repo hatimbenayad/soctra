@@ -146,7 +146,7 @@ def render_video(
     voice_result: VoiceResult,
     output_path: Path,
     title: str = "Soctra",
-    theme_mode: str = "dark",
+    theme_mode: str = "paper",
     video_dir: Path | None = None,
     config: SoctraConfig | None = None,
     enforce_motion_rules: bool = True,
