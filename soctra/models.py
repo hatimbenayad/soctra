@@ -64,6 +64,14 @@ VALID_MODEL_SIZES: frozenset[str] = frozenset(
 
 
 @dataclass
+class ResearchConfig:
+    """Budget settings for Instagram browser research."""
+
+    max_reels_per_session: int = 30
+    max_sessions_per_day: int = 2
+
+
+@dataclass
 class SoctraConfig:
     """Runtime configuration for Soctra."""
 
@@ -78,6 +86,7 @@ class SoctraConfig:
     temp_dir: Path = field(default_factory=lambda: Path(".soctra_tmp"))
     keep_audio: bool = False
     check_ytdlp_updates: bool = True
+    research: ResearchConfig = field(default_factory=ResearchConfig)
 
 
 @dataclass(frozen=True)

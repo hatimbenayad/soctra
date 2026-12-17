@@ -4,7 +4,7 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
-from soctra.models import VALID_MODEL_SIZES, ConfigError, SoctraConfig
+from soctra.models import VALID_MODEL_SIZES, ConfigError, ResearchConfig, SoctraConfig
 
 _PATH_FIELDS = ("cookies_file", "cache_dir", "output_dir", "temp_dir")
 
@@ -45,6 +45,15 @@ def load_config(
     for key, value in raw.items():
         if key not in valid_fields:
             raise ConfigError(f"Unknown config option '{key}' in {resolved_path or 'overrides'}.")
+        if key == "research":
+            if not isinstance(value, dict):
+                raise ConfigError("Config section [research] must be a table.")
+            valid_research = set(ResearchConfig.__dataclass_fields__.keys())
+            for rk, rv in value.items():
+                if rk not in valid_research:
+                    raise ConfigError(f"Unknown option '{rk}' in [research].")
+                setattr(cfg.research, rk, rv)
+            continue
         if key in _PATH_FIELDS and value is not None:
             value = Path(value)
         setattr(cfg, key, value)
@@ -68,3 +77,8 @@ def _validate_config(cfg: SoctraConfig) -> None:
             f"Configured cookies_file does not exist: {cfg.cookies_file}. "
             "Provide a valid Netscape-format cookies file or remove the setting."
         )
+
+    if not isinstance(cfg.research.max_reels_per_session, int) or cfg.research.max_reels_per_session <= 0:
+        raise ConfigError("Invalid [research].max_reels_per_session: must be a positive integer.")
+    if not isinstance(cfg.research.max_sessions_per_day, int) or cfg.research.max_sessions_per_day <= 0:
+        raise ConfigError("Invalid [research].max_sessions_per_day: must be a positive integer.")
