@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.0 (2026-12-18)
+- **Sound Effects & Relative-to-Voice Mixing (`soctra.sfx`)**:
+  - Integrated Wyzowl SFX Kit (`CC0-1.0`, pinned commit `92780e7ab0cdfb557497a988089c7412`, documented in `ASSETS.md`).
+  - Placed SFX cues at `max(0, event_time - sync.at)` with variant rotation (no back-to-back repeats) and density throttling.
+  - Measured voiceover loudness (`measure_audio_lufs`) and mixed SFX relative to voice (`[audio].sfx_relative_db = -10.0`) with speech-interval ducking in `soctra.toml`.
+- **Motion Rulebook & 0.5s Frame-Diff Verification (`soctra.motion_check`)**:
+  - Enforced hook-first opening, no consecutive duplicate scene types, matching visual icons, and beat spacing.
+  - Added `extract_interval_frames` (0.5s intervals) and `verify_rendered_motion` pixel-diff check to catch static renders.
+- **Smart Keyword Captions (`soctra.captions` + `WordCaptions.tsx`)**:
+  - Capped highlights at 1–2 meaningful keywords per 5-word chunk (numbers, tech terms, action verbs; stopwords excluded) inside the TikTok-safe zone.
+  - Improved `soctra.voice` word-timestamp extraction with `vad_filter=True` and script `initial_prompt` alignment.
+- **Remotion Stage 1 Motion UI**:
+  - Removed slide-deck counters, corner tags, and top progress bar; added continuous camera push-in, `lucide-react` icons (`VisualIcon`), `KineticTextScene`, `BigNumberScene` (integer count-ups), and icon-equipped `DiagramCard`.
+
 ## 0.3.0 (2026-12-18)
 - Upgraded Remotion 1080×1920 templates to **v2 motion design** (`video/src/`):
   - Living `BackgroundStage` with drifting grid, radial glow, floating particles, top progress bar, and scene counter.
