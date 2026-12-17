@@ -23,6 +23,18 @@ from soctra.models import (
     VoiceSegment,
     WordTiming,
 )
+from soctra.research import (
+    BudgetExceededError,
+    RankedTopic,
+    ReelObservation,
+    ResearchBudget,
+    ResearchSession,
+    ResearchStoppedError,
+    check_page_safety,
+    collect_reel_observation,
+    rank_observations,
+    save_research_report,
+)
 from soctra.video import SceneSpec, render_video
 from soctra.voice import synthesize_voice
 
@@ -30,13 +42,19 @@ __version__ = "0.1.0"
 
 __all__ = [
     "__version__",
+    "BudgetExceededError",
     "ConfigError",
     "CookiesRequiredError",
     "JobStatus",
     "NetworkError",
     "NoSpeechError",
     "PrivateVideoError",
+    "RankedTopic",
+    "ReelObservation",
+    "ResearchBudget",
     "ResearchConfig",
+    "ResearchSession",
+    "ResearchStoppedError",
     "SceneSpec",
     "Segment",
     "SoctraConfig",
@@ -51,8 +69,12 @@ __all__ = [
     "VoiceResult",
     "VoiceSegment",
     "WordTiming",
+    "check_page_safety",
+    "collect_reel_observation",
     "load_config",
+    "rank_observations",
     "render_video",
+    "save_research_report",
     "synthesize_voice",
     "transcribe",
     "transcribe_batch",
