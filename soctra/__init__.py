@@ -9,6 +9,7 @@ from soctra.models import (
     NetworkError,
     NoSpeechError,
     PrivateVideoError,
+    ResearchConfig,
     Segment,
     SoctraConfig,
     SoctraError,
@@ -17,18 +18,65 @@ from soctra.models import (
     UnsupportedURLError,
     VideoNotFoundError,
     VideoRef,
+    VoiceConfig,
+    VoiceResult,
+    VoiceSegment,
+    WordTiming,
 )
+from soctra.pipeline import (
+    PipelineResult,
+    PipelineStatus,
+    ScriptScene,
+    build_video_from_script,
+    run_pipeline_background,
+)
+from soctra.publish import (
+    ApprovalRequiredError,
+    PublishPackage,
+    PublishPreview,
+    authorize_tiktok_publish,
+    prepare_tiktok_publish,
+)
+from soctra.research import (
+    BudgetExceededError,
+    RankedTopic,
+    ReelObservation,
+    ResearchBudget,
+    ResearchSession,
+    ResearchStoppedError,
+    check_page_safety,
+    collect_reel_observation,
+    rank_observations,
+    save_research_report,
+)
+from soctra.video import SceneSpec, render_video
+from soctra.video_3d import generate_word_highlight_ass, render_blender_3d_video
+from soctra.voice import synthesize_voice
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",
+    "BudgetExceededError",
+    "ApprovalRequiredError",
     "ConfigError",
     "CookiesRequiredError",
     "JobStatus",
     "NetworkError",
     "NoSpeechError",
+    "PipelineResult",
+    "PipelineStatus",
     "PrivateVideoError",
+    "PublishPackage",
+    "PublishPreview",
+    "RankedTopic",
+    "ReelObservation",
+    "ResearchBudget",
+    "ResearchConfig",
+    "ResearchSession",
+    "ResearchStoppedError",
+    "SceneSpec",
+    "ScriptScene",
     "Segment",
     "SoctraConfig",
     "SoctraError",
@@ -38,7 +86,23 @@ __all__ = [
     "UnsupportedURLError",
     "VideoNotFoundError",
     "VideoRef",
+    "VoiceConfig",
+    "VoiceResult",
+    "VoiceSegment",
+    "WordTiming",
+    "authorize_tiktok_publish",
+    "build_video_from_script",
+    "check_page_safety",
+    "collect_reel_observation",
+    "generate_word_highlight_ass",
     "load_config",
+    "prepare_tiktok_publish",
+    "rank_observations",
+    "render_blender_3d_video",
+    "render_video",
+    "run_pipeline_background",
+    "save_research_report",
+    "synthesize_voice",
     "transcribe",
     "transcribe_batch",
 ]

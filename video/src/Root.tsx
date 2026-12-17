@@ -1,0 +1,45 @@
+import React from "react";
+import { Composition } from "remotion";
+import { ExplainerVideo } from "./ExplainerVideo";
+import { THEME } from "./theme";
+import type { ExplainerProps } from "./types";
+
+const defaultProps: ExplainerProps = {
+  title: "Soctra Explainer",
+  audioFile: "",
+  totalDuration: 5,
+  themeMode: "dark",
+  scenes: [
+    {
+      type: "panel",
+      title: "Soctra Video Template",
+      body: ["Minimal 2D panels", "Synced word-by-word captions"],
+      start: 0,
+      end: 5,
+    },
+  ],
+  words: [],
+};
+
+export const RemotionRoot: React.FC = () => {
+  return (
+    <Composition
+      id="ExplainerVideo"
+      component={ExplainerVideo}
+      durationInFrames={THEME.fps * 5}
+      fps={THEME.fps}
+      width={THEME.width}
+      height={THEME.height}
+      defaultProps={defaultProps}
+      calculateMetadata={({ props }) => {
+        const frames = Math.max(1, Math.ceil((props.totalDuration || 5) * THEME.fps));
+        return {
+          durationInFrames: frames,
+          fps: THEME.fps,
+          width: THEME.width,
+          height: THEME.height,
+        };
+      }}
+    />
+  );
+};

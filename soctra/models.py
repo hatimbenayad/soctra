@@ -64,6 +64,23 @@ VALID_MODEL_SIZES: frozenset[str] = frozenset(
 
 
 @dataclass
+class ResearchConfig:
+    """Budget settings for Instagram browser research."""
+
+    max_reels_per_session: int = 30
+    max_sessions_per_day: int = 2
+
+
+@dataclass
+class VoiceConfig:
+    """Local Kokoro TTS settings."""
+
+    lang: str = "a"
+    name: str = "af_heart"
+    speed: float = 1.0
+
+
+@dataclass
 class SoctraConfig:
     """Runtime configuration for Soctra."""
 
@@ -78,6 +95,8 @@ class SoctraConfig:
     temp_dir: Path = field(default_factory=lambda: Path(".soctra_tmp"))
     keep_audio: bool = False
     check_ytdlp_updates: bool = True
+    research: ResearchConfig = field(default_factory=ResearchConfig)
+    voice: VoiceConfig = field(default_factory=VoiceConfig)
 
 
 @dataclass(frozen=True)
@@ -164,3 +183,51 @@ class JobStatus:
     message: str = ""
     result: TranscriptResult | None = None
     error: str | None = None
+
+
+@dataclass(frozen=True)
+class WordTiming:
+    """Single word timestamp for word-by-word caption highlighting."""
+
+    word: str
+    start: float
+    end: float
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"word": self.word, "start": round(self.start, 3), "end": round(self.end, 3)}
+
+
+@dataclass(frozen=True)
+class VoiceSegment:
+    """Synthesized sentence/scene with timing and word-level timestamps."""
+
+    index: int
+    text: str
+    start: float
+    end: float
+    duration: float
+    words: list[WordTiming] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "index": self.index,
+            "text": self.text,
+            "start": round(self.start, 3),
+            "end": round(self.end, 3),
+            "duration": round(self.duration, 3),
+            "words": [w.to_dict() for w in self.words],
+        }
+
+
+@dataclass
+class VoiceResult:
+    """Complete Kokoro voiceover output with audio and timing metadata."""
+
+    audio_path: Path
+    sample_rate: int
+    total_duration: float
+    language: str
+    voice: str
+    segments: list[VoiceSegment]
+    words: list[WordTiming]
+    timing_json_path: Path

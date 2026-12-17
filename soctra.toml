@@ -26,3 +26,12 @@ keep_audio = false
 
 # Check for yt-dlp updates on CLI startup
 check_ytdlp_updates = true
+
+[research]
+max_reels_per_session = 30
+max_sessions_per_day = 2
+
+[voice]
+lang = "a"
+name = "af_heart"
+speed = 1.0

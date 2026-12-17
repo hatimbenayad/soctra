@@ -4,7 +4,7 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
-from soctra.models import VALID_MODEL_SIZES, ConfigError, SoctraConfig
+from soctra.models import VALID_MODEL_SIZES, ConfigError, ResearchConfig, SoctraConfig, VoiceConfig
 
 _PATH_FIELDS = ("cookies_file", "cache_dir", "output_dir", "temp_dir")
 
@@ -45,6 +45,24 @@ def load_config(
     for key, value in raw.items():
         if key not in valid_fields:
             raise ConfigError(f"Unknown config option '{key}' in {resolved_path or 'overrides'}.")
+        if key == "research":
+            if not isinstance(value, dict):
+                raise ConfigError("Config section [research] must be a table.")
+            valid_research = set(ResearchConfig.__dataclass_fields__.keys())
+            for rk, rv in value.items():
+                if rk not in valid_research:
+                    raise ConfigError(f"Unknown option '{rk}' in [research].")
+                setattr(cfg.research, rk, rv)
+            continue
+        if key == "voice":
+            if not isinstance(value, dict):
+                raise ConfigError("Config section [voice] must be a table.")
+            valid_voice = set(VoiceConfig.__dataclass_fields__.keys())
+            for vk, vv in value.items():
+                if vk not in valid_voice:
+                    raise ConfigError(f"Unknown option '{vk}' in [voice].")
+                setattr(cfg.voice, vk, vv)
+            continue
         if key in _PATH_FIELDS and value is not None:
             value = Path(value)
         setattr(cfg, key, value)
@@ -68,3 +86,16 @@ def _validate_config(cfg: SoctraConfig) -> None:
             f"Configured cookies_file does not exist: {cfg.cookies_file}. "
             "Provide a valid Netscape-format cookies file or remove the setting."
         )
+
+    if not isinstance(cfg.research.max_reels_per_session, int) or cfg.research.max_reels_per_session <= 0:
+        raise ConfigError("Invalid [research].max_reels_per_session: must be a positive integer.")
+    if not isinstance(cfg.research.max_sessions_per_day, int) or cfg.research.max_sessions_per_day <= 0:
+        raise ConfigError("Invalid [research].max_sessions_per_day: must be a positive integer.")
+
+    if not isinstance(cfg.voice.lang, str) or not cfg.voice.lang.strip():
+        raise ConfigError("Invalid [voice].lang: must be a non-empty language code (e.g. 'a' or 'en-us').")
+    if not isinstance(cfg.voice.name, str) or not cfg.voice.name.strip():
+        raise ConfigError("Invalid [voice].name: must be a non-empty voice name (e.g. 'af_heart').")
+    if not isinstance(cfg.voice.speed, (int, float)) or not (0.5 <= float(cfg.voice.speed) <= 2.0):
+        raise ConfigError("Invalid [voice].speed: must be between 0.5 and 2.0.")
+    cfg.voice.speed = float(cfg.voice.speed)

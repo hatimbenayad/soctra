@@ -39,3 +39,23 @@ This log records key technical choices made during the design and construction o
 ## D-009: Load Prepared 16 kHz Mono WAV via `wave` + `numpy` for `faster-whisper`
 - **Choice**: Read the `ffmpeg`-converted 16 kHz mono 16-bit PCM `.wav` using Python's standard-library `wave` + `numpy` into a `float32` array before calling `WhisperModel.transcribe`.
 - **Why**: `faster-whisper 1.2.1` calls `av.open(..., metadata_errors="ignore")`, which raises `TypeError` with `av >= 19`. Passing a `float32` NumPy array bypasses `av.open` completely while keeping `ffmpeg` as the single audio decoder.
+
+## D-010: Versioned Content Engine Skill in `.agents/skills/soctra-content-engine/SKILL.md`
+- **Choice**: Store the `Soctra Content Engine` skill inside the repository at `.agents/skills/soctra-content-engine/SKILL.md`.
+- **Why**: Keeping it in-repo versions the research, creation, and publishing rules alongside the code and ensures any coding agent opening the workspace discovers it automatically.
+
+## D-011: Local Voiceover with `Kokoro-82M` and Word-by-Word Timing
+- **Choice**: Use `Kokoro-82M` (Apache 2.0) on CPU via a `[voice]` table (`lang`, `name`, `speed`) in `soctra.toml`, exporting both a 24 kHz `.wav` and `.timing.json` with per-sentence and word-by-word timestamps (using Soctra's `faster-whisper` `word_timestamps=True` whenever Kokoro does not provide word timings).
+- **Why**: Apache 2.0 weights are safe for commercial use, `[voice]` keeps `soctra.toml` clean, and word-by-word timing is required for TikTok-style highlighted captions.
+
+## D-012: Configurable Research Session/Daily Budget in `soctra.toml`
+- **Choice**: Store `max_reels_per_session` (default `30`) and `max_sessions_per_day` (default `2`) under `[research]` in `soctra.toml`.
+- **Why**: Keeps rate-limiting budgets easy to adjust without editing code or the agent skill.
+
+## D-013: Use `kokoro-onnx` for Kokoro-82M Synthesis on Python 3.13+
+- **Choice**: Use `kokoro-onnx` (`onnxruntime` + `espeakng-loader`) as the primary Kokoro-82M runtime, auto-caching `kokoro-v1.0.onnx` and `voices-v1.0.bin` in `<cache_dir>/kokoro/`.
+- **Why**: The PyTorch `kokoro` package requires Python `<3.13`, whereas `kokoro-onnx` runs the exact same Apache 2.0 Kokoro-82M weights on Python 3.13+ and shares `onnxruntime` with `faster-whisper`.
+
+## D-014: Remotion 1080×1920 2D Template Library with Single `theme.ts`
+- **Choice**: House the Remotion project in `video/` with all colors, fonts, and safe-zone dimensions in `video/src/theme.ts`, driven from Python via `soctra/video.py` (`render_video`).
+- **Why**: Keeps visual styling isolated in one file so colors/fonts can change without rewriting scenes, while Python remains the single orchestration entrypoint.
