@@ -60,7 +60,7 @@ def test_synthesize_voice_with_whisper_word_fallback(tmp_path: Path, monkeypatch
     monkeypatch.setattr("soctra.voice._load_kpipeline_cls", lambda: FakeKPipeline)
     monkeypatch.setattr(
         "soctra.voice._extract_words_with_whisper",
-        lambda audio_24k, cfg: [
+        lambda audio_24k, cfg, **kwargs: [
             WordTiming("First", 0.0, 0.2),
             WordTiming("scene.", 0.25, 0.45),
             WordTiming("Second", 0.5, 0.7),

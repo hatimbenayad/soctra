@@ -41,3 +41,13 @@ width = 1080
 height = 1920
 fps = 30
 render_dir = "output/blender"
+
+[audio]
+sfx_enabled = true
+sfx_dir = "assets/sfx"
+sfx_relative_db = -10.0
+sfx_duck_db = -5.0
+sfx_density = "medium"
+bgm_enabled = false
+bgm_relative_db = -22.0
+bgm_duck_db = -6.0

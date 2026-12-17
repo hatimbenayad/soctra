@@ -1,8 +1,10 @@
 """Soctra: Local, 100% free social media video link to timestamped transcript."""
 
 from soctra.api import TranscriptQueue, transcribe, transcribe_batch
+from soctra.captions import CaptionWord, classify_caption_keywords
 from soctra.config import load_config
 from soctra.models import (
+    AudioConfig,
     BlenderConfig,
     ConfigError,
     CookiesRequiredError,
@@ -23,6 +25,12 @@ from soctra.models import (
     VoiceResult,
     VoiceSegment,
     WordTiming,
+)
+from soctra.motion_check import (
+    MotionRuleError,
+    extract_interval_frames,
+    validate_motion_rules,
+    verify_rendered_motion,
 )
 from soctra.pipeline import (
     PipelineResult,
@@ -50,6 +58,15 @@ from soctra.research import (
     rank_observations,
     save_research_report,
 )
+from soctra.sfx import (
+    SoundCue,
+    SoundEntry,
+    SoundEvent,
+    load_sfx_catalogue,
+    measure_audio_lufs,
+    mix_video_audio,
+    plan_sound_cues,
+)
 from soctra.video import SceneSpec, render_video
 from soctra.video_3d import (
     blender_render_settings,
@@ -58,16 +75,19 @@ from soctra.video_3d import (
 )
 from soctra.voice import synthesize_voice
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "__version__",
-    "BudgetExceededError",
     "ApprovalRequiredError",
+    "AudioConfig",
     "BlenderConfig",
+    "BudgetExceededError",
+    "CaptionWord",
     "ConfigError",
     "CookiesRequiredError",
     "JobStatus",
+    "MotionRuleError",
     "NetworkError",
     "NoSpeechError",
     "PipelineResult",
@@ -86,6 +106,9 @@ __all__ = [
     "Segment",
     "SoctraConfig",
     "SoctraError",
+    "SoundCue",
+    "SoundEntry",
+    "SoundEvent",
     "ToolMissingError",
     "TranscriptQueue",
     "TranscriptResult",
@@ -100,9 +123,15 @@ __all__ = [
     "blender_render_settings",
     "build_video_from_script",
     "check_page_safety",
+    "classify_caption_keywords",
     "collect_reel_observation",
+    "extract_interval_frames",
     "generate_word_highlight_ass",
     "load_config",
+    "load_sfx_catalogue",
+    "measure_audio_lufs",
+    "mix_video_audio",
+    "plan_sound_cues",
     "prepare_tiktok_publish",
     "rank_observations",
     "render_blender_3d_video",
@@ -112,4 +141,6 @@ __all__ = [
     "synthesize_voice",
     "transcribe",
     "transcribe_batch",
+    "validate_motion_rules",
+    "verify_rendered_motion",
 ]

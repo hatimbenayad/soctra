@@ -1,14 +1,13 @@
 from __future__ import annotations
 
-import shutil
-import subprocess
 import threading
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
 from soctra.config import load_config
-from soctra.models import SoctraConfig, SoctraError, ToolMissingError, VoiceResult
+from soctra.models import SoctraConfig, SoctraError, VoiceResult
+from soctra.motion_check import extract_interval_frames, verify_rendered_motion
 from soctra.video import SceneSpec, render_video
 from soctra.voice import synthesize_voice
 
@@ -20,14 +19,26 @@ class ScriptScene:
     type: str
     title: str
     narration: str
+    icon: str | None = None
     body: list[str] = field(default_factory=list)
     code: str | None = None
     language: str | None = None
+    command: str | None = None
+    output: list[str] = field(default_factory=list)
     headers: list[str] = field(default_factory=list)
     rows: list[list[str]] = field(default_factory=list)
     badge: str | None = None
     steps: list[str] = field(default_factory=list)
+    step_icons: list[str] = field(default_factory=list)
     stats: list[dict[str, Any]] = field(default_factory=list)
+    number: float | int | None = None
+    prefix: str | None = None
+    suffix: str | None = None
+    bars: list[dict[str, Any]] = field(default_factory=list)
+    before: list[str] = field(default_factory=list)
+    after: list[str] = field(default_factory=list)
+    tiles: list[dict[str, str]] = field(default_factory=list)
+    quote_author: str | None = None
 
 
 @dataclass
@@ -69,33 +80,6 @@ def _emit(
     return status
 
 
-def _extract_check_frames(video_path: Path, scenes: list[SceneSpec], frames_dir: Path) -> list[Path]:
-    if shutil.which("ffmpeg") is None:
-        raise ToolMissingError("ffmpeg is required to extract frame-by-frame readability checks.")
-
-    frames_dir.mkdir(parents=True, exist_ok=True)
-    extracted: list[Path] = []
-    for idx, scene in enumerate(scenes):
-        midpoint = max(0.0, (scene.start + scene.end) / 2.0)
-        frame_path = frames_dir / f"scene_{idx + 1:02d}.jpg"
-        cmd = [
-            "ffmpeg",
-            "-y",
-            "-ss",
-            f"{midpoint:.3f}",
-            "-i",
-            str(video_path),
-            "-frames:v",
-            "1",
-            str(frame_path),
-        ]
-        proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
-        if proc.returncode != 0 or not frame_path.is_file():
-            raise SoctraError(f"ffmpeg failed to extract check frame for scene {idx + 1}.")
-        extracted.append(frame_path)
-    return extracted
-
-
 def build_video_from_script(
     title: str,
     scenes: list[ScriptScene],
@@ -105,8 +89,9 @@ def build_video_from_script(
     theme_mode: str = "dark",
     config: SoctraConfig | None = None,
     on_progress: PipelineCallback | None = None,
+    verify_motion: bool = True,
 ) -> PipelineResult:
-    """Run voice -> scene timing -> Remotion render -> frame check, pausing for approval."""
+    """Run voice -> scene timing -> Remotion render + SFX -> 0.5s motion check, pausing for approval."""
     if not scenes:
         raise SoctraError("Cannot build video from an empty scene list.")
     for idx, s in enumerate(scenes):
@@ -133,28 +118,44 @@ def build_video_from_script(
                 title=scene.title,
                 start=seg.start,
                 end=seg.end,
+                icon=scene.icon,
                 body=scene.body,
                 code=scene.code,
                 language=scene.language,
+                command=scene.command,
+                output=scene.output,
                 headers=scene.headers,
                 rows=scene.rows,
                 badge=scene.badge,
                 steps=scene.steps,
+                step_icons=scene.step_icons,
                 stats=scene.stats,
+                number=scene.number,
+                prefix=scene.prefix,
+                suffix=scene.suffix,
+                bars=scene.bars,
+                before=scene.before,
+                after=scene.after,
+                tiles=scene.tiles,
+                quote_author=scene.quote_author,
             )
         )
 
-    _emit(on_progress, "rendering_video", 0.55, "Rendering 1080x1920 Remotion video")
+    _emit(on_progress, "rendering_video", 0.55, "Rendering 1080x1920 Remotion video with SFX")
     video_path = render_video(
         scene_specs,
         voice_result,
         out_dir / f"{stem}.mp4",
         title=title,
         theme_mode=theme_mode,
+        config=cfg,
+        enforce_motion_rules=verify_motion,
     )
 
-    _emit(on_progress, "extracting_frames", 0.85, "Extracting check frames for readability review")
-    check_frames = _extract_check_frames(video_path, scene_specs, out_dir / f"{stem}_frames")
+    _emit(on_progress, "extracting_frames", 0.85, "Extracting 0.5s check frames and verifying motion")
+    check_frames = extract_interval_frames(video_path, out_dir / f"{stem}_frames", interval_sec=0.5)
+    if verify_motion:
+        verify_rendered_motion(check_frames)
 
     result = PipelineResult(
         video_path=video_path,

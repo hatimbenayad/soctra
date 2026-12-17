@@ -67,6 +67,18 @@ _ONNX_LANG_MAP: dict[str, str] = {
     "z": "cmn",
 }
 
+_WHISPER_LANG_MAP: dict[str, str] = {
+    "a": "en",
+    "b": "en",
+    "e": "es",
+    "f": "fr",
+    "h": "hi",
+    "i": "it",
+    "j": "ja",
+    "p": "pt",
+    "z": "zh",
+}
+
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 
 
@@ -128,22 +140,31 @@ def _resample_24k_to_16k(audio_24k: np.ndarray) -> np.ndarray:
     return np.interp(x_new, x_old, audio_24k).astype(np.float32)
 
 
-def _extract_words_with_whisper(audio_24k: np.ndarray, cfg: SoctraConfig) -> list[WordTiming]:
-    """Run local faster-whisper with word_timestamps=True on generated audio."""
+def _extract_words_with_whisper(
+    audio_24k: np.ndarray,
+    cfg: SoctraConfig,
+    prompt_text: str = "",
+    lang_code: str = "a",
+) -> list[WordTiming]:
+    """Run local faster-whisper with word_timestamps=True and VAD on generated audio."""
     audio_16k = _resample_24k_to_16k(audio_24k)
     model = _get_model(cfg.model_size, cfg.device, cfg.compute_type)
+    whisper_lang = _WHISPER_LANG_MAP.get(lang_code)
     raw_segments, _ = model.transcribe(
         audio_16k,
-        language=None,
-        vad_filter=False,
+        language=whisper_lang,
+        vad_filter=True,
         word_timestamps=True,
+        initial_prompt=prompt_text or None,
     )
     words: list[WordTiming] = []
     for seg in raw_segments:
         for w in getattr(seg, "words", None) or []:
             text = str(w.word).strip()
-            if text:
-                words.append(WordTiming(word=text, start=float(w.start), end=float(w.end)))
+            start = float(w.start)
+            end = float(w.end)
+            if text and end > start:
+                words.append(WordTiming(word=text, start=start, end=end))
     return words
 
 
@@ -273,7 +294,12 @@ def synthesize_voice(
         raise SoctraError("Kokoro produced empty audio.")
 
     if missing_native_tokens:
-        words = _extract_words_with_whisper(combined_audio, cfg)
+        words = _extract_words_with_whisper(
+            combined_audio,
+            cfg,
+            prompt_text=" ".join(scenes),
+            lang_code=lang_code,
+        )
         last_idx = len(segments) - 1
         segments = [
             VoiceSegment(

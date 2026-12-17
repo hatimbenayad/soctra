@@ -1,12 +1,12 @@
 import React from "react";
-import { Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Audio, Sequence, staticFile, useVideoConfig } from "remotion";
 import { BackgroundStage } from "./components/BackgroundStage";
+import { BigNumberScene } from "./components/BigNumberScene";
 import { CodeCard } from "./components/CodeCard";
 import { DiagramCard } from "./components/DiagramCard";
+import { KineticTextScene } from "./components/KineticTextScene";
 import { PanelCard } from "./components/PanelCard";
-import { PopupBadge } from "./components/PopupBadge";
 import { SceneFrame } from "./components/SceneFrame";
-import { StatCard } from "./components/StatCard";
 import { TableCard } from "./components/TableCard";
 import { WordCaptions } from "./components/WordCaptions";
 import { PALETTES, THEME } from "./theme";
@@ -19,6 +19,41 @@ const SceneRenderer: React.FC<{ scene: SceneSpec; themeMode: ExplainerProps["the
   const palette = PALETTES[themeMode];
 
   switch (scene.type) {
+    case "kinetic_text":
+    case "popup":
+      return (
+        <KineticTextScene
+          title={scene.title}
+          badge={scene.badge}
+          icon={scene.icon}
+          body={scene.body}
+          palette={palette}
+        />
+      );
+    case "big_number":
+    case "stat":
+      return (
+        <BigNumberScene
+          title={scene.title}
+          icon={scene.icon}
+          number={scene.number}
+          prefix={scene.prefix}
+          suffix={scene.suffix}
+          body={scene.body}
+          stats={scene.stats}
+          palette={palette}
+        />
+      );
+    case "diagram":
+      return (
+        <DiagramCard
+          title={scene.title}
+          steps={scene.steps}
+          stepIcons={scene.stepIcons}
+          icon={scene.icon}
+          palette={palette}
+        />
+      );
     case "code":
       return (
         <CodeCard title={scene.title} code={scene.code} language={scene.language} palette={palette} />
@@ -27,14 +62,6 @@ const SceneRenderer: React.FC<{ scene: SceneSpec; themeMode: ExplainerProps["the
       return (
         <TableCard title={scene.title} headers={scene.headers} rows={scene.rows} palette={palette} />
       );
-    case "popup":
-      return (
-        <PopupBadge title={scene.title} badge={scene.badge} body={scene.body} palette={palette} />
-      );
-    case "diagram":
-      return <DiagramCard title={scene.title} steps={scene.steps} palette={palette} />;
-    case "stat":
-      return <StatCard title={scene.title} stats={scene.stats} palette={palette} />;
     case "panel":
     default:
       return <PanelCard title={scene.title} body={scene.body} palette={palette} />;
@@ -42,48 +69,34 @@ const SceneRenderer: React.FC<{ scene: SceneSpec; themeMode: ExplainerProps["the
 };
 
 export const ExplainerVideo: React.FC<ExplainerProps> = ({
-  title,
   audioFile,
   themeMode,
   scenes,
   words,
 }) => {
-  const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const palette = PALETTES[themeMode];
 
-  const now = frame / fps;
-  let sceneIndex = 0;
-  scenes.forEach((scene, idx) => {
-    if (now >= scene.start) {
-      sceneIndex = idx;
-    }
-  });
-
   return (
-    <BackgroundStage
-      palette={palette}
-      title={title}
-      sceneIndex={sceneIndex}
-      sceneCount={scenes.length}
-    >
+    <BackgroundStage palette={palette}>
       {audioFile ? <Audio src={staticFile(audioFile)} /> : null}
 
-      {/* Main scene stage inside TikTok-safe vertical bounds */}
+      {/* Full-height stage clear of TikTok right-edge buttons and bottom 20% + captions */}
       <div
         style={{
           position: "absolute",
           top: THEME.safeZone.top,
           bottom: THEME.safeZone.bottom,
-          left: THEME.safeZone.horizontal,
-          right: THEME.safeZone.horizontal,
+          left: THEME.safeZone.left,
+          right: THEME.safeZone.right,
         }}
       >
         {scenes.map((scene, idx) => {
-          const from = Math.max(0, Math.round(scene.start * fps));
-          const durationInFrames = Math.max(1, Math.round((scene.end - scene.start) * fps));
+          const baseFrom = Math.max(0, Math.round(scene.start * fps));
+          const baseDur = Math.max(1, Math.round((scene.end - scene.start) * fps));
+          const overlap = idx < scenes.length - 1 ? 5 : 0;
           return (
-            <Sequence key={idx} from={from} durationInFrames={durationInFrames}>
+            <Sequence key={idx} from={baseFrom} durationInFrames={baseDur + overlap}>
               <SceneFrame>
                 <SceneRenderer scene={scene} themeMode={themeMode} />
               </SceneFrame>
@@ -92,7 +105,7 @@ export const ExplainerVideo: React.FC<ExplainerProps> = ({
         })}
       </div>
 
-      {/* Word-by-word highlighted captions */}
+      {/* Keyword-popping captions in TikTok safe zone */}
       <WordCaptions words={words} palette={palette} />
     </BackgroundStage>
   );
