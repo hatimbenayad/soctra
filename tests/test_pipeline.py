@@ -48,17 +48,20 @@ def test_build_video_from_script_syncs_scenes_and_requires_approval(
         return out_path
 
     monkeypatch.setattr("soctra.pipeline.render_video", fake_render)
-    monkeypatch.setattr("shutil.which", lambda name: f"/usr/bin/{name}")
-
-    def fake_ff(cmd, *args, **kwargs):
-        Path(cmd[-1]).write_bytes(b"jpg")
-        return SimpleNamespace(returncode=0, stdout="", stderr="")
-
-    monkeypatch.setattr("subprocess.run", fake_ff)
+    monkeypatch.setattr(
+        "soctra.pipeline.extract_interval_frames",
+        lambda vp, fd, interval_sec=0.5: [
+            tmp_path / "f1.jpg",
+            tmp_path / "f2.jpg",
+        ],
+    )
+    (tmp_path / "f1.jpg").write_bytes(b"1")
+    (tmp_path / "f2.jpg").write_bytes(b"2")
+    monkeypatch.setattr("soctra.pipeline.verify_rendered_motion", lambda frames: [5.0])
 
     events: list[PipelineStatus] = []
     scenes = [
-        ScriptScene(type="panel", title="First", narration="Scene one.", body=["Point A"]),
+        ScriptScene(type="kinetic_text", title="First", narration="Scene one.", icon="zap", body=["Point A"]),
         ScriptScene(type="code", title="Second", narration="Scene two.", code="x = 1", language="py"),
     ]
     res = build_video_from_script(
@@ -102,7 +105,7 @@ def test_build_video_missing_ffmpeg_raises_tool_missing(
     monkeypatch.setattr("soctra.pipeline.render_video", lambda *a, **kw: tmp_path / "demo.mp4")
     monkeypatch.setattr("shutil.which", lambda name: None)
 
-    scenes = [ScriptScene(type="panel", title="First", narration="One.")]
+    scenes = [ScriptScene(type="kinetic_text", title="First", narration="One.", icon="zap")]
     with pytest.raises(ToolMissingError, match="ffmpeg"):
         build_video_from_script("T", scenes, "Cap", tmp_path, stem="demo")
 
@@ -151,18 +154,16 @@ def test_script_scene_steps_and_stats_reach_scene_specs(
         return out_path
 
     monkeypatch.setattr("soctra.pipeline.render_video", fake_render)
-    monkeypatch.setattr("shutil.which", lambda name: f"/usr/bin/{name}")
-
-    def fake_ff(cmd, *args, **kwargs):
-        Path(cmd[-1]).write_bytes(b"jpg")
-        return SimpleNamespace(returncode=0, stdout="", stderr="")
-
-    monkeypatch.setattr("subprocess.run", fake_ff)
+    monkeypatch.setattr(
+        "soctra.pipeline.extract_interval_frames",
+        lambda vp, fd, interval_sec=0.5: [tmp_path / "a.jpg", tmp_path / "b.jpg"],
+    )
+    monkeypatch.setattr("soctra.pipeline.verify_rendered_motion", lambda frames: [5.0])
 
     scenes = [
         ScriptScene(type="diagram", title="Flow", narration="Flow.", steps=["A", "B"]),
         ScriptScene(type="stat", title="Numbers", narration="Numbers.", stats=[{"label": "X", "value": 5}]),
     ]
-    build_video_from_script("T", scenes, "Cap", tmp_path, stem="demo")
+    build_video_from_script("T", scenes, "Cap", tmp_path, stem="demo", verify_motion=False)
     assert captured[0].steps == ["A", "B"]
     assert captured[1].stats == [{"label": "X", "value": 5}]

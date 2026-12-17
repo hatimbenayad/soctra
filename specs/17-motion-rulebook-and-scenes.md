@@ -1,80 +1,54 @@
-# Spec 17: `motion` — Motion Rulebook, 8+ Scene Library, Keyword Captions & Automated Checks (Part B)
+# Spec 17: `motion` — Staged Motion Rulebook, 8+ Scene Library, Keyword Captions & Frame-Diff Check (Part B)
 
 ## Branch
 `feat/motion-sound` → `develop`
 
 ## Purpose
-Transform the Remotion video templates from a slide-deck look into fast, engaging, motion-first 1080×1920 vertical videos that follow an enforceable **11-point Motion Rulebook**, pair every scene with matching animated visuals (SVG/icons), highlight only meaningful keywords in safe-zone captions, and validate motion rules automatically in tests before rendering.
+Replace the slide-deck look with fast, engaging, motion-first 1080×1920 videos built in **two stages**, paired with matching animated icons/SVGs, smart 1–2-keyword-per-chunk captions in the TikTok safe zone, and an automated **rendered-frame pixel-diff motion check** on 0.5s intervals.
+
+## Build Stages
+- **Stage 1** (build, render 15–20s test video twice — with and without SFX — inspect 0.5s frames, show user):
+  1. Remove slide-deck clutter (`01 / 04` counter, corner brand tag, top progress bar).
+  2. Alive background (slow-moving gradient, drifting grid/particles, glow, foreground/background parallax) + subtle continuous camera push-in/drift on every scene.
+  3. Install `lucide-react` (check its actual `LICENSE` file — e.g. `ISC` — and record in `ASSETS.md`) + custom animated SVG visuals ("show, don't write").
+  4. Smart keyword captions (`soctra/captions.py` + `WordCaptions.tsx`): **strictly capped at 1–2 highlighted words per chunk**, prioritizing **numbers, tech terms, and action verbs** (never stopwords like `"a"`, `"the"`, `"is"`), placed in the middle-to-lower-middle TikTok safe zone (clear of bottom 20% and right edge).
+  5. First **3 upgraded scene types**:
+     - `kinetic_text` (hook-first slamming typography + gradient underline + matching animated SVG icon)
+     - `big_number` (giant count-up hero metric + bar/ring + icon)
+     - `diagram` (node → self-drawing arrow → node with traveling pulse + per-node icons)
+  6. Motion rulebook validator + **real rendered-frame 0.5s diff check** (`soctra/motion_check.py`).
+- **Stage 2** (after Stage 1 video approval):
+  - Add the remaining scene types so the library has **11 distinct types** (8+ required): `code`, `terminal`, `split` (before/after), `table`, `list` (item-by-item with per-item icons), `icon_grid`, `quote`, and `chart` (animated growing chart), and render/audit again.
 
 ## Inputs
-- `scenes: list[SceneSpec]` (expanded to 11 scene types, minimum 8 required by spec)
-- `voice_result: VoiceResult` (audio + word timings)
-- `theme.ts` (single file holding palette, bold display font, mono font, spacing, shadows, safe zones, and animation/audio tuning defaults)
+- `scenes: list[SceneSpec]` with `icon: str` (and/or visual items/steps/stats/bars).
+- `voice_result: VoiceResult` (`audio_path`, `words`, `total_duration`).
+- `video/src/theme.ts` (all colors, fonts, safe zones, shadows, and motion presets in one file).
 
 ## Outputs
-
-### 1. Removed Slide-Deck Clutter & Full-Frame Safe Layout
-- **Remove** the `01 / 04` corner counter, corner brand tag (`SOCTRA ENGINE`), and top progress-bar chrome from `BackgroundStage.tsx`.
-- **Full-frame vertical layout**: Use the 1080×1920 canvas boldly—large display typography (`>= 64–96px` headlines/numbers), no tiny filler subtitles, no big empty areas.
-- **TikTok Safe Zone**: Keep all interactive/important content and captions inside `top >= 140px`, `bottom >= 420px` (clear of bottom 20% = `384px`), `left >= 64px`, `right >= 150px` (clear of TikTok right-edge action rail).
-
-### 2. Visuals ("Show, Don't Write") + Free Icon Set
-- Install `lucide-react` (MIT license, recorded in `ASSETS.md`) plus custom animated SVG shapes (self-drawing arrows, pulsing nodes, locks, price tags, terminals, growth charts, robots/agents).
-- Every `SceneSpec` supports `icon: str` (e.g. `"lock"`, `"tag"`, `"terminal"`, `"chart"`, `"bot"`, `"shield"`, `"globe"`, `"zap"`, `"code"`, `"sparkles"`) and **must** provide a matching visual (`icon`, `steps`, `stats`, `code`, `items`, `bars`, etc.)—never a plain text-only box.
-
-### 3. Scene Library (11 Distinct Types — Never Same Layout Twice in a Row)
-Supported `type` values in `SceneSpec` / `ScriptScene`:
-1. `big_number` — Giant count-up number (`96–140px`) with label, icon, and animated burst/bar.
-2. `kinetic_text` — Words slam in on beat (`spring` overshoot + settle), bold hook/statement with sweeping highlight.
-3. `code` — Syntax-colored editor with typing effect, blinking cursor, and icon header.
-4. `terminal` — Command-line prompt with typed command + streaming output lines.
-5. `split` — Before/After (or Problem/Solution) two-zone vertical split with animated divider & icons.
-6. `table` — Comparison table filling in row-by-row with active-row sweep & badges.
-7. `list` — Item-by-item list where each row brings its own matching animated icon.
-8. `diagram` — Node → arrow → node flow with self-drawing SVG lines, traveling pulse, and node icons.
-9. `icon_grid` — Animated multi-tile grid (`2×2` or `2×3`) of icons + short labels popping in staggered.
-10. `quote` — High-impact callout/quote with animated accent bar and speaker/source icon.
-11. `chart` — Animated growing bar chart (`bars: [{label, value}]`) with count-up labels.
-*(Backward compatibility aliases: `"popup"` maps cleanly or upgrades to `"kinetic_text"`, `"panel"` maps cleanly or upgrades to `"list"` so existing callers don't break.)*
-
-### 4. Motion Choreography & Alive Background
-- **Hook in first second**: Frame 0 starts mid-action—immediate kinetic hook (`kinetic_text` / `big_number`) + transition/reveal sound, never a static title card.
-- **Short pacing**: Scenes target `2.0–4.0s` (hard warning/failure if static > 1.5s).
-- **Real animation everywhere**: Spring overshoot/settle, staggered entrances, slide+scale, subtle camera push-in/drift (`scale` `1.0 -> 1.05` or gentle pan) on every scene, background/foreground parallax, counting numbers, self-drawing SVG paths, and highlight sweeps.
-- **Alive background**: Slow-moving gradient + drifting grid/particles + soft glow (no flat black screen).
-
-### 5. Smart Keyword Captions
-- Python helper `soctra/captions.py` (`classify_keywords(words: list[WordTiming]) -> list[CaptionWord]`):
-  - Tags each spoken word with `is_keyword: bool`.
-  - Excludes common stopwords/fillers (`"a"`, `"an"`, `"the"`, `"is"`, `"are"`, `"to"`, `"of"`, `"in"`, `"for"`, `"and"`, `"or"`, `"it"`, `"this"`, `"that"`, `"with"`, `"on"`, `"at"`, `"so"`, `"but"`, `"as"`, `"by"`, `"be"`).
-  - Marks nouns, action verbs, numbers, tech terms, and emphasized words as `is_keyword=True`.
-- `WordCaptions.tsx` renders captions in the middle-to-lower-middle safe zone and pops **only** `is_keyword` words with scale + accent color bump (emitting `"keyword_pop"` sound events optionally at low density).
-
-### 6. Motion Rulebook Validator (`soctra/motion_check.py`)
-- `validate_motion_rules(scenes: list[SceneSpec], total_duration: float) -> list[SoundEvent]`:
-  - Checks Rule 1 (no static gap `> 1.5s` without a scene cut, staged element reveal, typed line, count step, or camera/visual beat).
-  - Checks Rule 2 (every scene has a visual — matching `icon`, `diagram`, `chart`, `icon_grid`, `terminal`, `code`, `split`, `table`, or `big_number` — not plain unillustrated text).
-  - Checks Rule 4 (first scene starts at `0.0s`, is a hook like `kinetic_text`/`big_number`/`split`, not a polite title card).
-  - Checks Rule 6 (safe-zone bounds / caption chunk length).
-  - Checks Rule 8 (no two consecutive scenes have the same `type`).
-  - Checks Rule 9 (no scene exceeds reasonable max static hold; warns/fails if > 6.0s without internal beats).
-  - Emits exact `SoundEvent` list (scene cuts → `"transition"`, internal item/row/node reveals → `"element_appear"`, big numbers/charts → `"number_count"`, hooks/last scene → `"reveal"`/`"end_sting"`) wired straight into `soctra.sfx.plan_sound_cues`.
-- Integrated into `render_video()` and `tests/test_motion_check.py` so rule violations fail before rendering!
-
-### 7. Mandatory 0.5s Frame Quality Check
-- Helper `extract_interval_frames(video_path, out_dir, interval_sec=0.5)` extracts frames every `0.5s` via `ffmpeg` on the 15–20s test render so we visually verify every 0.5s step before showing the user.
+- `soctra/captions.py`:
+  - `CaptionWord(word: str, start: float, end: float, is_keyword: bool)`
+  - `classify_caption_keywords(words: list[WordTiming], chunk_size: int = 5, max_highlights_per_chunk: int = 2) -> list[CaptionWord]`:
+    - Splits into chunks (`chunk_size` words), excludes stopwords, scores candidates (numbers > tech terms/CamelCase/acronyms > strong action verbs > nouns), and selects at most `max_highlights_per_chunk` (1–2) words per chunk.
+- `soctra/motion_check.py`:
+  - `MotionRuleError(SoctraError)`
+  - `validate_motion_rules(scenes: list[SceneSpec], total_duration: float) -> list[SoundEvent]`:
+    - Enforces: first scene starts at `0.0s` as a hook (not a title card); no two consecutive scenes share the same `type`; every scene has a matching visual (`icon` or structured visual elements); no internal beat gap `> 1.5s`.
+  - `extract_interval_frames(video_path: Path, out_dir: Path, interval_sec: float = 0.5) -> list[Path]`:
+    - Uses `ffmpeg` (`fps=2`) to export frames every `0.5s`.
+  - `verify_rendered_motion(frames: list[Path], min_mean_abs_diff: float = 0.5) -> list[float]`:
+    - Compares consecutive `0.5s` frames (downscaled grayscale pixel diff via `ffmpeg` / `numpy` or `PIL`); **fails with `MotionRuleError` if any pair of neighboring frames is almost identical** (`mean_abs_diff < min_mean_abs_diff`), catching truly static/boring renders that structural checks miss!
 
 ## Error Cases
-- Two consecutive scenes share the same `type` -> raise `MotionRuleError(SoctraError)`.
-- Any scene lacks a matching visual (`icon` or structured visual elements) -> raise `MotionRuleError`.
-- Any gap between visual beats exceeds `1.5s` -> raise `MotionRuleError`.
-- First scene is missing or exceeds `0.0s` start -> raise `MotionRuleError`.
+- Two neighboring `0.5s` rendered frames are nearly identical -> raise `MotionRuleError`.
+- Two consecutive scenes share the same `type` -> raise `MotionRuleError`.
+- Any scene lacks a visual (`icon` or visual elements) -> raise `MotionRuleError`.
+- Any caption chunk highlights `> 2` words or highlights stopwords -> rejected by caption tests.
 
 ## How It Will Be Tested
-- **Unit tests (`tests/test_motion_check.py`, `tests/test_captions.py`, updated `tests/test_video.py`)**:
-  - Keyword classifier ignores stopwords (`"the"`, `"is"`, `"a"`) and highlights meaningful terms & numbers.
-  - `validate_motion_rules` fails with `MotionRuleError` when: (a) two adjacent scenes have the same type, (b) a scene has no visual/icon, (c) a scene has a `> 1.5s` static interval with no beats.
-  - `validate_motion_rules` returns accurately timed `SoundEvent`s for scene transitions and staggered internal reveals.
-  - `npx tsc --noEmit` passes on all 11 Remotion scene components.
-- **Live 15–20s Test Video + 0.5s Frame Audit**:
-  - Render a 15–20s video using the new system (with Wyzowl SFX + Kokoro voice + 6+ distinct scene types + keyword captions), export frames every `0.5s`, inspect all frames, fix any defects, and deliver a candid rule-by-rule report.
+- **Unit tests (`tests/test_captions.py`, `tests/test_motion_check.py`, `tests/test_video.py`)**:
+  - `classify_caption_keywords` highlights 1–2 words per chunk, prioritizes numbers/tech terms/verbs, and never highlights `"a"`, `"the"`, `"is"`.
+  - `verify_rendered_motion` passes on frames that visibly change every 0.5s and fails with `MotionRuleError` when two consecutive 0.5s PNG/JPG frames are identical or near-identical.
+  - `validate_motion_rules` catches consecutive duplicate types, missing visuals, and missing frame-0 hooks.
+- **Live Render Verification (Stage 1 & Stage 2)**:
+  - Render 15–20s test video (Stage 1: with & without SFX), extract 0.5s frames, pass `verify_rendered_motion`, inspect all frames visually, and deliver an honest rule-by-rule report.

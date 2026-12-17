@@ -6,6 +6,7 @@ from typing import Any
 
 from soctra.models import (
     VALID_MODEL_SIZES,
+    AudioConfig,
     BlenderConfig,
     ConfigError,
     ResearchConfig,
@@ -81,6 +82,17 @@ def load_config(
                     bv = Path(bv)
                 setattr(cfg.blender, bk, bv)
             continue
+        if key == "audio":
+            if not isinstance(value, dict):
+                raise ConfigError("Config section [audio] must be a table.")
+            valid_audio = set(AudioConfig.__dataclass_fields__.keys())
+            for ak, av in value.items():
+                if ak not in valid_audio:
+                    raise ConfigError(f"Unknown option '{ak}' in [audio].")
+                if ak in {"sfx_dir", "bgm_path"} and av is not None:
+                    av = Path(av)
+                setattr(cfg.audio, ak, av)
+            continue
         if key in _PATH_FIELDS and value is not None:
             value = Path(value)
         setattr(cfg, key, value)
@@ -124,3 +136,12 @@ def _validate_config(cfg: SoctraConfig) -> None:
         raise ConfigError("Invalid [blender].height: must be a positive integer.")
     if not isinstance(cfg.blender.fps, int) or cfg.blender.fps <= 0:
         raise ConfigError("Invalid [blender].fps: must be a positive integer.")
+
+    if cfg.audio.sfx_density not in {"low", "medium", "high"}:
+        raise ConfigError("Invalid [audio].sfx_density: must be 'low', 'medium', or 'high'.")
+    if float(cfg.audio.sfx_relative_db) > -2.0:
+        raise ConfigError("Invalid [audio].sfx_relative_db: must be <= -2.0 dB so SFX stay below voice.")
+    if float(cfg.audio.bgm_relative_db) > -6.0:
+        raise ConfigError("Invalid [audio].bgm_relative_db: must be <= -6.0 dB so music stays quiet.")
+    if cfg.audio.bgm_enabled and (cfg.audio.bgm_path is None or not cfg.audio.bgm_path.is_file()):
+        raise ConfigError("Invalid [audio]: bgm_enabled=true requires an existing bgm_path.")
