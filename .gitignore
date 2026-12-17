@@ -14,3 +14,5 @@ output/
 *.mp3
 *.vtt
 cookies.txt
+video/node_modules/
+video/public/staged_*
