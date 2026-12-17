@@ -1,47 +1,36 @@
 import React from "react";
-import { Audio, Sequence, staticFile, useVideoConfig } from "remotion";
+import { Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { BackgroundStage } from "./components/BackgroundStage";
 import { BigNumberScene } from "./components/BigNumberScene";
-import { CodeCard } from "./components/CodeCard";
 import { DiagramCard } from "./components/DiagramCard";
 import { KineticTextScene } from "./components/KineticTextScene";
-import { PanelCard } from "./components/PanelCard";
 import { SceneFrame } from "./components/SceneFrame";
-import { TableCard } from "./components/TableCard";
 import { WordCaptions } from "./components/WordCaptions";
-import { PALETTES, THEME } from "./theme";
+import { getPalette, THEME } from "./theme";
 import type { ExplainerProps, SceneSpec } from "./types";
 
-const SceneRenderer: React.FC<{ scene: SceneSpec; themeMode: ExplainerProps["themeMode"] }> = ({
-  scene,
-  themeMode,
-}) => {
-  const palette = PALETTES[themeMode];
+const SceneRenderer: React.FC<{
+  scene: SceneSpec;
+  sceneIndex: number;
+  themeMode: ExplainerProps["themeMode"];
+}> = ({ scene, sceneIndex, themeMode }) => {
+  const palette = getPalette(themeMode, Boolean(scene.invert));
+  // Rotate between palette.accent and palette.accent2 across scenes (1 accent per scene)
+  const accentColor = sceneIndex % 2 === 0 ? palette.accent : palette.accent2;
 
   switch (scene.type) {
-    case "kinetic_text":
-    case "popup":
-      return (
-        <KineticTextScene
-          title={scene.title}
-          badge={scene.badge}
-          icon={scene.icon}
-          body={scene.body}
-          palette={palette}
-        />
-      );
     case "big_number":
     case "stat":
       return (
         <BigNumberScene
           title={scene.title}
-          icon={scene.icon}
           number={scene.number}
           prefix={scene.prefix}
           suffix={scene.suffix}
           body={scene.body}
           stats={scene.stats}
           palette={palette}
+          accentColor={accentColor}
         />
       );
     case "diagram":
@@ -52,19 +41,22 @@ const SceneRenderer: React.FC<{ scene: SceneSpec; themeMode: ExplainerProps["the
           stepIcons={scene.stepIcons}
           icon={scene.icon}
           palette={palette}
+          accentColor={accentColor}
         />
       );
-    case "code":
-      return (
-        <CodeCard title={scene.title} code={scene.code} language={scene.language} palette={palette} />
-      );
-    case "table":
-      return (
-        <TableCard title={scene.title} headers={scene.headers} rows={scene.rows} palette={palette} />
-      );
-    case "panel":
+    case "kinetic_text":
+    case "popup":
     default:
-      return <PanelCard title={scene.title} body={scene.body} palette={palette} />;
+      return (
+        <KineticTextScene
+          title={scene.title}
+          badge={scene.badge}
+          icon={scene.icon}
+          body={scene.body}
+          palette={palette}
+          accentColor={accentColor}
+        />
+      );
   }
 };
 
@@ -74,21 +66,37 @@ export const ExplainerVideo: React.FC<ExplainerProps> = ({
   scenes,
   words,
 }) => {
+  const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const palette = PALETTES[themeMode];
+  const now = frame / fps;
+
+  let activeScene = scenes[0];
+  for (const s of scenes) {
+    if (now >= s.start) {
+      activeScene = s;
+    }
+  }
+  const palette = getPalette(themeMode, Boolean(activeScene?.invert));
+  const ghost =
+    activeScene?.ghost ??
+    (activeScene?.number !== undefined
+      ? String(activeScene.number)
+      : activeScene?.title
+        ? activeScene.title.trim().split(/\s+/)[0].replace(/[^A-Za-z0-9]/g, "").toUpperCase()
+        : undefined);
 
   return (
-    <BackgroundStage palette={palette}>
+    <BackgroundStage palette={palette} ghost={ghost}>
       {audioFile ? <Audio src={staticFile(audioFile)} /> : null}
 
-      {/* Full-height stage clear of TikTok right-edge buttons and bottom 20% + captions */}
+      {/* Editorial safe box: x 64..932 (868w), y 140..1310 (1170h) */}
       <div
         style={{
           position: "absolute",
-          top: THEME.safeZone.top,
-          bottom: THEME.safeZone.bottom,
-          left: THEME.safeZone.left,
-          right: THEME.safeZone.right,
+          top: THEME.safeBox.top,
+          bottom: THEME.safeBox.bottom,
+          left: THEME.safeBox.left,
+          right: THEME.safeBox.right,
         }}
       >
         {scenes.map((scene, idx) => {
@@ -98,14 +106,14 @@ export const ExplainerVideo: React.FC<ExplainerProps> = ({
           return (
             <Sequence key={idx} from={baseFrom} durationInFrames={baseDur + overlap}>
               <SceneFrame>
-                <SceneRenderer scene={scene} themeMode={themeMode} />
+                <SceneRenderer scene={scene} sceneIndex={idx} themeMode={themeMode} />
               </SceneFrame>
             </Sequence>
           );
         })}
       </div>
 
-      {/* Keyword-popping captions in TikTok safe zone */}
+      {/* Captions stay in TikTok safe zone */}
       <WordCaptions words={words} palette={palette} />
     </BackgroundStage>
   );

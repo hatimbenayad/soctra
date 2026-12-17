@@ -1,55 +1,56 @@
 import React from "react";
-import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { activeIndex, clamp, springAt } from "../anim";
-import { THEME, type ThemePalette } from "../theme";
-import { VisualIcon } from "./VisualIcon";
+import { evolvePath, getLength, getPointAtLength } from "@remotion/paths";
+import { Code2, Cpu, Globe, Layers, Mic, ShieldCheck, Video, Zap, type LucideIcon } from "lucide-react";
+import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { activeIndex } from "../anim";
+import { THEME, type Palette } from "../theme";
+import { MaskLine, MonoLabel } from "./EditorialPrimitives";
 
 interface DiagramCardProps {
   title: string;
   steps?: string[];
   stepIcons?: string[];
   icon?: string;
-  palette: ThemePalette;
+  palette: Palette;
+  accentColor?: string;
 }
 
-const ARROW_H = 68;
-const LINE_LEN = 50;
+const ICONS: Record<string, LucideIcon> = {
+  globe: Globe,
+  mic: Mic,
+  code: Code2,
+  video: Video,
+  layers: Layers,
+  shield: ShieldCheck,
+  zap: Zap,
+  cpu: Cpu,
+};
 
-const Arrow: React.FC<{ frame: number; start: number; palette: ThemePalette }> = ({
-  frame,
-  start,
-  palette,
-}) => {
-  const draw = interpolate(frame, [start, start + 12], [0, 1], clamp);
-  const pulsePhase = ((frame - (start + 12)) % 24) / 24;
-  const showPulse = draw >= 1 && pulsePhase >= 0;
+const CONNECTOR_D = "M 36 0 C 36 45, 36 45, 36 86";
+
+const FlowConnector: React.FC<{
+  frame: number;
+  fps: number;
+  delay: number;
+  isActive: boolean;
+  palette: Palette;
+  accent: string;
+}> = ({ frame, fps, delay, isActive, palette, accent }) => {
+  const p = spring({ frame: Math.max(0, frame - delay), fps, config: { damping: 200 } });
+  const evolved = evolvePath(p, CONNECTOR_D);
+  const pt = getPointAtLength(CONNECTOR_D, getLength(CONNECTOR_D) * Math.min(1, p));
+
   return (
-    <svg width={44} height={ARROW_H} viewBox={`0 0 44 ${ARROW_H}`} style={{ display: "block" }}>
-      <line
-        x1={22}
-        y1={2}
-        x2={22}
-        y2={LINE_LEN}
-        stroke={palette.accent}
+    <svg width={72} height={86} viewBox="0 0 72 86" style={{ display: "block", marginLeft: 10 }}>
+      <path
+        d={CONNECTOR_D}
+        fill="none"
+        stroke={isActive ? accent : palette.surfaceBorder}
         strokeWidth={6}
         strokeLinecap="round"
-        strokeDasharray={LINE_LEN}
-        strokeDashoffset={LINE_LEN * (1 - draw)}
+        {...evolved}
       />
-      <polygon
-        points={`22,${ARROW_H - 2} 9,${LINE_LEN - 9} 35,${LINE_LEN - 9}`}
-        fill={palette.accent}
-        opacity={draw}
-      />
-      {showPulse && (
-        <circle
-          cx={22}
-          cy={4 + pulsePhase * (LINE_LEN - 8)}
-          r={8}
-          fill={palette.accent2}
-          opacity={0.95}
-        />
-      )}
+      {pt && p > 0.05 && p < 0.99 ? <circle cx={pt.x} cy={pt.y} r={9} fill={palette.text} /> : null}
     </svg>
   );
 };
@@ -60,12 +61,16 @@ export const DiagramCard: React.FC<DiagramCardProps> = ({
   stepIcons = [],
   icon = "layers",
   palette,
+  accentColor,
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
+  const accent = accentColor ?? palette.accent;
   const t = frame / Math.max(1, durationInFrames);
-  const active = activeIndex(t, steps.length, 0.24, 0.97);
-  const titleIn = springAt(frame, fps, 0, 14, 150);
+  const active = activeIndex(t, steps.length, 0.24, 0.96);
+
+  // Subtle upward shift as later nodes light up so active node stays centered
+  const shiftY = active > 1 ? -(active - 1) * 44 : 0;
 
   return (
     <div
@@ -74,74 +79,88 @@ export const DiagramCard: React.FC<DiagramCardProps> = ({
         height: "100%",
         display: "flex",
         flexDirection: "column",
-        justifyContent: "center",
+        justifyContent: "flex-start",
+        paddingTop: 28,
+        gap: 32,
         boxSizing: "border-box",
       }}
     >
-      <div
-        style={{
-          fontFamily: THEME.fonts.sans,
-          fontSize: 64,
-          fontWeight: 900,
-          letterSpacing: -1,
-          lineHeight: 1.08,
-          color: palette.textPrimary,
-          textAlign: "left",
-          marginBottom: 34,
-          opacity: Math.min(1, titleIn),
-          transform: `translateY(${interpolate(titleIn, [0, 1], [28, 0])}px)`,
-        }}
-      >
-        {title}
+      <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+        <MonoLabel text="PIPELINE FLOW" palette={palette} accentColor={accent} delay={0} />
+        <MaskLine palette={palette} delay={4} size={THEME.typeScale.h2}>
+          {title}
+        </MaskLine>
       </div>
 
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "flex-start",
+          transform: `translateY(${shiftY}px)`,
+        }}
+      >
         {steps.map((label, i) => {
-          const nodeDelay = 6 + i * 12;
-          const p = springAt(frame, fps, nodeDelay, 12, 180);
+          const delay = 8 + i * 11;
+          const p = spring({ frame: Math.max(0, frame - delay), fps, config: { damping: 200 } });
           const isActive = i === active;
-          const nodeIcon = stepIcons[i] || icon;
+          const dimmed = active !== -1 && !isActive;
+          const IconCmp = ICONS[(stepIcons[i] || icon).toLowerCase()] ?? Layers;
+
           return (
             <React.Fragment key={i}>
               <div
                 style={{
-                  width: "100%",
                   display: "flex",
                   alignItems: "center",
-                  gap: 26,
-                  padding: "22px 28px",
-                  boxSizing: "border-box",
-                  borderRadius: 28,
-                  backgroundColor: palette.panelBg,
-                  border: `3px solid ${isActive ? palette.accent : palette.panelBorder}`,
-                  boxShadow: isActive
-                    ? `0 0 46px ${palette.glowStrong}`
-                    : "0 14px 34px rgba(0, 0, 0, 0.32)",
-                  opacity: Math.min(1, p * 1.3),
-                  transform: `scale(${interpolate(p, [0, 1], [0.72, 1]) * (isActive ? 1.035 : 1)})`,
+                  gap: 28,
+                  opacity: Math.min(1, p * 1.4) * (dimmed ? 0.4 : 1),
+                  transform: `translateX(${interpolate(p, [0, 1], [-40, 0])}px) scale(${isActive ? 1.05 : 1})`,
+                  transformOrigin: "left center",
                 }}
               >
-                <VisualIcon
-                  name={nodeIcon}
-                  palette={palette}
-                  size={38}
-                  boxSize={74}
-                  delay={nodeDelay}
-                  glow={isActive}
-                />
+                {/* Circle node with icon — no big rectangle card */}
                 <div
                   style={{
-                    fontFamily: THEME.fonts.sans,
-                    fontSize: 44,
-                    fontWeight: 800,
-                    lineHeight: 1.15,
-                    color: isActive ? palette.textPrimary : palette.textSecondary,
+                    width: 92,
+                    height: 92,
+                    borderRadius: "50%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    backgroundColor: isActive ? accent : "transparent",
+                    border: `4px solid ${isActive ? accent : palette.surfaceBorder}`,
+                    boxShadow: isActive ? `0 0 32px ${palette.spot}` : "none",
+                    flexShrink: 0,
+                  }}
+                >
+                  <IconCmp size={42} color={isActive ? palette.accentInk : palette.text} strokeWidth={2.4} />
+                </div>
+
+                <div
+                  style={{
+                    fontFamily: palette.fonts.display,
+                    fontSize: 54,
+                    fontWeight: 900,
+                    lineHeight: 1.05,
+                    letterSpacing: -1,
+                    color: isActive ? palette.text : palette.textMuted,
                   }}
                 >
                   {label}
                 </div>
               </div>
-              {i < steps.length - 1 && <Arrow frame={frame} start={nodeDelay + 6} palette={palette} />}
+
+              {i < steps.length - 1 && (
+                <FlowConnector
+                  frame={frame}
+                  fps={fps}
+                  delay={delay + 5}
+                  isActive={active >= i}
+                  palette={palette}
+                  accent={accent}
+                />
+              )}
             </React.Fragment>
           );
         })}

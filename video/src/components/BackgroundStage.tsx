@@ -1,73 +1,77 @@
 import React from "react";
-import { AbsoluteFill, random, useCurrentFrame } from "remotion";
-import { THEME, type ThemePalette } from "../theme";
+import { AbsoluteFill, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import type { Palette } from "../theme";
 
 interface BackgroundStageProps {
-  palette: ThemePalette;
+  palette: Palette;
+  ghost?: string;
   children?: React.ReactNode;
 }
 
-const PARTICLES = 22;
-
-export const BackgroundStage: React.FC<BackgroundStageProps> = ({ palette, children }) => {
+export const BackgroundStage: React.FC<BackgroundStageProps> = ({ palette, ghost, children }) => {
   const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const t = frame / Math.max(1, durationInFrames);
 
-  // Parallax drift & slow organic glow movement (no slide-deck counters, logos, or progress bars)
-  const driftX = (frame * 0.55) % 64;
-  const driftY = (frame * 0.42) % 64;
-  const glow1X = 45 + Math.sin(frame / 42) * 26;
-  const glow1Y = 30 + Math.cos(frame / 55) * 14;
-  const glow2X = 72 + Math.cos(frame / 48) * 20;
-  const glow2Y = 66 + Math.sin(frame / 36) * 14;
-
-  const gridMask = "radial-gradient(ellipse at 50% 44%, black 25%, transparent 78%)";
+  const x = interpolate(t, [0, 1], [15, 80]);
+  const y = interpolate(Math.sin(frame / 90), [-1, 1], [22, 42]);
+  const gx = (Math.floor(frame / 2) * 37) % 256;
+  const gy = (Math.floor(frame / 2) * 91) % 256;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: palette.bg, overflow: "hidden" }}>
-      {/* Slow-moving ambient gradient mesh */}
+    <AbsoluteFill style={{ background: palette.bg, overflow: "hidden" }}>
+      {/* Primary drifting spotlight */}
       <AbsoluteFill
         style={{
-          backgroundImage: `radial-gradient(circle at ${glow1X}% ${glow1Y}%, ${palette.glow} 0%, transparent 56%), radial-gradient(circle at ${glow2X}% ${glow2Y}%, rgba(168, 85, 247, 0.16) 0%, transparent 48%)`,
+          background: `radial-gradient(900px 900px at ${x}% ${y}%, ${palette.spot}, transparent 70%)`,
+        }}
+      />
+      {/* Secondary counterpoint spot */}
+      <AbsoluteFill
+        style={{
+          background: `radial-gradient(700px 700px at ${100 - x}% ${80 - y / 2}%, ${palette.spot2}, transparent 70%)`,
         }}
       />
 
-      {/* Parallax drifting grid */}
+      {/* Parallax ghost typography at 5% opacity */}
+      {ghost ? (
+        <div
+          style={{
+            position: "absolute",
+            left: 40 - frame * 0.45,
+            top: 480,
+            fontSize: 660,
+            fontWeight: 900,
+            fontFamily: palette.fonts.display,
+            color: palette.text,
+            opacity: 0.05,
+            letterSpacing: -28,
+            lineHeight: 0.8,
+            whiteSpace: "nowrap",
+            userSelect: "none",
+          }}
+        >
+          {ghost}
+        </div>
+      ) : null}
+
+      {/* Pre-made 256px tileable grain PNG (fast, no SVG feTurbulence) */}
       <AbsoluteFill
         style={{
-          backgroundImage: `linear-gradient(${palette.gridLine} 1.5px, transparent 1.5px), linear-gradient(90deg, ${palette.gridLine} 1.5px, transparent 1.5px)`,
-          backgroundSize: "64px 64px",
-          backgroundPosition: `${driftX}px ${driftY}px`,
-          maskImage: gridMask,
-          WebkitMaskImage: gridMask,
+          backgroundImage: `url(${staticFile("grain.png")})`,
+          backgroundSize: 256,
+          backgroundPosition: `${gx}px ${gy}px`,
+          opacity: palette.grain,
+          mixBlendMode: "overlay",
         }}
       />
 
-      {/* Floating ambient particles */}
-      {Array.from({ length: PARTICLES }).map((_, i) => {
-        const xBase = random(`px-${i}`) * THEME.width;
-        const x = xBase + Math.sin(frame / 28 + i) * 18;
-        const size = 5 + random(`ps-${i}`) * 8;
-        const speed = 1.4 + random(`pv-${i}`) * 2.2;
-        const y0 = random(`py-${i}`) * THEME.height;
-        const y = (((y0 - frame * speed) % THEME.height) + THEME.height) % THEME.height;
-        const opacity = 0.16 + random(`po-${i}`) * 0.34;
-        return (
-          <div
-            key={i}
-            style={{
-              position: "absolute",
-              left: x,
-              top: y,
-              width: size,
-              height: size,
-              borderRadius: "50%",
-              backgroundColor: i % 2 === 0 ? palette.accent : palette.accent2,
-              boxShadow: `0 0 12px ${palette.glowStrong}`,
-              opacity,
-            }}
-          />
-        );
-      })}
+      {/* Subtle edge vignette */}
+      <AbsoluteFill
+        style={{
+          background: `radial-gradient(ellipse at center, transparent 55%, ${palette.vignette} 100%)`,
+        }}
+      />
 
       {children}
     </AbsoluteFill>
