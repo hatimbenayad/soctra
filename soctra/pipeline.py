@@ -86,7 +86,7 @@ def build_video_from_script(
     caption: str,
     output_dir: Path,
     stem: str = "short",
-    theme_mode: str = "dark",
+    theme_mode: str = "paper",
     config: SoctraConfig | None = None,
     on_progress: PipelineCallback | None = None,
     verify_motion: bool = True,
@@ -174,7 +174,7 @@ def run_pipeline_background(
     caption: str,
     output_dir: Path,
     stem: str = "short",
-    theme_mode: str = "dark",
+    theme_mode: str = "paper",
     config: SoctraConfig | None = None,
     on_progress: PipelineCallback | None = None,
 ) -> tuple[threading.Thread, dict[str, Any]]:

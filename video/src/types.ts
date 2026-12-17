@@ -46,6 +46,8 @@ export interface SceneSpec {
   title: string;
   start: number;
   end: number;
+  ghost?: string;
+  invert?: boolean;
   icon?: string;
   body?: string[];
   code?: string;

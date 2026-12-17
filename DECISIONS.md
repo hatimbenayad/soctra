@@ -72,7 +72,19 @@ This log records key technical choices made during the design and construction o
 - **Choice**: Use Wyzowl SFX Kit (`CC0-1.0`, pinned commit `92780e7ab0cdfb557497a988089c7412`), place every cue at `max(0, event_time - sync.at)` (trimming negative starts), compute gain **relative to measured voice loudness** (`(voice_lufs + sfx_relative_db) - entry.lufs`, default `-10 dB` under voice), and mix/duck in Python/NumPy at 48 kHz stereo using `words` speech intervals + `under_voiceover_db`.
 - **Why**: SFX Kit files are already mastered between `-30` and `-17` LUFS; subtracting a fixed `-14 dB` would bury quieter pops/clicks. Relative loudness + per-sound `under_voiceover_db` ducking keeps SFX crisp while preserving voice clarity, and sample-accurate NumPy mixing avoids brittle `ffmpeg` filtergraph quoting/limits.
 
+## D-018: Cardless Editorial Motion System (`SWISS`, `PAPER`, `EMBER`)
+- **Choice**: Drop generic centered rounded-rectangle cards in favor of left-aligned, top-third-anchored typography (`220/150/96/60/38` scale) directly on a 4-layer `BackgroundStage` (spotlight, ghost word parallax, `grain.png`, vignette), using `@remotion/google-fonts`, `@remotion/layout-utils` (`fitText`), and `@remotion/paths` (`evolvePath`).
+- **Why**: Eliminates the "slide deck of glowing dark boxes" look, enforces a max-1-glow budget per frame, and lets the user compare `SWISS`, `PAPER`, and `EMBER` via real rendered still frames before locking the default theme.
+
 ## D-016: Remotion v2 — Motion-First Templates with `diagram` and `stat` Scenes
 - **Choice**: Upgrade the Remotion templates with a living background stage (drifting grid, glow, particles, progress bar, scene counter), scene enter/exit transitions, staggered per-element animation, typed/syntax-colored code, and two new explainer scene types: `diagram` (animated node → arrow flow) and `stat` (count-up bars). All colors/glows stay in `video/src/theme.ts`.
 - **Why**: The v1 output was static and bland (user feedback). Visual explainers (`diagram`, `stat`) let the video *show* how something works rather than only listing text, while Kokoro voice, scene structure and word-highlighted captions (all approved by the user) are unchanged.
 - **Validation**: `diagram` requires 2-6 non-empty steps; `stat` requires 1-5 stats with a label and numeric value, so bad agent output fails fast with a plain-language `SoctraError` instead of a broken render.
+
+### D-018: Cardless Editorial Motion System (`feat/editorial-ui`)
+- **Choice**: Remove default rounded-rectangle cards/borders, scene counters, and multi-glow clutter. Adopt a 3-level editorial type scale (`220/150/96/60/38`), left-aligned top-third anchor inside the safe box (`x: 64..932`, `y: 140..1310`), 4-layer `BackgroundStage` (spotlight, counterpoint glow, 5% parallax ghost word, `256px` tiled `grain.png`, vignette), `@remotion/google-fonts`, `@remotion/layout-utils` (`fitText`), and `@remotion/paths` (`evolvePath`, `getPointAtLength`).
+- **Why**: Full-screen typography, real SVG motion, and restrained emphasis (max 1 glow per frame) replace the generic template-card look while preserving Kokoro voice, Wyzowl SFX mix/ducking, keyword captions, and `ExplainerProps`/`SceneSpec` compatibility.
+
+### D-019: PAPER Selected as Default Editorial Theme
+- **Choice**: Lock `PAPER` (`#F2EDE4` warm paper, `#14110F` ink, `#E8452C` vermilion accent, `#2B3A67` secondary, `#FFD84D` highlighter, `Bricolage Grotesque` + `JetBrains Mono`) as the default `theme_mode` in `soctra/video.py` and `soctra/pipeline.py`, while keeping `SWISS` and `EMBER` available.
+- **Why**: User reviewed all 9 rendered preview stills (`SWISS`, `PAPER`, `EMBER` × `hook`, `bignum`, `diagram`) and selected `PAPER`.
