@@ -50,6 +50,7 @@ from soctra.research import (
     save_research_report,
 )
 from soctra.video import SceneSpec, render_video
+from soctra.video_3d import generate_word_highlight_ass, render_blender_3d_video
 from soctra.voice import synthesize_voice
 
 __version__ = "0.1.0"
@@ -93,9 +94,11 @@ __all__ = [
     "build_video_from_script",
     "check_page_safety",
     "collect_reel_observation",
+    "generate_word_highlight_ass",
     "load_config",
     "prepare_tiktok_publish",
     "rank_observations",
+    "render_blender_3d_video",
     "render_video",
     "run_pipeline_background",
     "save_research_report",
