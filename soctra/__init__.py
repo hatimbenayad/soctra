@@ -30,6 +30,13 @@ from soctra.pipeline import (
     build_video_from_script,
     run_pipeline_background,
 )
+from soctra.publish import (
+    ApprovalRequiredError,
+    PublishPackage,
+    PublishPreview,
+    authorize_tiktok_publish,
+    prepare_tiktok_publish,
+)
 from soctra.research import (
     BudgetExceededError,
     RankedTopic,
@@ -50,6 +57,7 @@ __version__ = "0.1.0"
 __all__ = [
     "__version__",
     "BudgetExceededError",
+    "ApprovalRequiredError",
     "ConfigError",
     "CookiesRequiredError",
     "JobStatus",
@@ -58,6 +66,8 @@ __all__ = [
     "PipelineResult",
     "PipelineStatus",
     "PrivateVideoError",
+    "PublishPackage",
+    "PublishPreview",
     "RankedTopic",
     "ReelObservation",
     "ResearchBudget",
@@ -79,10 +89,12 @@ __all__ = [
     "VoiceResult",
     "VoiceSegment",
     "WordTiming",
+    "authorize_tiktok_publish",
     "build_video_from_script",
     "check_page_safety",
     "collect_reel_observation",
     "load_config",
+    "prepare_tiktok_publish",
     "rank_observations",
     "render_video",
     "run_pipeline_background",
