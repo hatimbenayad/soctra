@@ -79,7 +79,7 @@ def _map_ytdlp_error(stderr: str, cookies_file: Path | None) -> SoctraError:
                 "You can provide an optional cookies_file (use a throwaway account only; see README)."
             )
         return CookiesRequiredError("Authentication failed even with the provided cookies file.")
-    if any(k in low for k in ("video unavailable", "has been removed", "not found", "404", "deleted")):
+    if any(k in low for k in ("video unavailable", "video is unavailable", "has been removed", "not found", "404", "deleted")):
         return VideoNotFoundError("This video was deleted or is no longer available.")
     if any(k in low for k in ("getaddrinfo", "timed out", "timeout", "connection", "network", "unable to download")):
         return NetworkError("Network error while contacting the video platform. Check your connection and try again.")

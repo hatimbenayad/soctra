@@ -81,6 +81,7 @@ def test_fetch_youtube_captions_parses_vtt_file(tmp_path: Path, monkeypatch: pyt
     [
         ("ERROR: Private video. Sign in if you've been granted access", PrivateVideoError),
         ("ERROR: Video unavailable. This video has been removed", VideoNotFoundError),
+        ("ERROR: [youtube] BaW_jenozKc: This video is unavailable", VideoNotFoundError),
         ("ERROR: Sign in to confirm you're not a bot. Use --cookies", CookiesRequiredError),
         ("ERROR: Unable to download webpage: [Errno 11001] getaddrinfo failed", NetworkError),
         ("ERROR: Requested format is not available. No audio", NoSpeechError),
