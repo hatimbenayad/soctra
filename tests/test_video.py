@@ -96,3 +96,78 @@ def test_render_video_invokes_remotion_and_cleans_staged_files(
     assert len(captured["props"]["words"]) == 1
     assert not list((video_dir / "public").glob("staged_*"))
     assert not list(video_dir.glob("staged_props_*.json"))
+
+
+def _render_with_capture(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, scenes: list[SceneSpec]) -> dict:
+    monkeypatch.setattr("shutil.which", lambda name: f"/usr/bin/{name}")
+    vr = _fake_voice_result(tmp_path)
+    video_dir = tmp_path / "video"
+    (video_dir / "node_modules").mkdir(parents=True)
+    out_mp4 = tmp_path / "out" / "final.mp4"
+    captured: dict = {}
+
+    def fake_run(cmd, cwd=None, capture_output=True, text=True, check=False):
+        props_arg = [c for c in cmd if c.startswith("--props=")][0]
+        captured["props"] = json.loads(Path(props_arg.split("=", 1)[1]).read_text(encoding="utf-8"))
+        out_mp4.parent.mkdir(parents=True, exist_ok=True)
+        out_mp4.write_bytes(b"mp4bytes")
+        return SimpleNamespace(returncode=0, stdout="Rendered", stderr="")
+
+    monkeypatch.setattr("subprocess.run", fake_run)
+    render_video(scenes, vr, out_mp4, video_dir=video_dir)
+    return captured
+
+
+def test_diagram_and_stat_scenes_serialize_into_props(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    scenes = [
+        SceneSpec(type="diagram", title="Flow", start=0.0, end=1.5, steps=["Link", "Soctra", "Transcript"]),
+        SceneSpec(
+            type="stat",
+            title="Speed",
+            start=1.5,
+            end=3.0,
+            stats=[{"label": "Cost", "value": 0, "prefix": "$"}, {"label": "Reels", "value": 30, "suffix": "/day"}],
+        ),
+    ]
+    captured = _render_with_capture(tmp_path, monkeypatch, scenes)
+    sent = captured["props"]["scenes"]
+    assert sent[0]["type"] == "diagram"
+    assert sent[0]["steps"] == ["Link", "Soctra", "Transcript"]
+    assert sent[1]["type"] == "stat"
+    assert sent[1]["stats"][1] == {"label": "Reels", "value": 30, "suffix": "/day"}
+
+
+@pytest.mark.parametrize(
+    "steps",
+    [[], ["Only one"], ["a", "b", "c", "d", "e", "f", "g"], ["ok", "  "]],
+)
+def test_invalid_diagram_raises(tmp_path: Path, steps: list[str]) -> None:
+    vr = _fake_voice_result(tmp_path)
+    scenes = [SceneSpec(type="diagram", title="Bad", start=0.0, end=3.0, steps=steps)]
+    with pytest.raises(SoctraError, match="diagram"):
+        render_video(scenes, vr, tmp_path / "out.mp4")
+
+
+@pytest.mark.parametrize(
+    "stats",
+    [
+        [],
+        [{"label": "No value"}],
+        [{"label": "Text value", "value": "12"}],
+        [{"label": "", "value": 3}],
+        [{"label": "Bool", "value": True}],
+        [{"label": f"s{i}", "value": i} for i in range(6)],
+    ],
+)
+def test_invalid_stat_raises(tmp_path: Path, stats: list[dict]) -> None:
+    vr = _fake_voice_result(tmp_path)
+    scenes = [SceneSpec(type="stat", title="Bad", start=0.0, end=3.0, stats=stats)]
+    with pytest.raises(SoctraError, match="stat"):
+        render_video(scenes, vr, tmp_path / "out.mp4")
+
+
+def test_unknown_scene_type_raises(tmp_path: Path) -> None:
+    vr = _fake_voice_result(tmp_path)
+    scenes = [SceneSpec(type="hologram", title="Nope", start=0.0, end=3.0)]
+    with pytest.raises(SoctraError, match="Unsupported scene type"):
+        render_video(scenes, vr, tmp_path / "out.mp4")

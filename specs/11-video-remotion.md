@@ -37,3 +37,32 @@ Provide a Remotion (`1080×1920`, 9:16, 30 fps) template library in `video/` for
   - Validates `SceneSpec` serialization, props JSON generation, `npx remotion render` command args, missing `node`/`node_modules` -> `ToolMissingError`, and empty scenes -> `SoctraError`.
 - **Live Render Verification (before merging to `develop`)**:
   - Run `npm install` in `video/` and render a real 2-scene `1080×1920` `.mp4` using `output/kokoro_sample.wav` and `output/kokoro_sample.timing.json` so you can inspect the video and confirm before merging.
+
+---
+
+## v2 Upgrade — Motion, Depth & Visual Explainers (`feat/video-remotion-v2`)
+
+### Why
+The v1 templates were static: flat black background, hard cuts, every element appearing at once, and nothing that *visually explains* a process. v2 keeps the loved parts (scene structure, Kokoro voice, word-highlighted captions, single `theme.ts`) and upgrades everything visual.
+
+### New / changed Remotion pieces (all colors, fonts and glows stay in `video/src/theme.ts`)
+- `video/src/anim.ts` — shared motion helpers (`springAt`, `activeIndex`, clamp config).
+- `video/src/components/BackgroundStage.tsx` — living stage: drifting grid, slow-moving radial glow, floating particles, top progress bar, title + `01 / 04` scene counter.
+- `video/src/components/SceneFrame.tsx` — enter/exit transition (slide + scale + fade) wrapped around every scene.
+- `PopupBadge` — kinetic word-by-word headline, growing gradient underline, bobbing badge, pulsing glow.
+- `PanelCard` — numbered step badges, staggered slide-in, active-item highlight that follows the scene's progress.
+- `CodeCard` — window chrome (dots), line numbers, typed-in code with syntax colors, active-line bar, blinking cursor.
+- `TableCard` — sequential row entrances, pill tags in the first column, sweeping active-row highlight.
+- **NEW** `DiagramCard` (`type: "diagram"`, `steps: string[]`) — vertical node → arrow → node flow with arrows that draw themselves, traveling pulse dots and an active-node glow, so the video visually explains how something works.
+- **NEW** `StatCard` (`type: "stat"`, `stats: [{label, value, prefix?, suffix?}]`) — count-up numbers with animated comparison bars.
+
+### Python API changes
+- `SceneSpec` / `ScriptScene` gain `steps: list[str]` and `stats: list[dict]`.
+- `VALID_SCENE_TYPES` becomes `{"panel", "code", "table", "popup", "diagram", "stat"}`.
+- Validation (plain-language `SoctraError`): a `diagram` scene needs 2–6 non-empty steps; a `stat` scene needs 1–5 stats, each with a `label` and a numeric `value`.
+
+### Tests
+- `tests/test_video.py`: new scene types serialize into the props JSON; invalid `diagram` / `stat` scenes raise `SoctraError`.
+- `tests/test_pipeline.py`: `ScriptScene.steps` / `stats` are passed through to the rendered `SceneSpec`s.
+- Typecheck: `npx tsc --noEmit` in `video/` must pass.
+- Visual check (required before merge): render stills of every scene type mid-animation, then re-render the Reel video (`DbgQSYRuP9X`) with the same narration/voice, swapping the code scene for a `diagram` scene, for the user to compare against v1.
