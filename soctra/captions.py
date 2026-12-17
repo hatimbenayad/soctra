@@ -96,6 +96,8 @@ _STOPWORDS = frozenset(
         "per",
         "always",
         "ever",
+        "need",
+        "needs",
     }
 )
 

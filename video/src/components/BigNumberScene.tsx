@@ -16,7 +16,8 @@ interface BigNumberSceneProps {
   palette: ThemePalette;
 }
 
-const fmt = (n: number): string => (Number.isInteger(n) ? String(Math.round(n)) : n.toFixed(1));
+const fmt = (n: number, whole: boolean): string =>
+  whole ? String(Math.round(n)) : n.toFixed(1);
 
 export const BigNumberScene: React.FC<BigNumberSceneProps> = ({
   title,
@@ -88,7 +89,7 @@ export const BigNumberScene: React.FC<BigNumberSceneProps> = ({
                 </span>
                 <span style={{ fontFamily: THEME.fonts.sans, fontSize: 88, fontWeight: 900, color: palette.textPrimary }}>
                   {stat.prefix ?? ""}
-                  {fmt(stat.value * count)}
+                  {fmt(stat.value * count, Number.isInteger(stat.value))}
                   <span style={{ color: palette.accent, fontSize: 54 }}>{stat.suffix ?? ""}</span>
                 </span>
               </div>
@@ -168,7 +169,7 @@ export const BigNumberScene: React.FC<BigNumberSceneProps> = ({
           }}
         >
           <span style={{ color: palette.accent }}>{prefix}</span>
-          {fmt(heroVal * count)}
+          {fmt(heroVal * count, Number.isInteger(heroVal))}
           <span style={{ color: palette.accent2, fontSize: 92 }}>{suffix}</span>
         </div>
 
