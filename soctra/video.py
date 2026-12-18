@@ -11,6 +11,7 @@ from typing import Any
 from soctra.assets import resolve_scene_illustrations
 from soctra.captions import classify_caption_keywords
 from soctra.config import load_config
+from soctra.director_3d import Cartoon3DConfig, build_cartoon3d_plan, validate_cartoon3d_plan
 from soctra.models import AudioConfig, SoctraConfig, SoctraError, ToolMissingError, VoiceResult, WordTiming
 from soctra.motion_check import validate_motion_rules
 from soctra.sfx import load_sfx_catalogue, measure_audio_lufs, mix_video_audio, plan_sound_cues
@@ -83,6 +84,7 @@ class SceneSpec:
     sublabel: str | None = None
     compare_left: list[str] = field(default_factory=list)
     compare_right: list[str] = field(default_factory=list)
+    scene3d: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
@@ -161,6 +163,8 @@ class SceneSpec:
             payload["compareLeft"] = self.compare_left
         if self.compare_right:
             payload["compareRight"] = self.compare_right
+        if self.scene3d is not None:
+            payload["scene3d"] = self.scene3d
         return payload
 
 
@@ -198,6 +202,7 @@ def render_video(
     enforce_motion_rules: bool = True,
     illustration_family: str | None = None,
     allow_mixed_families: bool = False,
+    cartoon3d: Cartoon3DConfig | None = None,
 ) -> Path:
     """Render a 1080x1920 Remotion video synced to Kokoro voice, keyword captions, and SFX."""
     if not scenes:
@@ -205,9 +210,9 @@ def render_video(
     for idx, scene in enumerate(scenes):
         _validate_scene(idx, scene)
 
-    if theme_mode not in {"swiss", "paper", "ember", "style2", "dark", "light"}:
+    if theme_mode not in {"swiss", "paper", "ember", "style2", "3d", "dark", "light"}:
         raise SoctraError(
-            f"Unsupported theme_mode '{theme_mode}'. Must be 'paper', 'swiss', 'ember', or 'style2'."
+            f"Unsupported theme_mode '{theme_mode}'. Must be 'paper', 'swiss', 'ember', 'style2', or '3d'."
         )
 
     audio_src = Path(voice_result.audio_path)
@@ -238,6 +243,21 @@ def render_video(
     caption_words = [cw.to_dict() for cw in classify_caption_keywords(word_objs, forced_keywords=forced_kws or None)]
     total_duration = float(timing_data.get("total_duration", voice_result.total_duration))
 
+    resolved_cartoon3d: Cartoon3DConfig | None = cartoon3d
+    if theme_mode == "3d":
+        if resolved_cartoon3d is None:
+            auto_cfg, auto_dirs = build_cartoon3d_plan(title=title, scenes=scenes)
+            resolved_cartoon3d = auto_cfg
+            for sc, d in zip(scenes, auto_dirs):
+                if sc.scene3d is None:
+                    sc.scene3d = d.to_dict()
+        else:
+            missing_dir = [sc.scene3d for sc in scenes if sc.scene3d is not None]
+            if missing_dir:
+                validate_cartoon3d_plan(resolved_cartoon3d, missing_dir)
+            else:
+                validate_cartoon3d_plan(resolved_cartoon3d, [])
+
     sound_events = validate_motion_rules(scenes, total_duration) if enforce_motion_rules else []
 
     cfg = config or load_config()
@@ -255,6 +275,7 @@ def render_video(
     run_id = uuid.uuid4().hex[:8]
     staged_audio_name = f"staged_{run_id}.wav"
     staged_audio_path = public_dir / staged_audio_name
+    staged_models_dir = public_dir / f"models_{run_id}"
     props_path = remotion_dir / f"staged_props_{run_id}.json"
     out_file = Path(output_path).resolve()
     out_file.parent.mkdir(parents=True, exist_ok=True)
@@ -277,7 +298,29 @@ def render_video(
             staged_audio_path = public_dir / staged_audio_name
             shutil.copy2(audio_src, staged_audio_path)
 
-        props = {
+        cartoon3d_payload: dict[str, Any] | None = None
+        if resolved_cartoon3d is not None:
+            cartoon3d_payload = resolved_cartoon3d.to_dict()
+            for idx_c, c_dict in enumerate(cartoon3d_payload.get("characters", [])):
+                glb_src = c_dict.get("glbFile")
+                if glb_src:
+                    src_p = Path(glb_src)
+                    if src_p.is_file():
+                        staged_models_dir.mkdir(parents=True, exist_ok=True)
+                        dest_name = f"char_{idx_c}_{src_p.name}"
+                        shutil.copy2(src_p, staged_models_dir / dest_name)
+                        c_dict["glbFile"] = f"models_{run_id}/{dest_name}"
+            for idx_p, p_dict in enumerate(cartoon3d_payload.get("props", [])):
+                glb_src = p_dict.get("glbFile")
+                if glb_src:
+                    src_p = Path(glb_src)
+                    if src_p.is_file():
+                        staged_models_dir.mkdir(parents=True, exist_ok=True)
+                        dest_name = f"prop_{idx_p}_{src_p.name}"
+                        shutil.copy2(src_p, staged_models_dir / dest_name)
+                        p_dict["glbFile"] = f"models_{run_id}/{dest_name}"
+
+        props: dict[str, Any] = {
             "title": title,
             "audioFile": staged_audio_name,
             "totalDuration": total_duration,
@@ -286,6 +329,8 @@ def render_video(
             "words": caption_words,
             "resolvedAssets": resolved_assets,
         }
+        if cartoon3d_payload is not None:
+            props["cartoon3d"] = cartoon3d_payload
         props_path.write_text(json.dumps(props, indent=2, ensure_ascii=False), encoding="utf-8")
 
         cmd = [
@@ -297,6 +342,8 @@ def render_video(
             str(out_file),
             f"--props={props_path}",
         ]
+        if theme_mode == "3d":
+            cmd.append("--gl=angle")
         proc = subprocess.run(cmd, cwd=str(remotion_dir), capture_output=True, text=True, check=False)
         if proc.returncode != 0 or not out_file.is_file():
             err_tail = (proc.stderr or proc.stdout or "Unknown Remotion render error").strip().splitlines()[-1]
@@ -305,3 +352,4 @@ def render_video(
     finally:
         staged_audio_path.unlink(missing_ok=True)
         props_path.unlink(missing_ok=True)
+        shutil.rmtree(staged_models_dir, ignore_errors=True)

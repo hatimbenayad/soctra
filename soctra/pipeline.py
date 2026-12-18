@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from soctra.config import load_config
+from soctra.director_3d import Cartoon3DConfig
 from soctra.loops import LoopBeat, ResearchFact, validate_loops
 from soctra.models import SoctraConfig, SoctraError, VoiceResult, WordTiming
 from soctra.motion_check import extract_interval_frames, verify_rendered_motion
@@ -56,6 +57,7 @@ class ScriptScene:
     sublabel: str | None = None
     compare_left: list[str] = field(default_factory=list)
     compare_right: list[str] = field(default_factory=list)
+    scene3d: dict[str, Any] | None = None
 
 
 @dataclass
@@ -109,6 +111,7 @@ def build_video_from_script(
     verify_motion: bool = True,
     illustration_family: str | None = None,
     allow_mixed_families: bool = False,
+    cartoon3d: Cartoon3DConfig | None = None,
 ) -> PipelineResult:
     """Run voice -> scene timing -> Remotion render + SFX -> 0.5s motion check, pausing for approval."""
     if not scenes:
@@ -175,6 +178,7 @@ def build_video_from_script(
                 sublabel=scene.sublabel,
                 compare_left=scene.compare_left,
                 compare_right=scene.compare_right,
+                scene3d=scene.scene3d,
             )
         )
 
@@ -189,6 +193,7 @@ def build_video_from_script(
         enforce_motion_rules=verify_motion,
         illustration_family=illustration_family,
         allow_mixed_families=allow_mixed_families,
+        cartoon3d=cartoon3d,
     )
 
     _emit(on_progress, "extracting_frames", 0.85, "Extracting 0.5s check frames and verifying motion")

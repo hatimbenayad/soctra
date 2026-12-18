@@ -1,4 +1,5 @@
 import type { ThemeMode } from "./theme";
+import type { Cartoon3DConfig, Scene3DDirective } from "./styles/cartoon3d/types";
 
 export type SceneType =
   | "kinetic_text"
@@ -74,6 +75,7 @@ export interface SceneSpec {
   sublabel?: string;
   compareLeft?: string[];
   compareRight?: string[];
+  scene3d?: Scene3DDirective;
   icon?: string;
   body?: string[];
   code?: string;
@@ -104,4 +106,5 @@ export type ExplainerProps = {
   scenes: SceneSpec[];
   words: WordTiming[];
   resolvedAssets?: Record<string, ResolvedAssetPayload>;
+  cartoon3d?: Cartoon3DConfig;
 };

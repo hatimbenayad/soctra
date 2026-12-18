@@ -22,7 +22,8 @@ class MotionRuleError(SoctraError):
 
 def _scene_has_visual(scene: SceneSpec) -> bool:
     if (
-        getattr(scene, "icon", None)
+        getattr(scene, "scene3d", None)
+        or getattr(scene, "icon", None)
         or getattr(scene, "illustration_id", None)
         or getattr(scene, "opens_loop", None)
         or getattr(scene, "closes_loop", None)
@@ -107,6 +108,10 @@ def _scene_beats(scene: SceneSpec) -> list[tuple[float, str]]:
         for j in range(len(items)):
             beats.append((scene.start + dur * (0.55 + (j * 0.3) / max(1, len(items))), "element_appear"))
 
+    if getattr(scene, "scene3d", None):
+        beats.append((scene.start + dur * 0.25, "element_appear"))
+        beats.append((scene.start + dur * 0.58, "reveal"))
+
     if getattr(scene, "layout", None) and dur > 1.8:
         beats.append((scene.start + dur * 0.74, "element_appear"))
 
@@ -135,7 +140,9 @@ def validate_motion_rules(scenes: list[SceneSpec], total_duration: float) -> lis
     prev_key: str | None = None
 
     for idx, scene in enumerate(scenes):
-        scene_key = f"{scene.type}:{getattr(scene, 'layout', None) or ''}"
+        s3d = getattr(scene, "scene3d", None) or {}
+        shot = s3d.get("cameraShot", "") if isinstance(s3d, dict) else ""
+        scene_key = f"{scene.type}:{getattr(scene, 'layout', None) or ''}:{shot}"
         if prev_key is not None and scene_key == prev_key:
             raise MotionRuleError(
                 f"Rule 8 (Scene variety): Scene {idx + 1} uses '{scene.type}' right after another '{scene.type}'."
