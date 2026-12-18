@@ -100,3 +100,7 @@ This log records key technical choices made during the design and construction o
 ### D-022: Make Icons & Illustrations Strictly Opt-In
 - **Choice**: Removed mandatory icon requirement in `soctra/motion_check.py` for text/typography scenes (`kinetic_text`, `popup`, `list`, `panel`, `quote`), removed default `icon="lock"` from `KineticTextScene.tsx` (rendering an animated editorial accent bar instead when omitted), and switched `DiagramCard.tsx` step circles to numbered steps (`01`, `02`, ...) unless icons are explicitly supplied.
 - **Why**: User prefers typography-led Paper & Ink scenes without icons/illustrations unless explicitly asked to include icons.
+
+### D-023: Honest Open-and-Close Loop Scripting & Scene Mapping (`feat/open-loops`)
+- **Choice**: Structure every script as 5–8 sourced `LoopBeat`s validated by `soctra/loops.py` (`validate_loops`) with mandatory `fact_id` grounding, max 10-word opening hook, max 2-beat loop delay, retry loop (up to 3 retries), mandatory human Loop Map approval gate before voice/render, `250ms` audio silence gap before answers, `loop_open`/`loop_reveal` SFX cues synced to `reveal_word` word timestamps, visual tease/reveal effects in Paper & Ink, and `reveal_word` promotion in keyword captions.
+- **Why**: Eliminates aimless fact listing by creating curiosity chains while hard-enforcing factual honesty and preventing unverified claims or clickbait.

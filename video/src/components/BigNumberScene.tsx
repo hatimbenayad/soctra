@@ -4,7 +4,7 @@ import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { clamp } from "../anim";
 import { THEME, type Palette } from "../theme";
 import type { IllustrationAnimation, ResolvedAssetPayload, StatItem } from "../types";
-import { MonoLabel } from "./EditorialPrimitives";
+import { LoopTeasePill, MonoLabel } from "./EditorialPrimitives";
 import { Illustration } from "./Illustration";
 
 interface BigNumberSceneProps {
@@ -17,6 +17,8 @@ interface BigNumberSceneProps {
   illustrationId?: string;
   illustrationAnimation?: IllustrationAnimation;
   illustrationAsset?: ResolvedAssetPayload;
+  opensLoop?: string;
+  loopTease?: string;
   palette: Palette;
   accentColor?: string;
 }
@@ -31,6 +33,8 @@ export const BigNumberScene: React.FC<BigNumberSceneProps> = ({
   illustrationId,
   illustrationAnimation = "idle",
   illustrationAsset,
+  opensLoop,
+  loopTease,
   palette,
   accentColor,
 }) => {
@@ -152,6 +156,11 @@ export const BigNumberScene: React.FC<BigNumberSceneProps> = ({
               size={420}
               delay={10}
             />
+          </div>
+        ) : null}
+        {opensLoop ? (
+          <div style={{ marginTop: 28 }}>
+            <LoopTeasePill text={loopTease || opensLoop} palette={palette} accentColor={accent} delay={24} />
           </div>
         ) : null}
       </div>

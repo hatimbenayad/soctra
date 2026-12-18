@@ -115,6 +115,16 @@ class AssetsConfig:
 
 
 @dataclass
+class LoopsConfig:
+    """Open-and-close curiosity loop script rules and audio pause timing."""
+
+    series_teaser: bool = False
+    pause_ms: int = 250
+    max_open_gap: int = 2
+    max_retries: int = 3
+
+
+@dataclass
 class SoctraConfig:
     """Runtime configuration for Soctra."""
 
@@ -134,6 +144,7 @@ class SoctraConfig:
     blender: BlenderConfig = field(default_factory=BlenderConfig)
     audio: AudioConfig = field(default_factory=AudioConfig)
     assets: AssetsConfig = field(default_factory=AssetsConfig)
+    loops: LoopsConfig = field(default_factory=LoopsConfig)
 
 
 @dataclass(frozen=True)

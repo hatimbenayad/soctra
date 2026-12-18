@@ -63,6 +63,11 @@ export interface SceneSpec {
   invert?: boolean;
   illustrationId?: string;
   illustrationAnimation?: IllustrationAnimation;
+  opensLoop?: string;
+  closesLoop?: string;
+  revealWord?: string;
+  revealTime?: number;
+  loopTease?: string;
   icon?: string;
   body?: string[];
   code?: string;

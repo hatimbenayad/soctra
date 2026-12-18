@@ -10,6 +10,7 @@ from soctra.models import (
     AudioConfig,
     BlenderConfig,
     ConfigError,
+    LoopsConfig,
     ResearchConfig,
     SoctraConfig,
     VoiceConfig,
@@ -105,6 +106,15 @@ def load_config(
                     xv = Path(xv)
                 setattr(cfg.assets, xk, xv)
             continue
+        if key == "loops":
+            if not isinstance(value, dict):
+                raise ConfigError("Config section [loops] must be a table.")
+            valid_loops = set(LoopsConfig.__dataclass_fields__.keys())
+            for lk, lv in value.items():
+                if lk not in valid_loops:
+                    raise ConfigError(f"Unknown option '{lk}' in [loops].")
+                setattr(cfg.loops, lk, lv)
+            continue
         if key in _PATH_FIELDS and value is not None:
             value = Path(value)
         setattr(cfg, key, value)
@@ -160,3 +170,9 @@ def _validate_config(cfg: SoctraConfig) -> None:
     if not isinstance(cfg.assets.default_family, str) or not cfg.assets.default_family.strip():
         raise ConfigError("Invalid [assets].default_family: must be a non-empty family name.")
     cfg.assets.default_family = cfg.assets.default_family.strip()
+    if not isinstance(cfg.loops.series_teaser, bool):
+        raise ConfigError("Invalid [loops].series_teaser: must be true or false.")
+    if not isinstance(cfg.loops.pause_ms, int) or not (0 <= cfg.loops.pause_ms <= 1000):
+        raise ConfigError("Invalid [loops].pause_ms: must be an integer between 0 and 1000.")
+    if not isinstance(cfg.loops.max_open_gap, int) or not (1 <= cfg.loops.max_open_gap <= 2):
+        raise ConfigError("Invalid [loops].max_open_gap: must be 1 or 2.")

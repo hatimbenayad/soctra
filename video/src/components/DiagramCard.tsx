@@ -5,7 +5,7 @@ import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { activeIndex } from "../anim";
 import { THEME, type Palette } from "../theme";
 import type { IllustrationAnimation, ResolvedAssetPayload } from "../types";
-import { MaskLine, MonoLabel } from "./EditorialPrimitives";
+import { LoopTeasePill, MaskLine, MonoLabel } from "./EditorialPrimitives";
 import { Illustration } from "./Illustration";
 
 interface DiagramCardProps {
@@ -16,6 +16,8 @@ interface DiagramCardProps {
   illustrationId?: string;
   illustrationAnimation?: IllustrationAnimation;
   illustrationAsset?: ResolvedAssetPayload;
+  opensLoop?: string;
+  loopTease?: string;
   palette: Palette;
   accentColor?: string;
 }
@@ -68,6 +70,8 @@ export const DiagramCard: React.FC<DiagramCardProps> = ({
   illustrationId,
   illustrationAnimation = "pop-in",
   illustrationAsset,
+  opensLoop,
+  loopTease,
   palette,
   accentColor,
 }) => {
@@ -200,6 +204,11 @@ export const DiagramCard: React.FC<DiagramCardProps> = ({
             size={240}
             delay={12}
           />
+        </div>
+      ) : null}
+      {opensLoop ? (
+        <div style={{ marginTop: 8 }}>
+          <LoopTeasePill text={loopTease || opensLoop} palette={palette} accentColor={accent} delay={24} />
         </div>
       ) : null}
     </div>

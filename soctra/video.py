@@ -72,6 +72,11 @@ class SceneSpec:
     invert: bool = False
     illustration_id: str | None = None
     illustration_animation: str | None = None
+    opens_loop: str | None = None
+    closes_loop: str | None = None
+    reveal_word: str | None = None
+    reveal_time: float | None = None
+    loop_tease: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
@@ -128,6 +133,16 @@ class SceneSpec:
             payload["illustrationId"] = self.illustration_id
         if self.illustration_animation is not None:
             payload["illustrationAnimation"] = self.illustration_animation
+        if self.opens_loop is not None:
+            payload["opensLoop"] = self.opens_loop
+        if self.closes_loop is not None:
+            payload["closesLoop"] = self.closes_loop
+        if self.reveal_word is not None:
+            payload["revealWord"] = self.reveal_word
+        if self.reveal_time is not None:
+            payload["revealTime"] = round(self.reveal_time, 3)
+        if self.loop_tease is not None:
+            payload["loopTease"] = self.loop_tease
         return payload
 
 
@@ -199,7 +214,8 @@ def render_video(
         WordTiming(word=str(w["word"]), start=float(w["start"]), end=float(w["end"]))
         for w in raw_words
     ]
-    caption_words = [cw.to_dict() for cw in classify_caption_keywords(word_objs)]
+    forced_kws = {s.reveal_word.strip() for s in scenes if s.reveal_word and s.reveal_word.strip()}
+    caption_words = [cw.to_dict() for cw in classify_caption_keywords(word_objs, forced_keywords=forced_kws or None)]
     total_duration = float(timing_data.get("total_duration", voice_result.total_duration))
 
     sound_events = validate_motion_rules(scenes, total_duration) if enforce_motion_rules else []

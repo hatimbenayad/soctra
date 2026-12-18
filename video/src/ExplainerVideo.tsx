@@ -34,6 +34,8 @@ const SceneRenderer: React.FC<{
           illustrationId={scene.illustrationId}
           illustrationAnimation={scene.illustrationAnimation}
           illustrationAsset={illustAsset}
+          opensLoop={scene.opensLoop}
+          loopTease={scene.loopTease}
           palette={palette}
           accentColor={accentColor}
         />
@@ -48,6 +50,8 @@ const SceneRenderer: React.FC<{
           illustrationId={scene.illustrationId}
           illustrationAnimation={scene.illustrationAnimation}
           illustrationAsset={illustAsset}
+          opensLoop={scene.opensLoop}
+          loopTease={scene.loopTease}
           palette={palette}
           accentColor={accentColor}
         />
@@ -64,6 +68,12 @@ const SceneRenderer: React.FC<{
           illustrationId={scene.illustrationId}
           illustrationAnimation={scene.illustrationAnimation}
           illustrationAsset={illustAsset}
+          sceneStart={scene.start}
+          opensLoop={scene.opensLoop}
+          closesLoop={scene.closesLoop}
+          revealWord={scene.revealWord}
+          revealTime={scene.revealTime}
+          loopTease={scene.loopTease}
           palette={palette}
           accentColor={accentColor}
         />

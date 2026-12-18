@@ -2,7 +2,7 @@ import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { THEME, type Palette } from "../theme";
 import type { IllustrationAnimation, ResolvedAssetPayload } from "../types";
-import { EditorialGlyph, Highlight, MaskLine, MonoLabel } from "./EditorialPrimitives";
+import { EditorialGlyph, Highlight, LoopTeasePill, MaskLine, MonoLabel } from "./EditorialPrimitives";
 import { Illustration } from "./Illustration";
 
 interface KineticTextSceneProps {
@@ -13,6 +13,12 @@ interface KineticTextSceneProps {
   illustrationId?: string;
   illustrationAnimation?: IllustrationAnimation;
   illustrationAsset?: ResolvedAssetPayload;
+  sceneStart?: number;
+  opensLoop?: string;
+  closesLoop?: string;
+  revealWord?: string;
+  revealTime?: number;
+  loopTease?: string;
   palette: Palette;
   accentColor?: string;
 }
@@ -41,6 +47,12 @@ export const KineticTextScene: React.FC<KineticTextSceneProps> = ({
   illustrationId,
   illustrationAnimation = "pop-in",
   illustrationAsset,
+  sceneStart = 0,
+  opensLoop,
+  closesLoop,
+  revealWord,
+  revealTime,
+  loopTease,
   palette,
   accentColor,
 }) => {
@@ -53,11 +65,24 @@ export const KineticTextScene: React.FC<KineticTextSceneProps> = ({
   const supportIn = spring({ frame: Math.max(0, frame - 22), fps, config: { damping: 200 } });
   const supportText = body.join(" · ");
 
-  // Highlight the first impactful word in line 1
+  const revealDelay =
+    revealTime !== undefined ? Math.max(4, Math.round((revealTime - sceneStart) * fps)) : 12;
+  const cleanTarget = (revealWord ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  // Check if any word across the headline matches revealWord; else fall back to first impactful word on line 1
+  const hasExplicitMatch =
+    Boolean(cleanTarget) &&
+    lines.some((ln) => ln.split(" ").some((w) => w.toLowerCase().replace(/[^a-z0-9]/g, "") === cleanTarget));
+
   const firstWords = lines[0].split(" ");
-  const highlightIdx = firstWords.findIndex((w) => w.length >= 4) !== -1
+  const fallbackIdx = firstWords.findIndex((w) => w.length >= 4) !== -1
     ? firstWords.findIndex((w) => w.length >= 4)
     : 0;
+
+  const ruleW = interpolate(spring({ frame: Math.max(0, frame - 12), fps, config: { damping: 200 } }), [0, 1], [0, 180]);
+  const revealPop = closesLoop
+    ? 1 + 0.04 * Math.sin(Math.min(Math.PI, Math.max(0, (frame - revealDelay) * 0.35)))
+    : 1;
 
   return (
     <div
@@ -71,6 +96,8 @@ export const KineticTextScene: React.FC<KineticTextSceneProps> = ({
         paddingTop: 28,
         paddingBottom: 24,
         boxSizing: "border-box",
+        transform: `scale(${revealPop})`,
+        transformOrigin: "left top",
       }}
     >
       {/* Top third: Mono label + huge masked headline */}
@@ -79,35 +106,35 @@ export const KineticTextScene: React.FC<KineticTextSceneProps> = ({
 
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           {lines.map((line, lIdx) => {
-            if (lIdx === 0) {
-              return (
-                <MaskLine key={lIdx} palette={palette} delay={4} size={headlineSize}>
-                  {firstWords.map((w, wIdx) => (
+            const words = line.split(" ");
+            return (
+              <MaskLine key={lIdx} palette={palette} delay={4 + lIdx * 5} size={headlineSize}>
+                {words.map((w, wIdx) => {
+                  const normW = w.toLowerCase().replace(/[^a-z0-9]/g, "");
+                  const isMatch = hasExplicitMatch
+                    ? normW === cleanTarget
+                    : lIdx === 0 && wIdx === fallbackIdx;
+                  return (
                     <React.Fragment key={wIdx}>
                       {wIdx > 0 ? " " : ""}
-                      {wIdx === highlightIdx ? (
-                        <Highlight palette={palette} delay={12} color={palette.highlight}>
+                      {isMatch ? (
+                        <Highlight palette={palette} delay={revealDelay} color={palette.highlight}>
                           {w}
                         </Highlight>
                       ) : (
                         w
                       )}
                     </React.Fragment>
-                  ))}
-                </MaskLine>
-              );
-            }
-            return (
-              <MaskLine key={lIdx} palette={palette} delay={4 + lIdx * 5} size={headlineSize}>
-                {line}
+                  );
+                })}
               </MaskLine>
             );
           })}
         </div>
       </div>
 
-      {/* Middle: Opt-in illustration/icon only when explicitly specified; otherwise a clean animated editorial rule */}
-      <div style={{ width: "100%", display: "flex", justifyContent: "flex-start", paddingLeft: 4 }}>
+      {/* Middle: Opt-in illustration/icon + optional loop tease pill, else animated editorial accent bar */}
+      <div style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 24, paddingLeft: 4 }}>
         {illustrationId && illustrationAsset ? (
           <Illustration
             id={illustrationId}
@@ -121,14 +148,11 @@ export const KineticTextScene: React.FC<KineticTextSceneProps> = ({
         ) : icon ? (
           <EditorialGlyph name={icon} palette={palette} accentColor={accent} delay={14} size={156} />
         ) : (
-          <div
-            style={{
-              width: interpolate(spring({ frame: Math.max(0, frame - 12), fps, config: { damping: 200 } }), [0, 1], [0, 180]),
-              height: 8,
-              backgroundColor: accent,
-            }}
-          />
+          <div style={{ width: ruleW, height: 8, backgroundColor: accent }} />
         )}
+        {opensLoop ? (
+          <LoopTeasePill text={loopTease || opensLoop} palette={palette} accentColor={accent} delay={24} />
+        ) : null}
       </div>
 
       {/* Low in safe box: Support line at 60px */}

@@ -64,6 +64,18 @@ _EVENT_VARIANT_POOLS: dict[str, tuple[str, ...]] = {
         "sting-airy-short",
         "shimmer-short-bright",
     ),
+    "loop_open": (
+        "riser-1s-soft",
+        "writing-pencil-tick",
+        "data-tick",
+        "click-button-soft",
+    ),
+    "loop_reveal": (
+        "pop-medium-in",
+        "impact-light-soft",
+        "pop-large-in",
+        "impact-light-firm",
+    ),
 }
 
 _MICRO_EVENTS = frozenset({"element_appear", "keyword_pop", "keystroke"})

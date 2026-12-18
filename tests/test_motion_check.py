@@ -31,10 +31,10 @@ def test_validate_motion_rules_rejects_consecutive_same_type() -> None:
 
 def test_validate_motion_rules_allows_iconless_text_and_rejects_empty_data_scene() -> None:
     text_only = [
-        SceneSpec(type="kinetic_text", title="Clean Paper Hook", start=0.0, end=2.5, body=["Zero icons"]),
+        SceneSpec(type="kinetic_text", title="Clean Paper Hook", start=0.0, end=2.5, body=["Zero icons"], opens_loop="L1"),
     ]
     events = validate_motion_rules(text_only, 2.5)
-    assert events
+    assert any(e.kind == "loop_open" for e in events)
 
     empty_diagram = [
         SceneSpec(type="kinetic_text", title="Hook", start=0.0, end=2.0),
@@ -46,8 +46,8 @@ def test_validate_motion_rules_allows_iconless_text_and_rejects_empty_data_scene
 
 def test_validate_motion_rules_emits_sound_events() -> None:
     scenes = [
-        SceneSpec(type="kinetic_text", title="Zero Paid APIs", start=0.0, end=3.0, icon="lock", body=["Local only"]),
-        SceneSpec(type="big_number", title="Daily Budget", start=3.0, end=6.0, icon="zap", number=30, suffix=" Reels"),
+        SceneSpec(type="kinetic_text", title="Zero Paid APIs", start=0.0, end=3.0, icon="lock", body=["Local only"], opens_loop="L1"),
+        SceneSpec(type="big_number", title="Daily Budget", start=3.0, end=6.0, icon="zap", number=30, suffix=" Reels", closes_loop="L1", reveal_time=3.4),
         SceneSpec(type="diagram", title="Flow", start=6.0, end=9.5, steps=["Link", "Audio", "Transcript"]),
     ]
     events = validate_motion_rules(scenes, 9.5)
@@ -56,6 +56,8 @@ def test_validate_motion_rules_emits_sound_events() -> None:
     assert "transition" in kinds
     assert "number_count" in kinds
     assert "warning" in kinds  # lock icon emits warning SFX
+    assert "loop_open" in kinds
+    assert "loop_reveal" in kinds
     assert "end_sting" in kinds
 
 

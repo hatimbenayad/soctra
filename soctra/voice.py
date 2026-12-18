@@ -202,6 +202,7 @@ def synthesize_voice(
     config: SoctraConfig | None = None,
     output_dir: Path | None = None,
     stem: str = "voiceover",
+    pause_ms_before: list[int] | None = None,
 ) -> VoiceResult:
     """Synthesize a script or scene list locally with Kokoro-82M and return word + sentence timings."""
     cfg = config or load_config()
@@ -236,9 +237,17 @@ def synthesize_voice(
     sample_rate = KOKORO_SAMPLE_RATE
 
     for idx, scene_text in enumerate(scenes):
+        pause_ms = 0
+        if pause_ms_before is not None and idx < len(pause_ms_before):
+            pause_ms = max(0, int(pause_ms_before[idx]))
+        pause_samples = int(round(sample_rate * pause_ms / 1000.0)) if pause_ms > 0 else 0
+
         scene_chunks: list[np.ndarray] = []
+        if pause_samples > 0:
+            scene_chunks.append(np.zeros(pause_samples, dtype=np.float32))
         scene_words: list[WordTiming] = []
-        chunk_cursor = cursor
+        speech_start = cursor + (pause_samples / sample_rate)
+        chunk_cursor = speech_start
 
         if pipeline is not None:
             for result in pipeline(scene_text, voice=cfg.voice.name, speed=cfg.voice.speed):
