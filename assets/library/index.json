@@ -1,0 +1,4859 @@
+[
+  {
+    "id": "phosphor-archive",
+    "file": "icons/phosphor/archive.svg",
+    "original_filename": "@iconify-json/ph:archive.svg",
+    "sha256": "24923b120288c1b41416502d897b07a4445ca5ee76f199031bba8f30841181fc",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "archive",
+      "extract",
+      "flat",
+      "icon",
+      "nup",
+      "pack"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-arrows-clockwise",
+    "file": "icons/phosphor/arrows-clockwise.svg",
+    "original_filename": "@iconify-json/ph:arrows-clockwise.svg",
+    "sha256": "5c2a8cb1e4d58cf26aafad00eff494c1b5d480c27bb2ed90c9313786e142d481",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "arrows",
+      "clockwise",
+      "flat",
+      "icon",
+      "loop",
+      "refresh",
+      "sync",
+      "update"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-book-open",
+    "file": "icons/phosphor/book-open.svg",
+    "original_filename": "@iconify-json/ph:book-open.svg",
+    "sha256": "3ed01b287a84faeddbef0e1511a75a5909073ed9e5071d4043eec119164dc89b",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "book",
+      "docs",
+      "flat",
+      "icon",
+      "learn",
+      "open",
+      "reading"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-brain",
+    "file": "icons/phosphor/brain.svg",
+    "original_filename": "@iconify-json/ph:brain.svg",
+    "sha256": "a21c22d971164dbfed32db8c7d732554978278d085666904443949cab52a1a18",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "ai",
+      "brain",
+      "flat",
+      "icon",
+      "neural",
+      "thinking"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-browsers",
+    "file": "icons/phosphor/browsers.svg",
+    "original_filename": "@iconify-json/ph:browsers.svg",
+    "sha256": "e801d3489ec9fb7b9fbd2e88516368458057aab9d042aea62c3d66feb66b7fb5",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "browser",
+      "browsers",
+      "flat",
+      "icon",
+      "ui",
+      "web"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-bug",
+    "file": "icons/phosphor/bug.svg",
+    "original_filename": "@iconify-json/ph:bug.svg",
+    "sha256": "21b4af96995f39a19a3298b13532b239a59c0fbbfd435f4f71c3d778dd0a0620",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "bug",
+      "debug",
+      "error",
+      "flat",
+      "icon"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-chart-bar",
+    "file": "icons/phosphor/chart-bar.svg",
+    "original_filename": "@iconify-json/ph:chart-bar.svg",
+    "sha256": "a405979e4b8a0513fe2f29c00442b4d8dbc30bec016cfcc60cff87f78f0774b9",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "bar",
+      "benchmark",
+      "chart",
+      "flat",
+      "icon",
+      "stats"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-chart-line-up",
+    "file": "icons/phosphor/chart-line-up.svg",
+    "original_filename": "@iconify-json/ph:chart-line-up.svg",
+    "sha256": "5529c194daae526b9e67ae41e12db0138fbae8e5aa24c8860fd14ec81e3d644b",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "chart",
+      "flat",
+      "growth",
+      "icon",
+      "line",
+      "trending",
+      "up"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-check-circle",
+    "file": "icons/phosphor/check-circle.svg",
+    "original_filename": "@iconify-json/ph:check-circle.svg",
+    "sha256": "255e8b8f1c8499f9e5f211c721446184fa12cb7c72bbbcf123f258c88529a245",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "check",
+      "circle",
+      "done",
+      "flat",
+      "icon",
+      "pass",
+      "verify"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-closed-captioning",
+    "file": "icons/phosphor/closed-captioning.svg",
+    "original_filename": "@iconify-json/ph:closed-captioning.svg",
+    "sha256": "72d9254c2507050836185267203fa7075a55047870a600429c5c7fec2efa98e6",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "captioning",
+      "captions",
+      "closed",
+      "flat",
+      "icon",
+      "subtitles",
+      "transcript"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-code",
+    "file": "icons/phosphor/code.svg",
+    "original_filename": "@iconify-json/ph:code.svg",
+    "sha256": "997c342727fb2e4deed3f2330cc28796404fa40aad72860a07d014dff244beda",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "code",
+      "flat",
+      "icon",
+      "programming",
+      "repo",
+      "script"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-coins",
+    "file": "icons/phosphor/coins.svg",
+    "original_filename": "@iconify-json/ph:coins.svg",
+    "sha256": "b00fe0d7082ff54bde4a8e2579d6c8f07d2bac8581260acb002fdd0d080792c3",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "coins",
+      "cost",
+      "flat",
+      "icon",
+      "money",
+      "pricing"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-cpu",
+    "file": "icons/phosphor/cpu.svg",
+    "original_filename": "@iconify-json/ph:cpu.svg",
+    "sha256": "0c73b9118f4b6ff9e655d90d8d0c1198b6ad1bebd9e4cc6a79a60fe1178d10ff",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "chip",
+      "compute",
+      "cpu",
+      "flat",
+      "icon",
+      "local"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-credit-card",
+    "file": "icons/phosphor/credit-card.svg",
+    "original_filename": "@iconify-json/ph:credit-card.svg",
+    "sha256": "e29b70a6a70c3635af2d06e11aa55685a270d8e3d672372e2ec6866c530dfa92",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "card",
+      "credit",
+      "flat",
+      "icon",
+      "money",
+      "paywall",
+      "subscription"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-currency-circle-dollar",
+    "file": "icons/phosphor/currency-circle-dollar.svg",
+    "original_filename": "@iconify-json/ph:currency-circle-dollar.svg",
+    "sha256": "ee1acbbedd288b0e1ec1fde6c26fc8cc2ea7601befed09e9bc2b4ee3db714e37",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "circle",
+      "cost",
+      "currency",
+      "dollar",
+      "flat",
+      "icon",
+      "money",
+      "paid",
+      "pricing"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-database",
+    "file": "icons/phosphor/database.svg",
+    "original_filename": "@iconify-json/ph:database.svg",
+    "sha256": "d98e883ce3a9e4055b34729f86f6a4efdef8e548114d29618a63824537b6134a",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "cache",
+      "data",
+      "database",
+      "flat",
+      "icon"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-desktop",
+    "file": "icons/phosphor/desktop.svg",
+    "original_filename": "@iconify-json/ph:desktop.svg",
+    "sha256": "76e97b24e82174fb59d5ea3c7813af9c87c5dc1bfa5deb37990e62e1f9f4a19c",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "app",
+      "computer",
+      "desktop",
+      "flat",
+      "icon",
+      "local"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-device-mobile",
+    "file": "icons/phosphor/device-mobile.svg",
+    "original_filename": "@iconify-json/ph:device-mobile.svg",
+    "sha256": "01cb676670eea8cdf3d357d983ea5699ad5b8bd659d134a7b0c7344984ea4a86",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "device",
+      "flat",
+      "icon",
+      "mobile",
+      "phone",
+      "tiktok",
+      "vertical"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-film-strip",
+    "file": "icons/phosphor/film-strip.svg",
+    "original_filename": "@iconify-json/ph:film-strip.svg",
+    "sha256": "a6267ec0368c2cf129d015c0e3bd62c9143083e010e3f8ee75b1466f7c3b78bd",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "film",
+      "flat",
+      "icon",
+      "reel",
+      "render",
+      "strip",
+      "tiktok",
+      "video"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-fingerprint",
+    "file": "icons/phosphor/fingerprint.svg",
+    "original_filename": "@iconify-json/ph:fingerprint.svg",
+    "sha256": "4447011f8e567231f50ba21761b144b7e41484a397a7cd7daf472cd2ce2a9d34",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "auth",
+      "fingerprint",
+      "flat",
+      "hash",
+      "icon",
+      "security",
+      "verify"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-fire",
+    "file": "icons/phosphor/fire.svg",
+    "original_filename": "@iconify-json/ph:fire.svg",
+    "sha256": "36e20092ee1fdef3c0af945b00779746533aaa9b770fcccb5607f46dbff66253",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "fire",
+      "flat",
+      "hot",
+      "icon",
+      "trending",
+      "viral"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-folder-open",
+    "file": "icons/phosphor/folder-open.svg",
+    "original_filename": "@iconify-json/ph:folder-open.svg",
+    "sha256": "cea30db06668d5d56e4508df174afd3f6ea7a505a6c4f0edf119f58d39b5de7f",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "browse",
+      "extract",
+      "files",
+      "flat",
+      "folder",
+      "icon",
+      "open"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-gauge",
+    "file": "icons/phosphor/gauge.svg",
+    "original_filename": "@iconify-json/ph:gauge.svg",
+    "sha256": "05957a7e2075e282143cb4ea5d1e35dfb8569e6717894bf4cd255d35e63fda47",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "benchmark",
+      "fast",
+      "flat",
+      "gauge",
+      "icon",
+      "speed"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-gear",
+    "file": "icons/phosphor/gear.svg",
+    "original_filename": "@iconify-json/ph:gear.svg",
+    "sha256": "dbffd9a7ec0552f5a7609016c807f4e606bbfd4aeae02f60c5e1fdacc793d5e1",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "config",
+      "engine",
+      "flat",
+      "gear",
+      "icon",
+      "settings",
+      "tools"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-git-branch",
+    "file": "icons/phosphor/git-branch.svg",
+    "original_filename": "@iconify-json/ph:git-branch.svg",
+    "sha256": "f82df66dfeb542519ec4f748c0d86e3bd42521d03a90fe59cd819dd703df043e",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "branch",
+      "flat",
+      "git",
+      "icon",
+      "open-source",
+      "repo"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-globe",
+    "file": "icons/phosphor/globe.svg",
+    "original_filename": "@iconify-json/ph:globe.svg",
+    "sha256": "42796dec56b5714f156c5a4ce46fbb75b3166f25fa696a687a9de17d7242234e",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "flat",
+      "globe",
+      "icon",
+      "link",
+      "url",
+      "web",
+      "world"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-hand-palm",
+    "file": "icons/phosphor/hand-palm.svg",
+    "original_filename": "@iconify-json/ph:hand-palm.svg",
+    "sha256": "5c32f6da45dfb2b5c4306be2d4d44e3d6ec91439e67c477435b95bc6887c47fc",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "approval",
+      "block",
+      "flat",
+      "hand",
+      "human",
+      "icon",
+      "palm",
+      "stop"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-hard-drives",
+    "file": "icons/phosphor/hard-drives.svg",
+    "original_filename": "@iconify-json/ph:hard-drives.svg",
+    "sha256": "695f200ea9cd72081b48cc751606ed60f61474bc59935d517c41e65944a79f84",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "backend",
+      "drives",
+      "flat",
+      "hard",
+      "host",
+      "icon",
+      "server",
+      "storage"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-heart",
+    "file": "icons/phosphor/heart.svg",
+    "original_filename": "@iconify-json/ph:heart.svg",
+    "sha256": "51fff9ba2d98506a152b409ebec02538ae8c2e4b4b23cb4f9d03ab1e69980991",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "community",
+      "engagement",
+      "flat",
+      "heart",
+      "icon",
+      "likes",
+      "viral"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-lightbulb",
+    "file": "icons/phosphor/lightbulb.svg",
+    "original_filename": "@iconify-json/ph:lightbulb.svg",
+    "sha256": "451a628e1002caed149cc42becc6e2a75321ea79e3556fa6d74b0249c81e2370",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "flat",
+      "icon",
+      "idea",
+      "insight",
+      "lightbulb",
+      "thinking"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-lightning",
+    "file": "icons/phosphor/lightning.svg",
+    "original_filename": "@iconify-json/ph:lightning.svg",
+    "sha256": "128821430710e1a7a6b0916bc6b09ce6839b676c5a086b1089e6a89ac1d0088a",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "fast",
+      "flat",
+      "icon",
+      "instant",
+      "lightning",
+      "speed",
+      "zap"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-lock-key",
+    "file": "icons/phosphor/lock-key.svg",
+    "original_filename": "@iconify-json/ph:lock-key.svg",
+    "sha256": "73904e6751ebec932c6021a76a4fc30fba31f2c2da4d9609022f8b4b20a77c1a",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "flat",
+      "icon",
+      "key",
+      "lock",
+      "paywall",
+      "privacy",
+      "security"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-lock-key-open",
+    "file": "icons/phosphor/lock-key-open.svg",
+    "original_filename": "@iconify-json/ph:lock-key-open.svg",
+    "sha256": "8ff7dd8b7c1cdf37acb41203c448c5136d1a374061c167775241a7a5f79de81c",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "access",
+      "flat",
+      "free",
+      "icon",
+      "key",
+      "lock",
+      "open",
+      "unlock"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-magnifying-glass",
+    "file": "icons/phosphor/magnifying-glass.svg",
+    "original_filename": "@iconify-json/ph:magnifying-glass.svg",
+    "sha256": "b12f8bdf96ae19eb071f5f0d0b5beb3d43d32b35da27a33b0414b154ffb233f1",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "flat",
+      "glass",
+      "icon",
+      "inspect",
+      "magnifying",
+      "magnifying-glass",
+      "search"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-megaphone",
+    "file": "icons/phosphor/megaphone.svg",
+    "original_filename": "@iconify-json/ph:megaphone.svg",
+    "sha256": "5676dc8ef8b7d918c6f457ca9b1746459c9a9c744ff7c9e4aa5c2df47441e2de",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "announce",
+      "flat",
+      "icon",
+      "megaphone",
+      "shouting",
+      "viral"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-microphone",
+    "file": "icons/phosphor/microphone.svg",
+    "original_filename": "@iconify-json/ph:microphone.svg",
+    "sha256": "77d936bbf8a3fca83be1a7e098f63ab41258b6b39f49fea5d2f375c0b08ae316",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "audio",
+      "flat",
+      "icon",
+      "microphone",
+      "speech",
+      "voice"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-palette",
+    "file": "icons/phosphor/palette.svg",
+    "original_filename": "@iconify-json/ph:palette.svg",
+    "sha256": "694636282dd63a00d3f628dffbabb4daac46cf78a020e346008e8353615a177f",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "color",
+      "design",
+      "flat",
+      "icon",
+      "palette",
+      "paper",
+      "theme"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-plug",
+    "file": "icons/phosphor/plug.svg",
+    "original_filename": "@iconify-json/ph:plug.svg",
+    "sha256": "277be79f470e475fc96f2bc99c6f8c931da83000bcd4fa0d6413dcba35bf8653",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "connect",
+      "flat",
+      "icon",
+      "mcp",
+      "plug",
+      "plugin",
+      "tool"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-robot",
+    "file": "icons/phosphor/robot.svg",
+    "original_filename": "@iconify-json/ph:robot.svg",
+    "sha256": "72f8f1685347ba8917f84347c523976927ad9b5803edc1baaf641b859daf6e81",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "agent",
+      "ai",
+      "bot",
+      "flat",
+      "icon",
+      "robot"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-rocket-launch",
+    "file": "icons/phosphor/rocket-launch.svg",
+    "original_filename": "@iconify-json/ph:rocket-launch.svg",
+    "sha256": "1345434bed9bcc16eb6336b1d5c8952d3526e1cb153316dbde294ee7798f54e9",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "deploy",
+      "fast",
+      "flat",
+      "icon",
+      "launch",
+      "rocket"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-shield-check",
+    "file": "icons/phosphor/shield-check.svg",
+    "original_filename": "@iconify-json/ph:shield-check.svg",
+    "sha256": "058270c84359dd45c57919099a2113934d0fad878829e133d26927d584f332d3",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "check",
+      "flat",
+      "icon",
+      "safe",
+      "security",
+      "shield",
+      "verify"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-sliders",
+    "file": "icons/phosphor/sliders.svg",
+    "original_filename": "@iconify-json/ph:sliders.svg",
+    "sha256": "686010243a5b46254a561f9246208ad1d2bcdcac3bd2554f1914e604d2b903b4",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "audio",
+      "controls",
+      "flat",
+      "icon",
+      "mix",
+      "sliders",
+      "tune"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-sparkle",
+    "file": "icons/phosphor/sparkle.svg",
+    "original_filename": "@iconify-json/ph:sparkle.svg",
+    "sha256": "91304df7bc026a7d78feca9ce049a62fa04fab82387d8495ac8d3a5d3fdffd9e",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "ai",
+      "flat",
+      "icon",
+      "magic",
+      "new",
+      "sparkle",
+      "sparkles"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-stack",
+    "file": "icons/phosphor/stack.svg",
+    "original_filename": "@iconify-json/ph:stack.svg",
+    "sha256": "efd47c8997a81a62d6710826fb1c7c9685d4d1593bfef688dd75fae99bacb501",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "container",
+      "flat",
+      "icon",
+      "layers",
+      "stack"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-tag",
+    "file": "icons/phosphor/tag.svg",
+    "original_filename": "@iconify-json/ph:tag.svg",
+    "sha256": "542f5a13e86157568f7f34ebcb405a5ba648e6a75efb82329a681ddae4b983be",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "flat",
+      "icon",
+      "label",
+      "paywall",
+      "price-tag",
+      "tag"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-terminal-window",
+    "file": "icons/phosphor/terminal-window.svg",
+    "original_filename": "@iconify-json/ph:terminal-window.svg",
+    "sha256": "254ffdaedd793e6cf801592e873c9c77a2e01373ca2b3a2ab994ff77bb52c605",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "cli",
+      "command",
+      "flat",
+      "icon",
+      "shell",
+      "terminal",
+      "window"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-trend-up",
+    "file": "icons/phosphor/trend-up.svg",
+    "original_filename": "@iconify-json/ph:trend-up.svg",
+    "sha256": "a66b530bd157f1efdc8d9c517554824b01c3b57edb3fdfbc3f63fa0308a045e9",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "chart",
+      "flat",
+      "growth",
+      "icon",
+      "trend",
+      "trending",
+      "up",
+      "viral"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-user-focus",
+    "file": "icons/phosphor/user-focus.svg",
+    "original_filename": "@iconify-json/ph:user-focus.svg",
+    "sha256": "0f1261852d347f40e119ca4c9f2802eb964b360c49d4b62bf186f526ff05ad8d",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "creator",
+      "flat",
+      "focus",
+      "human",
+      "icon",
+      "people",
+      "target",
+      "user"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-warning",
+    "file": "icons/phosphor/warning.svg",
+    "original_filename": "@iconify-json/ph:warning.svg",
+    "sha256": "ac9ef86029b9f76df835fbeac21fa3ae5a94ec5c90f859246c17d89ffaac0305",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "alert",
+      "flat",
+      "icon",
+      "stop",
+      "warning"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-waveform",
+    "file": "icons/phosphor/waveform.svg",
+    "original_filename": "@iconify-json/ph:waveform.svg",
+    "sha256": "603c07c9d628e5315b0cab45b6ace6a4b2c7f312de2f32477a0c00b4764656a4",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "audio",
+      "flat",
+      "icon",
+      "sfx",
+      "sound",
+      "voice",
+      "waveform"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-wrench",
+    "file": "icons/phosphor/wrench.svg",
+    "original_filename": "@iconify-json/ph:wrench.svg",
+    "sha256": "c1fb803bb9a92d99b26ef47aae0d243ebe84b4a6fcd12ca3a5377aaca4eb28dd",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "build",
+      "fix",
+      "flat",
+      "icon",
+      "tools",
+      "wrench"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "tabler-alert-triangle",
+    "file": "icons/tabler/alert-triangle.svg",
+    "original_filename": "@iconify-json/tabler:alert-triangle.svg",
+    "sha256": "7db2b0daf593f8eb440173abbff9a74591d91f7fb270a33a18c26870d6528188",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "alert",
+      "danger",
+      "icon",
+      "line",
+      "stop",
+      "triangle",
+      "warning"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-api",
+    "file": "icons/tabler/api.svg",
+    "original_filename": "@iconify-json/tabler:api.svg",
+    "sha256": "81e60092b59f0f95427e85dde277f01eff5357772f3735d40eaac5d2aaba0b88",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "api",
+      "backend",
+      "endpoint",
+      "http",
+      "icon",
+      "line",
+      "server"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-app-window",
+    "file": "icons/tabler/app-window.svg",
+    "original_filename": "@iconify-json/tabler:app-window.svg",
+    "sha256": "b96676a2cf5b2646a047c56bbb7355c865d2644c5ce0731078bf4d19a1afd80e",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "app",
+      "desktop",
+      "icon",
+      "line",
+      "software",
+      "ui",
+      "window"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-archive",
+    "file": "icons/tabler/archive.svg",
+    "original_filename": "@iconify-json/tabler:archive.svg",
+    "sha256": "08fd315f5bcedd75f142a23c1264356976caf55d7ae8867f7ff288082168117b",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "archive",
+      "extract",
+      "icon",
+      "line",
+      "nup",
+      "pack",
+      "storage"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-arrows-shuffle",
+    "file": "icons/tabler/arrows-shuffle.svg",
+    "original_filename": "@iconify-json/tabler:arrows-shuffle.svg",
+    "sha256": "2d24f6c7a76d1a6122aeb9e352972492178b5737e596d94cacb0ce81bbf13a1d",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "arrows",
+      "icon",
+      "line",
+      "mix",
+      "pipeline",
+      "random",
+      "rotate",
+      "shuffle"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-award",
+    "file": "icons/tabler/award.svg",
+    "original_filename": "@iconify-json/tabler:award.svg",
+    "sha256": "055d48bf7eee48a0c8756ea5d7c38b10e6a8fae3bf95fceda36aab54aca39dbb",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "award",
+      "best",
+      "icon",
+      "line",
+      "reward",
+      "top",
+      "trophy",
+      "winner"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-ban",
+    "file": "icons/tabler/ban.svg",
+    "original_filename": "@iconify-json/tabler:ban.svg",
+    "sha256": "b0cb2def0a6074fe21b2c10659b6e7d79429535ce6d0fef68129f573be14af88",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "ban",
+      "block",
+      "forbidden",
+      "icon",
+      "limit",
+      "line",
+      "no",
+      "stop"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-binary-tree",
+    "file": "icons/tabler/binary-tree.svg",
+    "original_filename": "@iconify-json/tabler:binary-tree.svg",
+    "sha256": "70b85a8f17fb353a89465eb3fc8aff3514924aaeebb19d974ca6e096a294d85b",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "binary",
+      "files",
+      "icon",
+      "line",
+      "nodes",
+      "pipeline",
+      "structure",
+      "tree"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-bolt",
+    "file": "icons/tabler/bolt.svg",
+    "original_filename": "@iconify-json/tabler:bolt.svg",
+    "sha256": "414567370495294d67e384b521242165917ff3171dc04db4713b3722e9e93e55",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "bolt",
+      "energy",
+      "fast",
+      "icon",
+      "instant",
+      "line",
+      "speed",
+      "zap"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-book",
+    "file": "icons/tabler/book.svg",
+    "original_filename": "@iconify-json/tabler:book.svg",
+    "sha256": "960cdfe4dfcc0c68ce8d7388470fecddcbc472914153fe61d7a4598886e548d4",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "book",
+      "docs",
+      "guide",
+      "icon",
+      "learn",
+      "line",
+      "read"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-box",
+    "file": "icons/tabler/box.svg",
+    "original_filename": "@iconify-json/tabler:box.svg",
+    "sha256": "ba555f49d9f66abef78f509d440a1fa477b8c2af077b18b664eef95d7d615af8",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "box",
+      "container",
+      "icon",
+      "line",
+      "package",
+      "unboxing"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-brain",
+    "file": "icons/tabler/brain.svg",
+    "original_filename": "@iconify-json/tabler:brain.svg",
+    "sha256": "e1684751bf9129cfa1f67143ab1eb488c3410393a6a81c19b42d93d905d10fe6",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "ai",
+      "brain",
+      "icon",
+      "learn",
+      "line",
+      "mind",
+      "model",
+      "neural",
+      "thinking"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-brand-github",
+    "file": "icons/tabler/brand-github.svg",
+    "original_filename": "@iconify-json/tabler:brand-github.svg",
+    "sha256": "e1a80a44948e4b36e99b02056504c52b536562f24008e8e5c278a79e459f10ee",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "brand",
+      "code",
+      "github",
+      "icon",
+      "line",
+      "open-source",
+      "repo"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-brand-rust",
+    "file": "icons/tabler/brand-rust.svg",
+    "original_filename": "@iconify-json/tabler:brand-rust.svg",
+    "sha256": "5787fc6becb468204e136deaec2db79189360718ec8f7f30e24b9c524b9f73f6",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "brand",
+      "compiler",
+      "fast",
+      "icon",
+      "line",
+      "native",
+      "rust"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-browser",
+    "file": "icons/tabler/browser.svg",
+    "original_filename": "@iconify-json/tabler:browser.svg",
+    "sha256": "cf208ac149841b12de71654569cc81977df8311460567ff734b9b5c7d408afda",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "browser",
+      "chrome",
+      "icon",
+      "line",
+      "page",
+      "web"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-bug",
+    "file": "icons/tabler/bug.svg",
+    "original_filename": "@iconify-json/tabler:bug.svg",
+    "sha256": "68f04b3aa42d0d9e4ff239da94bc58f1d04194d42bbe367b0944e8d7826ac0de",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "bug",
+      "debug",
+      "error",
+      "fix",
+      "icon",
+      "inspect",
+      "line"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-bulb",
+    "file": "icons/tabler/bulb.svg",
+    "original_filename": "@iconify-json/tabler:bulb.svg",
+    "sha256": "67873869f491ede054578e33adb560620615ddcbf675cc2dd9d770cb9d93c855",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "bulb",
+      "concept",
+      "icon",
+      "idea",
+      "insight",
+      "line",
+      "thinking"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-cash",
+    "file": "icons/tabler/cash.svg",
+    "original_filename": "@iconify-json/tabler:cash.svg",
+    "sha256": "26048292958ef5af2052e57aa364948981cca82cf131830040bff3a18bde9b93",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "cash",
+      "icon",
+      "line",
+      "money",
+      "paid",
+      "revenue"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-certificate",
+    "file": "icons/tabler/certificate.svg",
+    "original_filename": "@iconify-json/tabler:certificate.svg",
+    "sha256": "0287f2da805c54d63ba50f6a8ca0a9bdade3032e5bf53a24b18064b57276b50f",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "cc0",
+      "certificate",
+      "icon",
+      "license",
+      "line",
+      "mit",
+      "verified"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-chart-bar",
+    "file": "icons/tabler/chart-bar.svg",
+    "original_filename": "@iconify-json/tabler:chart-bar.svg",
+    "sha256": "3c4ce7b111d32b8a853f065666fc05055eabe107b437bdf2aaa08a7d13520fa9",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "bar",
+      "benchmark",
+      "chart",
+      "data",
+      "icon",
+      "line",
+      "stats"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-chart-line",
+    "file": "icons/tabler/chart-line.svg",
+    "original_filename": "@iconify-json/tabler:chart-line.svg",
+    "sha256": "66cdbd2fcc6f93e8891dda28c8a7882007cdcdc918bed9b0066a90a17f09af12",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "analytics",
+      "chart",
+      "growth",
+      "icon",
+      "line",
+      "trending"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-chart-pie",
+    "file": "icons/tabler/chart-pie.svg",
+    "original_filename": "@iconify-json/tabler:chart-pie.svg",
+    "sha256": "7a07d5a43b932c7b9eb6be05f160dae52a130f60de3850c7349a5a8625dd020c",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "analytics",
+      "chart",
+      "icon",
+      "line",
+      "pie",
+      "share",
+      "stats"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-check",
+    "file": "icons/tabler/check.svg",
+    "original_filename": "@iconify-json/tabler:check.svg",
+    "sha256": "469b3526fee951bc90ad958bac356389ed09415ddfee2c2fd7ac7ef7026f830d",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "check",
+      "done",
+      "icon",
+      "line",
+      "ok",
+      "pass",
+      "verify"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-checklist",
+    "file": "icons/tabler/checklist.svg",
+    "original_filename": "@iconify-json/tabler:checklist.svg",
+    "sha256": "378d5c14fa9fe133a89a864ba19559a7a127fc5cd6e3f4841eb6364fad918e4e",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "checklist",
+      "icon",
+      "line",
+      "spec",
+      "steps",
+      "tasks",
+      "verify"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-clock",
+    "file": "icons/tabler/clock.svg",
+    "original_filename": "@iconify-json/tabler:clock.svg",
+    "sha256": "2bb83e1fa35db8146a550cff07632ddc3e7afffbf3b69e7654a6172bbcbed1a5",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "clock",
+      "icon",
+      "line",
+      "schedule",
+      "seconds",
+      "time",
+      "timer"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-cloud",
+    "file": "icons/tabler/cloud.svg",
+    "original_filename": "@iconify-json/tabler:cloud.svg",
+    "sha256": "5f2c0770fdd07e04c7ba6f1ed319f3da74e406d89710593682aa75c3b818f48d",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "api",
+      "cloud",
+      "hosting",
+      "icon",
+      "line",
+      "web"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-cloud-lock",
+    "file": "icons/tabler/cloud-lock.svg",
+    "original_filename": "@iconify-json/tabler:cloud-lock.svg",
+    "sha256": "df8d1c5d6ca2fd1de8a6ff17e55f712d3053f6f8b8c6a8e692feff956b17992e",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "cloud",
+      "icon",
+      "line",
+      "lock",
+      "privacy",
+      "security"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-cloud-off",
+    "file": "icons/tabler/cloud-off.svg",
+    "original_filename": "@iconify-json/tabler:cloud-off.svg",
+    "sha256": "b2336bd4c4ae1cf197dbd11cb3e1185ffe494d57c2677552810cfbb02e972d28",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "cloud",
+      "icon",
+      "line",
+      "local",
+      "no-cloud",
+      "off",
+      "offline",
+      "privacy"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-code",
+    "file": "icons/tabler/code.svg",
+    "original_filename": "@iconify-json/tabler:code.svg",
+    "sha256": "e4b201c72fcf035c0f01ad35fd0fa82abce58ec3f634f8f60c5898484c497ee5",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "code",
+      "dev",
+      "icon",
+      "line",
+      "programming",
+      "repo",
+      "script"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-coin",
+    "file": "icons/tabler/coin.svg",
+    "original_filename": "@iconify-json/tabler:coin.svg",
+    "sha256": "69a85c1ec3d80b82bd281eee32e95dd0266cafa0a892098d1b762061c5a3b8bf",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "coin",
+      "cost",
+      "free",
+      "icon",
+      "line",
+      "money",
+      "price"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-command",
+    "file": "icons/tabler/command.svg",
+    "original_filename": "@iconify-json/tabler:command.svg",
+    "sha256": "d8e75ce12053d3e41ef933eba282404eb866a9b7369391c2885de6530dc006e4",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "cli",
+      "command",
+      "icon",
+      "line",
+      "shortcut",
+      "terminal"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-compass",
+    "file": "icons/tabler/compass.svg",
+    "original_filename": "@iconify-json/tabler:compass.svg",
+    "sha256": "49ec57187598b1fe5114eceffb3e05a4c8471994c6abea2ffbdca00cf780eb06",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "compass",
+      "discover",
+      "explore",
+      "icon",
+      "line",
+      "research",
+      "search"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-copy",
+    "file": "icons/tabler/copy.svg",
+    "original_filename": "@iconify-json/tabler:copy.svg",
+    "sha256": "ab5c4e15c4967118c052057415ca668330866e5ef262523aac29f55fe8489203",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "clone",
+      "copy",
+      "duplicate",
+      "icon",
+      "line",
+      "repo"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-cpu",
+    "file": "icons/tabler/cpu.svg",
+    "original_filename": "@iconify-json/tabler:cpu.svg",
+    "sha256": "12407b18e58f071e88293b304a681c36c9c80bb00e0673de3b9bae1327391eac",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "ai",
+      "chip",
+      "compute",
+      "cpu",
+      "hardware",
+      "icon",
+      "line",
+      "local"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-credit-card-off",
+    "file": "icons/tabler/credit-card-off.svg",
+    "original_filename": "@iconify-json/tabler:credit-card-off.svg",
+    "sha256": "9a4a041b5a09cb34fee5e0f1ede42b0b90d775ef2c6ace0be51f33d6b0ef00d9",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "card",
+      "credit",
+      "free",
+      "icon",
+      "line",
+      "no-subscription",
+      "off",
+      "paywall",
+      "zero-cost"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-currency-dollar",
+    "file": "icons/tabler/currency-dollar.svg",
+    "original_filename": "@iconify-json/tabler:currency-dollar.svg",
+    "sha256": "a691f003a18e78ebb43474d30ddd9f0f67435d3b46335df11ade5ac3104bdb4a",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "cost",
+      "currency",
+      "dollar",
+      "icon",
+      "line",
+      "money",
+      "paid",
+      "pricing"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-database",
+    "file": "icons/tabler/database.svg",
+    "original_filename": "@iconify-json/tabler:database.svg",
+    "sha256": "dfbfb6b332f4e6fdecf2a98759105991146a89a42413bb489813653e2e06084f",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "cache",
+      "data",
+      "database",
+      "icon",
+      "line",
+      "server",
+      "storage"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-device-desktop",
+    "file": "icons/tabler/device-desktop.svg",
+    "original_filename": "@iconify-json/tabler:device-desktop.svg",
+    "sha256": "e391ae9cf9e07ba4bcff9ad71974f0fbf4cbeaf8cede85521c8464a4fc580498",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "app",
+      "computer",
+      "desktop",
+      "device",
+      "icon",
+      "line",
+      "local"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-device-mobile",
+    "file": "icons/tabler/device-mobile.svg",
+    "original_filename": "@iconify-json/tabler:device-mobile.svg",
+    "sha256": "25e247d72f9a920bb8323b3942629c030ec319948a6574b8d5ec3078528b2a56",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "device",
+      "icon",
+      "line",
+      "mobile",
+      "phone",
+      "tiktok",
+      "vertical"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-discount",
+    "file": "icons/tabler/discount.svg",
+    "original_filename": "@iconify-json/tabler:discount.svg",
+    "sha256": "cee5a0fccc67a707979132503064ace44fdbc3ec6607540ceddec6a127de0acc",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "cost",
+      "discount",
+      "free",
+      "icon",
+      "line",
+      "price"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-download",
+    "file": "icons/tabler/download.svg",
+    "original_filename": "@iconify-json/tabler:download.svg",
+    "sha256": "8c84f4eed1f723bea7ec88b9fc9b0f3075487359acfd09105cc12390031bc682",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "download",
+      "fetch",
+      "icon",
+      "line",
+      "local",
+      "save"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-ear",
+    "file": "icons/tabler/ear.svg",
+    "original_filename": "@iconify-json/tabler:ear.svg",
+    "sha256": "406b5982084df6e77356660e7cd2025c96cbe68e4b61a1082b7b1e913656b7cd",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "audio",
+      "ear",
+      "icon",
+      "line",
+      "listen",
+      "voice",
+      "whisper"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-edit",
+    "file": "icons/tabler/edit.svg",
+    "original_filename": "@iconify-json/tabler:edit.svg",
+    "sha256": "f92148941b2867236a7831fce2e5c0ccea7fec334d822f902e9281ea2aaf710b",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "author",
+      "edit",
+      "icon",
+      "line",
+      "script",
+      "write"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-eye-off",
+    "file": "icons/tabler/eye-off.svg",
+    "original_filename": "@iconify-json/tabler:eye-off.svg",
+    "sha256": "5346670f02c80de30f06b60daac67e0b19eeeb531c3ea3b14e0bd988d4cf5839",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "eye",
+      "hidden",
+      "icon",
+      "line",
+      "no-tracking",
+      "off",
+      "privacy",
+      "stealth"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-file-code",
+    "file": "icons/tabler/file-code.svg",
+    "original_filename": "@iconify-json/tabler:file-code.svg",
+    "sha256": "8ad15f052770a67e45cfe50fe522f8eb74eb9b2eafed5c1952ea97c9c722bb70",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "code",
+      "file",
+      "icon",
+      "line",
+      "script",
+      "source"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-file-zip",
+    "file": "icons/tabler/file-zip.svg",
+    "original_filename": "@iconify-json/tabler:file-zip.svg",
+    "sha256": "2a9c8dd3fe2f7df6cdc8a92ca846357da3725798d907590308b813140c4b1c3a",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "archive",
+      "extract",
+      "file",
+      "icon",
+      "line",
+      "pack",
+      "zip"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-filter",
+    "file": "icons/tabler/filter.svg",
+    "original_filename": "@iconify-json/tabler:filter.svg",
+    "sha256": "15d056a25e465be6dd9dcc75305f08eb5dd47dc44d3202658a6bd505c8a315fd",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "clean",
+      "curate",
+      "filter",
+      "icon",
+      "line",
+      "rank"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-fingerprint",
+    "file": "icons/tabler/fingerprint.svg",
+    "original_filename": "@iconify-json/tabler:fingerprint.svg",
+    "sha256": "102d3c8148f4e907f50643773b69e1956e88c0e7c5a65de40a93f627e4fbdf6b",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "fingerprint",
+      "hash",
+      "icon",
+      "identity",
+      "line",
+      "security",
+      "sha256"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-flame",
+    "file": "icons/tabler/flame.svg",
+    "original_filename": "@iconify-json/tabler:flame.svg",
+    "sha256": "df651f62dfb88f260bbcb56bd8f08d6f5403a80e67fea6d47aa2554620731f03",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "flame",
+      "hot",
+      "hype",
+      "icon",
+      "line",
+      "trending",
+      "viral"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-folder-code",
+    "file": "icons/tabler/folder-code.svg",
+    "original_filename": "@iconify-json/tabler:folder-code.svg",
+    "sha256": "cbd7720f2cc3ffd67ffc627139cd6e3d747f8c11fd7489505e5de2697b7cfffe",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "code",
+      "files",
+      "folder",
+      "icon",
+      "line",
+      "project",
+      "repo"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-folder-open",
+    "file": "icons/tabler/folder-open.svg",
+    "original_filename": "@iconify-json/tabler:folder-open.svg",
+    "sha256": "ebf3644f4e9f825e21c66b244293ad33a6852874481f1362df00094da9b373a0",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "browse",
+      "extract",
+      "files",
+      "folder",
+      "icon",
+      "line",
+      "open"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-gauge",
+    "file": "icons/tabler/gauge.svg",
+    "original_filename": "@iconify-json/tabler:gauge.svg",
+    "sha256": "46a9875d3501e6a43e156a7e4013c720e376e38e72783302639d13e29fd19d77",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "benchmark",
+      "fast",
+      "gauge",
+      "icon",
+      "line",
+      "performance",
+      "speed"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-git-branch",
+    "file": "icons/tabler/git-branch.svg",
+    "original_filename": "@iconify-json/tabler:git-branch.svg",
+    "sha256": "5567ab8fa0e64ce7dff38b0f53e4921cfe17cea6e892559a00335d317184d8a4",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "branch",
+      "git",
+      "github",
+      "icon",
+      "line",
+      "open-source",
+      "repo"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-git-merge",
+    "file": "icons/tabler/git-merge.svg",
+    "original_filename": "@iconify-json/tabler:git-merge.svg",
+    "sha256": "518a8eac725171288f7c7dfb0bd92dcb331980527b3fda2a4293f480ae1cb3bf",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "branch",
+      "git",
+      "icon",
+      "line",
+      "merge",
+      "release"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-git-pull-request",
+    "file": "icons/tabler/git-pull-request.svg",
+    "original_filename": "@iconify-json/tabler:git-pull-request.svg",
+    "sha256": "a848234b13c72b1dfeefbd2a276af62bec49462977c5e89fdc7eeab22a012a75",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "code",
+      "git",
+      "github",
+      "icon",
+      "line",
+      "pr",
+      "pull",
+      "request",
+      "review"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-hammer",
+    "file": "icons/tabler/hammer.svg",
+    "original_filename": "@iconify-json/tabler:hammer.svg",
+    "sha256": "98089dfacc85da0686d76d9ad8862fcab84eda16564e001ce9edfe996c368c5b",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "build",
+      "compile",
+      "create",
+      "hammer",
+      "icon",
+      "line",
+      "tools"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-hand-stop",
+    "file": "icons/tabler/hand-stop.svg",
+    "original_filename": "@iconify-json/tabler:hand-stop.svg",
+    "sha256": "320fc44c0db587ec413037cdc5de28ca6202f7b996afdb09105229d4149852c4",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "approval",
+      "block",
+      "captcha",
+      "hand",
+      "icon",
+      "line",
+      "stop"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-headphones",
+    "file": "icons/tabler/headphones.svg",
+    "original_filename": "@iconify-json/tabler:headphones.svg",
+    "sha256": "2c3b2765e00240f575f403ad731270448d8d8f416cabfbfdab919d257cf3383b",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "audio",
+      "headphones",
+      "icon",
+      "line",
+      "listen",
+      "sfx",
+      "sound"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-heart",
+    "file": "icons/tabler/heart.svg",
+    "original_filename": "@iconify-json/tabler:heart.svg",
+    "sha256": "039b8643a2f3090e59f69b367f65b03891fc99a5b71a165dc11cdd6e11e02c87",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "engagement",
+      "heart",
+      "icon",
+      "likes",
+      "line",
+      "love",
+      "viral"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-key",
+    "file": "icons/tabler/key.svg",
+    "original_filename": "@iconify-json/tabler:key.svg",
+    "sha256": "97fc8c91dae7f873481939e6e6dd39f626ab1f2de57c4c884cdd10b1b3a405e0",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "access",
+      "auth",
+      "icon",
+      "key",
+      "line",
+      "security",
+      "token"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-keyframe",
+    "file": "icons/tabler/keyframe.svg",
+    "original_filename": "@iconify-json/tabler:keyframe.svg",
+    "sha256": "bfc68c6aedc6682bfe562a98b1859418d8e7d515546c01f23e669f01b902b7e4",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "animation",
+      "frame",
+      "icon",
+      "keyframe",
+      "line",
+      "motion",
+      "remotion"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-layers-intersect",
+    "file": "icons/tabler/layers-intersect.svg",
+    "original_filename": "@iconify-json/tabler:layers-intersect.svg",
+    "sha256": "9bef3c0aed2a07682b97455687754807490f4b8d489b719e108af913216465a3",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "architecture",
+      "container",
+      "icon",
+      "intersect",
+      "layers",
+      "line",
+      "stack"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-layout",
+    "file": "icons/tabler/layout.svg",
+    "original_filename": "@iconify-json/tabler:layout.svg",
+    "sha256": "de9140909af281d47357547750a73fcff7b5be1de7180e2643382fd20576fa36",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "design",
+      "icon",
+      "layout",
+      "line",
+      "safe-zone",
+      "ui"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-link",
+    "file": "icons/tabler/link.svg",
+    "original_filename": "@iconify-json/tabler:link.svg",
+    "sha256": "5607e0e20a31059b78a79ecc71b6fc074e1b23ecb051069ab0953a461d9e80a7",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "icon",
+      "line",
+      "link",
+      "reel",
+      "social",
+      "url"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-list-check",
+    "file": "icons/tabler/list-check.svg",
+    "original_filename": "@iconify-json/tabler:list-check.svg",
+    "sha256": "26753a458a401227cd9bd3835a8fcf51e38a4546fc284748d0fb2dfb077b6585",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "check",
+      "checklist",
+      "done",
+      "icon",
+      "line",
+      "list",
+      "rules",
+      "spec"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-lock",
+    "file": "icons/tabler/lock.svg",
+    "original_filename": "@iconify-json/tabler:lock.svg",
+    "sha256": "a8c9a5ed064df75e2d14e3e8ea9bcec9bfeb07c3f1fd97f83df908b1cfe38484",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "icon",
+      "line",
+      "lock",
+      "paywall",
+      "privacy",
+      "private",
+      "security"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-lock-open",
+    "file": "icons/tabler/lock-open.svg",
+    "original_filename": "@iconify-json/tabler:lock-open.svg",
+    "sha256": "b4d31c7373d799035bf598cdd1d1e8edb77a8fd558954bea4ab71b31fe6a05a2",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "access",
+      "free",
+      "icon",
+      "line",
+      "lock",
+      "open",
+      "open-source",
+      "unlock"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-message-circle",
+    "file": "icons/tabler/message-circle.svg",
+    "original_filename": "@iconify-json/tabler:message-circle.svg",
+    "sha256": "6044a67ee0f07d6d325363fdcc31cbaf067b9cb67994c49663c2082976c59062",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "caption",
+      "chat",
+      "circle",
+      "comments",
+      "icon",
+      "line",
+      "message",
+      "social"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-microphone",
+    "file": "icons/tabler/microphone.svg",
+    "original_filename": "@iconify-json/tabler:microphone.svg",
+    "sha256": "90bd78cfc40f29ce0d469bca429185727699c462388c2bf3d7030c4c19eae946",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "audio",
+      "icon",
+      "kokoro",
+      "line",
+      "microphone",
+      "speech",
+      "voice",
+      "whisper"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-mood-happy",
+    "file": "icons/tabler/mood-happy.svg",
+    "original_filename": "@iconify-json/tabler:mood-happy.svg",
+    "sha256": "f2c74d56aaa88dfd24b90fdb829ef062cdf7e5af0d6c4441bd6d5ba3b5af87d1",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "celebrate",
+      "happy",
+      "icon",
+      "line",
+      "mood",
+      "people",
+      "reaction"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-mood-surprised",
+    "file": "icons/tabler/mood-surprised.svg",
+    "original_filename": "@iconify-json/tabler:mood-surprised.svg",
+    "sha256": "6b39c9a61d53ea426f8351238e0f8ee4aede8c84b6a891f95b526863f2ef4910",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "icon",
+      "line",
+      "mood",
+      "people",
+      "reaction",
+      "shock",
+      "surprised"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-network",
+    "file": "icons/tabler/network.svg",
+    "original_filename": "@iconify-json/tabler:network.svg",
+    "sha256": "f18d853078d68d5e4547465630531b2f0b1ba222c662dfb30dc161ce9931e415",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "flow",
+      "icon",
+      "line",
+      "network",
+      "nodes",
+      "pipeline"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-package",
+    "file": "icons/tabler/package.svg",
+    "original_filename": "@iconify-json/tabler:package.svg",
+    "sha256": "77948cb2f9b09698f98ffad2045829c1a8a382bb591c52286c5a875778029b7a",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "box",
+      "icon",
+      "line",
+      "module",
+      "package",
+      "release",
+      "unboxing"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-palette",
+    "file": "icons/tabler/palette.svg",
+    "original_filename": "@iconify-json/tabler:palette.svg",
+    "sha256": "cf3505e136b8e2ba6dbbfe799ce7076280f2f43863dd0da56677c216b4bc3226",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "color",
+      "design",
+      "icon",
+      "line",
+      "palette",
+      "paper",
+      "theme"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-plug",
+    "file": "icons/tabler/plug.svg",
+    "original_filename": "@iconify-json/tabler:plug.svg",
+    "sha256": "0cbb22e2f5f3ac311ccb43337bd42a9ee0d4d643f9653ac287c5821641808797",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "icon",
+      "integration",
+      "line",
+      "mcp",
+      "plug",
+      "plugin",
+      "tool"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-puzzle",
+    "file": "icons/tabler/puzzle.svg",
+    "original_filename": "@iconify-json/tabler:puzzle.svg",
+    "sha256": "34d19c3904dfb9c731492c03c2589baaf07f9ec8bcf77272c7ea4d0ccb2ce006",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "build",
+      "component",
+      "icon",
+      "line",
+      "module",
+      "plugin",
+      "puzzle"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-radar",
+    "file": "icons/tabler/radar.svg",
+    "original_filename": "@iconify-json/tabler:radar.svg",
+    "sha256": "744d76d6dcb06146b7b1bf88a60a6b71f04d43f1fff7d9a97c594f4fdfa89270",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "discover",
+      "icon",
+      "line",
+      "radar",
+      "research",
+      "scan",
+      "trending"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-receipt",
+    "file": "icons/tabler/receipt.svg",
+    "original_filename": "@iconify-json/tabler:receipt.svg",
+    "sha256": "09abaadc92eb099997e41643bdf73c4f845081010e7d5bf4d1c73d33100abda3",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "cost",
+      "icon",
+      "invoice",
+      "line",
+      "pricing",
+      "receipt",
+      "subscription"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-refresh",
+    "file": "icons/tabler/refresh.svg",
+    "original_filename": "@iconify-json/tabler:refresh.svg",
+    "sha256": "9ed9fb10bb28610017f1868a194b70014ef780d31fd77e4a8f4e1d1c98f7010f",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "icon",
+      "line",
+      "loop",
+      "pipeline",
+      "refresh",
+      "sync",
+      "update"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-robot",
+    "file": "icons/tabler/robot.svg",
+    "original_filename": "@iconify-json/tabler:robot.svg",
+    "sha256": "d9596d695f1862615900a451f32377f190657fede22745cdb9d795c1e36fba09",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "agent",
+      "ai",
+      "automation",
+      "bot",
+      "icon",
+      "line",
+      "robot"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-rocket",
+    "file": "icons/tabler/rocket.svg",
+    "original_filename": "@iconify-json/tabler:rocket.svg",
+    "sha256": "1b96534f076a126895f0ffa81b2ab185a7cf2d22683b7e3148bc444fe716981b",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "deploy",
+      "fast",
+      "icon",
+      "launch",
+      "line",
+      "rocket",
+      "speed"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-scale",
+    "file": "icons/tabler/scale.svg",
+    "original_filename": "@iconify-json/tabler:scale.svg",
+    "sha256": "a6137d571e42dd09a2e4afab22112604b64fff761c1314f92020793e7b38eeb8",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "balance",
+      "compare",
+      "icon",
+      "legal",
+      "license",
+      "line",
+      "scale"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-scissors",
+    "file": "icons/tabler/scissors.svg",
+    "original_filename": "@iconify-json/tabler:scissors.svg",
+    "sha256": "0fd5669afe47191d2a547336ad55287c08eb2a3d4ad206bd2a0b279c55bb3821",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "clip",
+      "cut",
+      "edit",
+      "icon",
+      "line",
+      "scissors",
+      "trim"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-search",
+    "file": "icons/tabler/search.svg",
+    "original_filename": "@iconify-json/tabler:search.svg",
+    "sha256": "cfd288f0e60739c13e60b8b00f927367e3a262794974ada16dda2e6ccde3cc3a",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "find",
+      "icon",
+      "inspect",
+      "line",
+      "magnifying-glass",
+      "search"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-server",
+    "file": "icons/tabler/server.svg",
+    "original_filename": "@iconify-json/tabler:server.svg",
+    "sha256": "e87c76e87ad9c8766ccac7b85cf170f426d5e97d5cb4eb50742bb7586cc884be",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "backend",
+      "cloud",
+      "host",
+      "icon",
+      "infra",
+      "line",
+      "server"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-settings",
+    "file": "icons/tabler/settings.svg",
+    "original_filename": "@iconify-json/tabler:settings.svg",
+    "sha256": "e75ab032725bbdef5fe566d4519e2dcb968527a8b445c322df9c49e232dd6685",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "automation",
+      "config",
+      "icon",
+      "line",
+      "settings",
+      "tools"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-shield-check",
+    "file": "icons/tabler/shield-check.svg",
+    "original_filename": "@iconify-json/tabler:shield-check.svg",
+    "sha256": "d8ce0758cfdb88041b74eac71e814d4779cc9faf7cdc4f7aa545e9f3fcb31e0d",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "check",
+      "icon",
+      "integrity",
+      "line",
+      "safe",
+      "security",
+      "shield",
+      "verify"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-shield-lock",
+    "file": "icons/tabler/shield-lock.svg",
+    "original_filename": "@iconify-json/tabler:shield-lock.svg",
+    "sha256": "9b14a80344659ea1f84c926aa713cf26378a199c3d180f1aad123176669d46c7",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "guard",
+      "icon",
+      "line",
+      "lock",
+      "privacy",
+      "security",
+      "shield"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-shield-off",
+    "file": "icons/tabler/shield-off.svg",
+    "original_filename": "@iconify-json/tabler:shield-off.svg",
+    "sha256": "d0624617bd77a8952e02d3d116213a6e856424781f08a765cc3a1f99bbd086e9",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "exposed",
+      "icon",
+      "line",
+      "off",
+      "risk",
+      "shield",
+      "unprotected",
+      "warning"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-sparkles",
+    "file": "icons/tabler/sparkles.svg",
+    "original_filename": "@iconify-json/tabler:sparkles.svg",
+    "sha256": "d2b6f2ad112dcf04ef0f8c4615a8f7cb1f211eca365c4f90bf85597f2f106c53",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "ai",
+      "feature",
+      "free",
+      "highlight",
+      "icon",
+      "line",
+      "magic",
+      "new",
+      "sparkles"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-sparkles-2",
+    "file": "icons/tabler/sparkles-2.svg",
+    "original_filename": "@iconify-json/tabler:sparkles-2.svg",
+    "sha256": "f9c7a8beb97eb1da1ed2055c839504e0cd55dc3049dc4974c2a7d21eefb36512",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "ai",
+      "effect",
+      "icon",
+      "line",
+      "magic",
+      "new",
+      "sparkles"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-speakerphone",
+    "file": "icons/tabler/speakerphone.svg",
+    "original_filename": "@iconify-json/tabler:speakerphone.svg",
+    "sha256": "30fa74c46704267fc24ffc45d070e1ab8312bf2b0ac1a1be1423adb02476a820",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "announce",
+      "icon",
+      "line",
+      "shouting",
+      "social",
+      "speakerphone",
+      "viral"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-stack-2",
+    "file": "icons/tabler/stack-2.svg",
+    "original_filename": "@iconify-json/tabler:stack-2.svg",
+    "sha256": "a62549ed74045ec4071b4b051b0e0b629dd7ed81b56d4073d7f3d5e388af48a9",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "architecture",
+      "icon",
+      "layers",
+      "line",
+      "scene",
+      "stack"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-stars",
+    "file": "icons/tabler/stars.svg",
+    "original_filename": "@iconify-json/tabler:stars.svg",
+    "sha256": "4d904d47902e8a30db5a7dad876f3d1a3906210b7a11d8d2629fee0f5cf86799",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "featured",
+      "highlight",
+      "icon",
+      "line",
+      "quality",
+      "stars",
+      "viral"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-subtitles",
+    "file": "icons/tabler/subtitles.svg",
+    "original_filename": "@iconify-json/tabler:subtitles.svg",
+    "sha256": "764bced31b3eadb0abffe0defeba4bd81ff7ae8e2c44f818780e5536b8b5a127",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "captions",
+      "icon",
+      "line",
+      "subtitles",
+      "text",
+      "transcript"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-tag",
+    "file": "icons/tabler/tag.svg",
+    "original_filename": "@iconify-json/tabler:tag.svg",
+    "sha256": "0335695c524595724ee2b6c4342d321ec3608fa35bdaa552dbfff63f58bd57b7",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "icon",
+      "label",
+      "line",
+      "paywall",
+      "price-tag",
+      "pricing",
+      "tag"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-tags",
+    "file": "icons/tabler/tags.svg",
+    "original_filename": "@iconify-json/tabler:tags.svg",
+    "sha256": "bd395600cf737ee2f77286b98a63b5a7d81ede1e6d45e450df7aeaebe31fd8fa",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "icon",
+      "keywords",
+      "line",
+      "metadata",
+      "paywall",
+      "tags"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-target",
+    "file": "icons/tabler/target.svg",
+    "original_filename": "@iconify-json/tabler:target.svg",
+    "sha256": "19c81897904bc17cc972efae32fe61cb997fb0e5af12a3a6b8a1dd5c2d594ceb",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "focus",
+      "goal",
+      "hook",
+      "icon",
+      "line",
+      "metric",
+      "target"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-terminal",
+    "file": "icons/tabler/terminal.svg",
+    "original_filename": "@iconify-json/tabler:terminal.svg",
+    "sha256": "8eea74b2d35d9e339d2986c3aa61ab0238df59588b7e21a40a882b407e1adc22",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "cli",
+      "command",
+      "icon",
+      "line",
+      "run",
+      "shell",
+      "terminal"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-terminal-2",
+    "file": "icons/tabler/terminal-2.svg",
+    "original_filename": "@iconify-json/tabler:terminal-2.svg",
+    "sha256": "428118cfd8dc9a797b54392bfd29d708e73ad8f0d63b8cde6b433e966191a2f9",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "cli",
+      "code",
+      "command",
+      "icon",
+      "line",
+      "shell",
+      "terminal"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-thumb-up",
+    "file": "icons/tabler/thumb-up.svg",
+    "original_filename": "@iconify-json/tabler:thumb-up.svg",
+    "sha256": "af8262440378764fc57274e5a7b654fddf925aa798c209b3c63be03ce707315a",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "approval",
+      "approve",
+      "good",
+      "icon",
+      "like",
+      "line",
+      "thumb",
+      "up"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-tool",
+    "file": "icons/tabler/tool.svg",
+    "original_filename": "@iconify-json/tabler:tool.svg",
+    "sha256": "aee1e22c26e084b932c7668b3a1d244f23d816ed6be0104ae27b9f43c526115f",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "build",
+      "cli",
+      "fix",
+      "icon",
+      "line",
+      "tool",
+      "tools",
+      "wrench"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-tools",
+    "file": "icons/tabler/tools.svg",
+    "original_filename": "@iconify-json/tabler:tools.svg",
+    "sha256": "ea091726d3b964a65c72d479cd05a006121afadbb97dd27a450c3e6c1787250c",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "build",
+      "engine",
+      "icon",
+      "line",
+      "tools",
+      "utility"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-trash",
+    "file": "icons/tabler/trash.svg",
+    "original_filename": "@iconify-json/tabler:trash.svg",
+    "sha256": "d220bd0faa5e2f35eba2db603dcc659f30188659348ede2cdd83c0ba6bdc69ce",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "cleanup",
+      "delete",
+      "icon",
+      "line",
+      "remove",
+      "temp",
+      "trash"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-trending-up",
+    "file": "icons/tabler/trending-up.svg",
+    "original_filename": "@iconify-json/tabler:trending-up.svg",
+    "sha256": "ee681f4ef7400a5e5262ec2fcf228094df560d6628df4abf25e1dd4d393d0766",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "chart",
+      "growth",
+      "icon",
+      "line",
+      "trending",
+      "up",
+      "viral"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-trophy",
+    "file": "icons/tabler/trophy.svg",
+    "original_filename": "@iconify-json/tabler:trophy.svg",
+    "sha256": "63ff697f5d40eb51334f66602a4fac99fa877526d5cfb32870035e03514abd27",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "best",
+      "icon",
+      "line",
+      "top",
+      "trophy",
+      "viral",
+      "win"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-upload",
+    "file": "icons/tabler/upload.svg",
+    "original_filename": "@iconify-json/tabler:upload.svg",
+    "sha256": "1f2d8e359c1a3dbbf710491c1400290324773e79da8579231f63d483fb5d289c",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "deploy",
+      "icon",
+      "line",
+      "publish",
+      "share",
+      "upload"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-user-check",
+    "file": "icons/tabler/user-check.svg",
+    "original_filename": "@iconify-json/tabler:user-check.svg",
+    "sha256": "d7bb6d7cc1ab647c5c1f5ee8a1e687f9c617ee5451be3ad3c8310a0d6be88d9d",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "approval",
+      "check",
+      "creator",
+      "human",
+      "icon",
+      "line",
+      "people",
+      "user"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-users",
+    "file": "icons/tabler/users.svg",
+    "original_filename": "@iconify-json/tabler:users.svg",
+    "sha256": "ddba29e756e435f1c79875c0e54c2bbe602561de0cce3f8e43535795cbfbaa18",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "audience",
+      "community",
+      "icon",
+      "line",
+      "people",
+      "team",
+      "users"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-video",
+    "file": "icons/tabler/video.svg",
+    "original_filename": "@iconify-json/tabler:video.svg",
+    "sha256": "61a0d7d9b90be9e1572cdf1a440507081904e048c85c82975b86ec18177785a7",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "icon",
+      "line",
+      "reel",
+      "render",
+      "tiktok",
+      "video"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-volume",
+    "file": "icons/tabler/volume.svg",
+    "original_filename": "@iconify-json/tabler:volume.svg",
+    "sha256": "528e4f5db0e5260ecbc1fe8557cfdb18d7fefffaacba10b718694c31271a6ffb",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "audio",
+      "icon",
+      "line",
+      "sfx",
+      "sound",
+      "voice",
+      "volume"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-wallet",
+    "file": "icons/tabler/wallet.svg",
+    "original_filename": "@iconify-json/tabler:wallet.svg",
+    "sha256": "70474e78dee91aa6cb0dd23a588ba185d48a4d8241ec0fc676a31c31e050f25c",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "budget",
+      "cost",
+      "icon",
+      "line",
+      "money",
+      "wallet"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-wand",
+    "file": "icons/tabler/wand.svg",
+    "original_filename": "@iconify-json/tabler:wand.svg",
+    "sha256": "74b5dfe6f0d67d266e2e446fbe9de006c0e5d5efd655647074ef9633dc73e7cc",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "ai",
+      "automation",
+      "icon",
+      "line",
+      "magic",
+      "transform",
+      "wand"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-wave-sine",
+    "file": "icons/tabler/wave-sine.svg",
+    "original_filename": "@iconify-json/tabler:wave-sine.svg",
+    "sha256": "1e596b0fd7690fb00176cd354aeb1e8917914071afee52ddde9eaea7ea4397c3",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "audio",
+      "icon",
+      "line",
+      "sine",
+      "sound",
+      "voice",
+      "wave",
+      "waveform"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-world",
+    "file": "icons/tabler/world.svg",
+    "original_filename": "@iconify-json/tabler:world.svg",
+    "sha256": "ce5c155766f8cd908153b09ba131456ea776a490f28487d982bad8550372bb2b",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "browser",
+      "icon",
+      "line",
+      "link",
+      "url",
+      "web",
+      "world"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-zoom-in",
+    "file": "icons/tabler/zoom-in.svg",
+    "original_filename": "@iconify-json/tabler:zoom-in.svg",
+    "sha256": "f3e6a7eb5853d56a42cff2815e7d9d9047ec77608d06549b94b038c2f8790717",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "check",
+      "detail",
+      "icon",
+      "in",
+      "inspect",
+      "line",
+      "search",
+      "zoom"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-zoom-scan",
+    "file": "icons/tabler/zoom-scan.svg",
+    "original_filename": "@iconify-json/tabler:zoom-scan.svg",
+    "sha256": "429e66246bbfcdf86b45524a2faa2b6bfee51969295ec51af01e6ac0b4f18efc",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "icon",
+      "inspect",
+      "line",
+      "magnifying-glass",
+      "scan",
+      "verify",
+      "zoom"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  }
+]

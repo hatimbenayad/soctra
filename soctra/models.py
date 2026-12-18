@@ -106,6 +106,15 @@ class AudioConfig:
 
 
 @dataclass
+class AssetsConfig:
+    """Local license-checked illustration & icon library settings."""
+
+    library_dir: Path = field(default_factory=lambda: Path("assets/library"))
+    default_family: str = "tabler"
+    missing_log: Path = field(default_factory=lambda: Path("assets/library/missing_keywords.log"))
+
+
+@dataclass
 class SoctraConfig:
     """Runtime configuration for Soctra."""
 
@@ -124,6 +133,7 @@ class SoctraConfig:
     voice: VoiceConfig = field(default_factory=VoiceConfig)
     blender: BlenderConfig = field(default_factory=BlenderConfig)
     audio: AudioConfig = field(default_factory=AudioConfig)
+    assets: AssetsConfig = field(default_factory=AssetsConfig)
 
 
 @dataclass(frozen=True)

@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from soctra.assets import resolve_scene_illustrations
 from soctra.captions import classify_caption_keywords
 from soctra.config import load_config
 from soctra.models import AudioConfig, SoctraConfig, SoctraError, ToolMissingError, VoiceResult, WordTiming
@@ -67,6 +68,10 @@ class SceneSpec:
     after: list[str] = field(default_factory=list)
     tiles: list[dict[str, str]] = field(default_factory=list)
     quote_author: str | None = None
+    ghost: str | None = None
+    invert: bool = False
+    illustration_id: str | None = None
+    illustration_animation: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
@@ -115,6 +120,14 @@ class SceneSpec:
             payload["tiles"] = self.tiles
         if self.quote_author is not None:
             payload["quoteAuthor"] = self.quote_author
+        if self.ghost is not None:
+            payload["ghost"] = self.ghost
+        if self.invert:
+            payload["invert"] = True
+        if self.illustration_id is not None:
+            payload["illustrationId"] = self.illustration_id
+        if self.illustration_animation is not None:
+            payload["illustrationAnimation"] = self.illustration_animation
         return payload
 
 
@@ -150,6 +163,8 @@ def render_video(
     video_dir: Path | None = None,
     config: SoctraConfig | None = None,
     enforce_motion_rules: bool = True,
+    illustration_family: str | None = None,
+    allow_mixed_families: bool = False,
 ) -> Path:
     """Render a 1080x1920 Remotion video synced to Kokoro voice, keyword captions, and SFX."""
     if not scenes:
@@ -191,6 +206,13 @@ def render_video(
 
     cfg = config or load_config()
     audio_cfg: AudioConfig = cfg.audio
+    active_family = illustration_family or cfg.assets.default_family
+    resolved_assets = resolve_scene_illustrations(
+        scenes,
+        library_dir=cfg.assets.library_dir,
+        active_family=active_family,
+        allow_mixed_families=allow_mixed_families,
+    )
 
     public_dir = remotion_dir / "public"
     public_dir.mkdir(parents=True, exist_ok=True)
@@ -226,6 +248,7 @@ def render_video(
             "themeMode": theme_mode,
             "scenes": [s.to_dict() for s in scenes],
             "words": caption_words,
+            "resolvedAssets": resolved_assets,
         }
         props_path.write_text(json.dumps(props, indent=2, ensure_ascii=False), encoding="utf-8")
 

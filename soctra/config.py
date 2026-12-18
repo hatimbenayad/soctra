@@ -6,6 +6,7 @@ from typing import Any
 
 from soctra.models import (
     VALID_MODEL_SIZES,
+    AssetsConfig,
     AudioConfig,
     BlenderConfig,
     ConfigError,
@@ -93,6 +94,17 @@ def load_config(
                     av = Path(av)
                 setattr(cfg.audio, ak, av)
             continue
+        if key == "assets":
+            if not isinstance(value, dict):
+                raise ConfigError("Config section [assets] must be a table.")
+            valid_assets = set(AssetsConfig.__dataclass_fields__.keys())
+            for xk, xv in value.items():
+                if xk not in valid_assets:
+                    raise ConfigError(f"Unknown option '{xk}' in [assets].")
+                if xk in {"library_dir", "missing_log"} and xv is not None:
+                    xv = Path(xv)
+                setattr(cfg.assets, xk, xv)
+            continue
         if key in _PATH_FIELDS and value is not None:
             value = Path(value)
         setattr(cfg, key, value)
@@ -145,3 +157,6 @@ def _validate_config(cfg: SoctraConfig) -> None:
         raise ConfigError("Invalid [audio].bgm_relative_db: must be <= -6.0 dB so music stays quiet.")
     if cfg.audio.bgm_enabled and (cfg.audio.bgm_path is None or not cfg.audio.bgm_path.is_file()):
         raise ConfigError("Invalid [audio]: bgm_enabled=true requires an existing bgm_path.")
+    if not isinstance(cfg.assets.default_family, str) or not cfg.assets.default_family.strip():
+        raise ConfigError("Invalid [assets].default_family: must be a non-empty family name.")
+    cfg.assets.default_family = cfg.assets.default_family.strip()

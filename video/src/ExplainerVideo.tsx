@@ -13,10 +13,12 @@ const SceneRenderer: React.FC<{
   scene: SceneSpec;
   sceneIndex: number;
   themeMode: ExplainerProps["themeMode"];
-}> = ({ scene, sceneIndex, themeMode }) => {
+  resolvedAssets?: ExplainerProps["resolvedAssets"];
+}> = ({ scene, sceneIndex, themeMode, resolvedAssets }) => {
   const palette = getPalette(themeMode, Boolean(scene.invert));
   // Rotate between palette.accent and palette.accent2 across scenes (1 accent per scene)
   const accentColor = sceneIndex % 2 === 0 ? palette.accent : palette.accent2;
+  const illustAsset = scene.illustrationId ? resolvedAssets?.[scene.illustrationId] : undefined;
 
   switch (scene.type) {
     case "big_number":
@@ -29,6 +31,9 @@ const SceneRenderer: React.FC<{
           suffix={scene.suffix}
           body={scene.body}
           stats={scene.stats}
+          illustrationId={scene.illustrationId}
+          illustrationAnimation={scene.illustrationAnimation}
+          illustrationAsset={illustAsset}
           palette={palette}
           accentColor={accentColor}
         />
@@ -40,6 +45,9 @@ const SceneRenderer: React.FC<{
           steps={scene.steps}
           stepIcons={scene.stepIcons}
           icon={scene.icon}
+          illustrationId={scene.illustrationId}
+          illustrationAnimation={scene.illustrationAnimation}
+          illustrationAsset={illustAsset}
           palette={palette}
           accentColor={accentColor}
         />
@@ -53,6 +61,9 @@ const SceneRenderer: React.FC<{
           badge={scene.badge}
           icon={scene.icon}
           body={scene.body}
+          illustrationId={scene.illustrationId}
+          illustrationAnimation={scene.illustrationAnimation}
+          illustrationAsset={illustAsset}
           palette={palette}
           accentColor={accentColor}
         />
@@ -65,6 +76,7 @@ export const ExplainerVideo: React.FC<ExplainerProps> = ({
   themeMode,
   scenes,
   words,
+  resolvedAssets,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -106,7 +118,7 @@ export const ExplainerVideo: React.FC<ExplainerProps> = ({
           return (
             <Sequence key={idx} from={baseFrom} durationInFrames={baseDur + overlap}>
               <SceneFrame>
-                <SceneRenderer scene={scene} sceneIndex={idx} themeMode={themeMode} />
+                <SceneRenderer scene={scene} sceneIndex={idx} themeMode={themeMode} resolvedAssets={resolvedAssets} />
               </SceneFrame>
             </Sequence>
           );
