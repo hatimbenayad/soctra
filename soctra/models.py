@@ -110,7 +110,7 @@ class AssetsConfig:
     """Local license-checked illustration & icon library settings."""
 
     library_dir: Path = field(default_factory=lambda: Path("assets/library"))
-    default_family: str = "open-doodles"
+    default_family: str = "tabler"
     missing_log: Path = field(default_factory=lambda: Path("assets/library/missing_keywords.log"))
 
 

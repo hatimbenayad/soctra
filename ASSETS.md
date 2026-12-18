@@ -14,11 +14,11 @@ Every external asset, icon set, sound pack, and media dependency used by Soctra 
 
 | Source | Purpose & Count | Official Source / Pack | Download Date | Verified License & Proof |
 | --- | --- | --- | --- | --- |
-| **Open Doodles** (Pablo Stanley) | 61 sketchy hand-drawn people, scenes & objects (`people/`, `scenes/`, `objects/`) | https://www.opendoodles.com/about (official Dropbox archive) | `2026-12-18` | **CC0-1.0** — [opendoodles.com/about](https://www.opendoodles.com/about), local proof: [open-doodles.txt](assets/library/licenses/open-doodles.txt) |
-| **Tabler Icons** (`@iconify-json/tabler`) | 62 stroked outline UI/tech/money/security icons (`icons/tabler/`) | https://www.npmjs.com/package/@iconify-json/tabler | `2026-12-18` | **MIT** — [Tabler LICENSE](https://github.com/tabler/tabler-icons/blob/master/LICENSE), local proof: [tabler.txt](assets/library/licenses/tabler.txt) |
-| **Phosphor Icons** (`@iconify-json/ph`) | 35 clean flat UI/AI/object icons (`icons/phosphor/`) | https://www.npmjs.com/package/@iconify-json/ph | `2026-12-18` | **MIT** — [Phosphor LICENSE](https://github.com/phosphor-icons/core/blob/main/LICENSE), local proof: [phosphor.txt](assets/library/licenses/phosphor.txt) |
+| **Tabler Icons** (`@iconify-json/tabler`) | Stroked outline UI/tech/money/security icons (`icons/tabler/`, `drawable: true`) | https://www.npmjs.com/package/@iconify-json/tabler | `2026-12-18` | **MIT** — [Tabler LICENSE](https://github.com/tabler/tabler-icons/blob/master/LICENSE), local proof: [tabler.txt](assets/library/licenses/tabler.txt) |
+| **Phosphor Icons** (`@iconify-json/ph`) | Crisp flat UI/AI/object icons (`icons/phosphor/`) | https://www.npmjs.com/package/@iconify-json/ph | `2026-12-18` | **MIT** — [Phosphor LICENSE](https://github.com/phosphor-icons/core/blob/main/LICENSE), local proof: [phosphor.txt](assets/library/licenses/phosphor.txt) |
 
-### Excluded / Pending Sources
+### Excluded / Removed Sources
+- **Open Doodles**: Removed per user preference; all `open-doodles*` files and manifest entries deleted.
 - **Open Peeps (SVGs)**: SVG pack on Pixels Market sits behind a free-account login wall — intentionally not bypassed; drop manually downloaded SVGs into `assets/inbox/open-peeps/` for import later.
 - **Humaaans**: Uses a non-standard "free for commercial use" license (not CC0/MIT/ISC) — skipped per license policy.
 - **unDraw**: Official license ([undraw.co/license](https://undraw.co/license)) prohibits automated scraping/pack redistribution without written consent — not bulk-downloaded.

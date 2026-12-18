@@ -6,9 +6,9 @@ Render local curated SVGs from `assets/library/` inside Remotion scenes with per
 ## Config (`soctra.toml`)
 ```toml
 [assets]
-default_family = "open-doodles"
+default_family = "tabler"
 ```
-- `open-doodles` is the default illustration family for the `paper` theme.
+- `tabler` (MIT stroked vector icons, `drawable: true`) is the default illustration family after removing sketchy Open Doodles.
 - If a scene requests a keyword that has no asset in the active video's `family`, `find_assets` falls back to an icon (`lucide` or offline icon), **never** mixing another illustration family into the video.
 
 ## `<Illustration>` Component (`video/src/components/Illustration.tsx`)

@@ -1,1849 +1,59 @@
 [
   {
-    "id": "open-doodles-ballet",
-    "file": "people/open-doodles-ballet.svg",
-    "original_filename": "Illustrations/ballet.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
+    "id": "phosphor-archive",
+    "file": "icons/phosphor/archive.svg",
+    "original_filename": "@iconify-json/ph:archive.svg",
+    "sha256": "24923b120288c1b41416502d897b07a4445ca5ee76f199031bba8f30841181fc",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
     "download_date": "2026-12-18",
     "tags": [
-      "balance",
-      "ballet",
-      "dance",
-      "grace",
-      "person"
+      "archive",
+      "extract",
+      "flat",
+      "icon",
+      "nup",
+      "pack"
     ],
-    "style": "doodle",
-    "sha256": "0a8f4978ec585cb9b679b818fdaaa7a569ffe3d5afef0af08e02175248b3df3a",
+    "style": "flat",
     "colors": [
-      "#ff5678",
-      "#000000"
+      "currentColor"
     ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
+    "ink_color": "currentColor",
+    "accent_color": null,
     "recolorable": true,
     "drawable": false
   },
   {
-    "id": "open-doodles-bikini",
-    "file": "people/open-doodles-bikini.svg",
-    "original_filename": "Illustrations/bikini.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
+    "id": "phosphor-arrows-clockwise",
+    "file": "icons/phosphor/arrows-clockwise.svg",
+    "original_filename": "@iconify-json/ph:arrows-clockwise.svg",
+    "sha256": "5c2a8cb1e4d58cf26aafad00eff494c1b5d480c27bb2ed90c9313786e142d481",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
     "download_date": "2026-12-18",
     "tags": [
-      "beach",
-      "bikini",
-      "person",
-      "summer"
+      "arrows",
+      "clockwise",
+      "flat",
+      "icon",
+      "loop",
+      "refresh",
+      "sync",
+      "update"
     ],
-    "style": "doodle",
-    "sha256": "0ce114461222d0778e3289e7f16864c28d86252e2498fdf8fd71b53325b2f6cc",
+    "style": "flat",
     "colors": [
-      "#cf536d",
-      "#000000"
+      "currentColor"
     ],
-    "ink_color": "#000000",
-    "accent_color": "#cf536d",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-chilling",
-    "file": "people/open-doodles-chilling.svg",
-    "original_filename": "Illustrations/chilling.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "chill",
-      "chilling",
-      "couch",
-      "home",
-      "laptop",
-      "person",
-      "relax"
-    ],
-    "style": "doodle",
-    "sha256": "dc8d3e7ab8e05cf064c94de5307f836fe05f5643d077f19c5bd7da440503cb1f",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-clumsy",
-    "file": "people/open-doodles-clumsy.svg",
-    "original_filename": "Illustrations/clumsy.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "bug",
-      "clumsy",
-      "drop",
-      "error",
-      "fail",
-      "mistake",
-      "person",
-      "surprised"
-    ],
-    "style": "doodle",
-    "sha256": "d4b77ccd677a6c735a2deec7ff02948f371338ab8ec798791d661c200aa590f6",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-coffee",
-    "file": "people/open-doodles-coffee.svg",
-    "original_filename": "Illustrations/coffee.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "break",
-      "chill",
-      "coding",
-      "coffee",
-      "morning",
-      "person",
-      "relax",
-      "work"
-    ],
-    "style": "doodle",
-    "sha256": "919534ebd5bfc4d6c0973cf3e84de898430dccfff703fd0487b7fdbc579d15d3",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-1",
-    "file": "scenes/open-doodles-composition-1.svg",
-    "original_filename": "Compositions/composition-1.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "collab",
-      "community",
-      "composition",
-      "people",
-      "scene",
-      "team"
-    ],
-    "style": "doodle",
-    "sha256": "093d0b876ae0bb018ab358202939d29044d98a45a431c45438811035855bd416",
-    "colors": [
-      "#ff5678",
-      "#000000",
-      "#edfffb"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-10",
-    "file": "scenes/open-doodles-composition-10.svg",
-    "original_filename": "Compositions/composition-10.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "10",
-      "composition",
-      "deadline",
-      "launch",
-      "scene",
-      "speed",
-      "sprint"
-    ],
-    "style": "doodle",
-    "sha256": "5b873ccbc255bd82197f06e605ba935b5499ead41d9321b2154179a1d132e927",
-    "colors": [
-      "#6ee8ff",
-      "#ffffff",
-      "#ff5678",
-      "#000000",
-      "#fdef59"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-11",
-    "file": "scenes/open-doodles-composition-11.svg",
-    "original_filename": "Compositions/composition-11.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "11",
-      "composition",
-      "hype",
-      "scene",
-      "shouting",
-      "team",
-      "viral"
-    ],
-    "style": "doodle",
-    "sha256": "a9fa87331f465f78ee41335ab7854333096ede64e8bf65a562c177422adbe52f",
-    "colors": [
-      "#f5efe0",
-      "#ff5678",
-      "#000000",
-      "#ffb3b3",
-      "#fdef59"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-12",
-    "file": "scenes/open-doodles-composition-12.svg",
-    "original_filename": "Compositions/composition-12.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "12",
-      "chill",
-      "coding",
-      "coffee",
-      "composition",
-      "scene",
-      "work"
-    ],
-    "style": "doodle",
-    "sha256": "248d3acbb643a259d7f09afe0a3fa0b615db11e44f9c347a499abfdca378f795",
-    "colors": [
-      "#ebeaff",
-      "#ffffff",
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-13",
-    "file": "scenes/open-doodles-composition-13.svg",
-    "original_filename": "Compositions/composition-13.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "13",
-      "composition",
-      "launch",
-      "reveal",
-      "scene",
-      "surprised",
-      "unboxing"
-    ],
-    "style": "doodle",
-    "sha256": "047b90e2f845964a3cf4e154294936455896b0e0fc8d387cb0b55fc9dc71d8e4",
-    "colors": [
-      "#ff5678",
-      "#000000",
-      "#fdf074",
-      "#ffffff"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-14",
-    "file": "scenes/open-doodles-composition-14.svg",
-    "original_filename": "Compositions/composition-14.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "14",
-      "celebrate",
-      "composition",
-      "growth",
-      "happy",
-      "scene",
-      "win"
-    ],
-    "style": "doodle",
-    "sha256": "1b2b58c57aeb65a3d725536eeb55452598c7308333dfaff7b878399085917941",
-    "colors": [
-      "#ffffff",
-      "#74aafd",
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-15",
-    "file": "scenes/open-doodles-composition-15.svg",
-    "original_filename": "Compositions/composition-15.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "15",
-      "agent",
-      "composition",
-      "focus",
-      "meditating",
-      "scene",
-      "thinking"
-    ],
-    "style": "doodle",
-    "sha256": "c64c2f5acc95285afefa5865a2e53538698c2dd174c1cb0c0fc7fe466b8e5c8a",
-    "colors": [
-      "#fdf074",
-      "#ffffff",
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-16",
-    "file": "scenes/open-doodles-composition-16.svg",
-    "original_filename": "Compositions/composition-16.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "16",
-      "composition",
-      "docs",
-      "open-source",
-      "reading",
-      "scene",
-      "study"
-    ],
-    "style": "doodle",
-    "sha256": "cc4a6486dde5d8ebf2fbb16c4e2d06a14373414d7e1f7c5256a01a899df655ae",
-    "colors": [
-      "#ef3abb",
-      "#ff5678",
-      "#000000",
-      "#ffffff"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ef3abb",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-17",
-    "file": "scenes/open-doodles-composition-17.svg",
-    "original_filename": "Compositions/composition-17.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "17",
-      "composition",
-      "composition-17",
-      "scene"
-    ],
-    "style": "doodle",
-    "sha256": "7c730d28eac60e4a19e40ea64d6ca94c59cb5e838d378a201d15a7cbbf8f70ac",
-    "colors": [
-      "#ff8b8b",
-      "#ff5678",
-      "#000000",
-      "#e3dea8",
-      "#59d0fd"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-18",
-    "file": "scenes/open-doodles-composition-18.svg",
-    "original_filename": "Compositions/composition-18.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "18",
-      "composition",
-      "composition-18",
-      "scene"
-    ],
-    "style": "doodle",
-    "sha256": "65eb8c37193da70dd9f2765641a32130bf8f9af6431c0343e606e5d5ae8e57b0",
-    "colors": [
-      "#98e8f1",
-      "#ff5678",
-      "#000000",
-      "#fdef59"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-19",
-    "file": "scenes/open-doodles-composition-19.svg",
-    "original_filename": "Compositions/composition-19.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "19",
-      "composition",
-      "explore",
-      "journey",
-      "scene",
-      "search",
-      "walk"
-    ],
-    "style": "doodle",
-    "sha256": "234795129ee859e0bbdbd53854f488c2134d370aa45fa498d1f29d53fb2f703d",
-    "colors": [
-      "#98e8f1",
-      "#e3dea8",
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-2",
-    "file": "scenes/open-doodles-composition-2.svg",
-    "original_filename": "Compositions/composition-2.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "celebrate",
-      "composition",
-      "creative",
-      "music",
-      "scene",
-      "viral"
-    ],
-    "style": "doodle",
-    "sha256": "8bc02c19d6cec355bec86a9e54a05b9080e99ad96cf761a39b00358b6eed8ef6",
-    "colors": [
-      "#ff5678",
-      "#000000",
-      "#efcf9f"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-20",
-    "file": "scenes/open-doodles-composition-20.svg",
-    "original_filename": "Compositions/composition-20.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "20",
-      "bug",
-      "composition",
-      "error",
-      "problem",
-      "scene",
-      "surprised"
-    ],
-    "style": "doodle",
-    "sha256": "466e459428d6710812cca80c619448dd85275c482fb56f091145fa7fdcc8def7",
-    "colors": [
-      "#e4d1b1",
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-21",
-    "file": "scenes/open-doodles-composition-21.svg",
-    "original_filename": "Compositions/composition-21.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "21",
-      "break",
-      "chill",
-      "coffee",
-      "composition",
-      "relax",
-      "scene"
-    ],
-    "style": "doodle",
-    "sha256": "ce784d9442786580990440d6ca7820cc16477b66dbc2a6ea6788864fd44f8bff",
-    "colors": [
-      "#e4b1bf",
-      "#ffffff",
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-22",
-    "file": "scenes/open-doodles-composition-22.svg",
-    "original_filename": "Compositions/composition-22.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "22",
-      "composition",
-      "fast",
-      "roller",
-      "scene",
-      "smooth",
-      "speed"
-    ],
-    "style": "doodle",
-    "sha256": "23d6d1ccdd7ca9aa884a2242c18991ba10a29587c3cbd5f89413421cba146e0d",
-    "colors": [
-      "#ffffff",
-      "#a8e3d8",
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-23",
-    "file": "scenes/open-doodles-composition-23.svg",
-    "original_filename": "Compositions/composition-23.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "23",
-      "ai",
-      "composition",
-      "future",
-      "levitate",
-      "magic",
-      "scene"
-    ],
-    "style": "doodle",
-    "sha256": "2546dd4313dbc9e3e511516778b3064e8e75a90f1057da5635170934b4fe7312",
-    "colors": [
-      "#d9eff3",
-      "#ffffff",
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-24",
-    "file": "scenes/open-doodles-composition-24.svg",
-    "original_filename": "Compositions/composition-24.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "24",
-      "community",
-      "composition",
-      "growth",
-      "people",
-      "scene",
-      "social"
-    ],
-    "style": "doodle",
-    "sha256": "3abe2171c33795f8ae7f5399a47ba6e20e3982e3795ffd19a03a70d3d532c496",
-    "colors": [
-      "#ffffff",
-      "#d9f9ff",
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-3",
-    "file": "scenes/open-doodles-composition-3.svg",
-    "original_filename": "Compositions/composition-3.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "composition",
-      "fast",
-      "growth",
-      "motion",
-      "scene",
-      "sprint"
-    ],
-    "style": "doodle",
-    "sha256": "a78297033d0cabffc4d75d29f430f2a7a442f7a01115d7768bec366bbf3b0902",
-    "colors": [
-      "#d5f1e5",
-      "#ffffff",
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-4",
-    "file": "scenes/open-doodles-composition-4.svg",
-    "original_filename": "Compositions/composition-4.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "composition",
-      "docs",
-      "learn",
-      "reading",
-      "research",
-      "scene"
-    ],
-    "style": "doodle",
-    "sha256": "c6af6d84ed9d98d7d7c3fb713ae15e6c351476e4d97f86239bbaae3455289f4c",
-    "colors": [
-      "#6ee8ff",
-      "#ffffff",
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-5",
-    "file": "scenes/open-doodles-composition-5.svg",
-    "original_filename": "Compositions/composition-5.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "composition",
-      "composition-5",
-      "scene"
-    ],
-    "style": "doodle",
-    "sha256": "9e72084b2b3774c26c0bebdfc1afde772520c3958bcaa95ca5ee85c7953d3406",
-    "colors": [
-      "#ff5678",
-      "#000000",
-      "#ffd1d6"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-6",
-    "file": "scenes/open-doodles-composition-6.svg",
-    "original_filename": "Compositions/composition-6.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "chill",
-      "composition",
-      "creator",
-      "relax",
-      "scene",
-      "workspace"
-    ],
-    "style": "doodle",
-    "sha256": "2aae04cd6538f3afb97834bc53d2c450d5563fbe2ba62a342d74158256c341dc",
-    "colors": [
-      "#ff5678",
-      "#000000",
-      "#9a97ff"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-7",
-    "file": "scenes/open-doodles-composition-7.svg",
-    "original_filename": "Compositions/composition-7.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "celebrate",
-      "composition",
-      "jump",
-      "launch",
-      "rocket",
-      "scene"
-    ],
-    "style": "doodle",
-    "sha256": "dbe1b72ef3e19def885a3998c2b483c0f9cc5d9a925e87f27644cf26137554cd",
-    "colors": [
-      "#389dff",
-      "#999dd9",
-      "#ff5678",
-      "#000000",
-      "#ffffff"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#389dff",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-8",
-    "file": "scenes/open-doodles-composition-8.svg",
-    "original_filename": "Compositions/composition-8.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "ai",
-      "balance",
-      "composition",
-      "focus",
-      "scene",
-      "thinking"
-    ],
-    "style": "doodle",
-    "sha256": "709f7c83d3702671fd7c2e2bfd76723e8360d2e3a94228b1ac438ade528c5499",
-    "colors": [
-      "#c7f4d2",
-      "#ffffff",
-      "#ffc0b3",
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-composition-9",
-    "file": "scenes/open-doodles-composition-9.svg",
-    "original_filename": "Compositions/composition-9.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "composition",
-      "creator",
-      "scene",
-      "selfie",
-      "social",
-      "tiktok"
-    ],
-    "style": "doodle",
-    "sha256": "8ac63a7dce18a3b3c9b0cf7e055e8800f6f9d865b4c5014ddcadbc3d6c4e0423",
-    "colors": [
-      "#ffffff",
-      "#ff5b5b",
-      "#ebd8d0",
-      "#ff5678",
-      "#000000",
-      "#ff6b6b"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-dancing",
-    "file": "people/open-doodles-dancing.svg",
-    "original_filename": "Illustrations/dancing.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "celebrate",
-      "dancing",
-      "happy",
-      "music",
-      "party",
-      "person",
-      "win"
-    ],
-    "style": "doodle",
-    "sha256": "1634b94499701d13919dca2b363865f1ebfca1442481709fce5bf8cb1121fa11",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-dog-jump",
-    "file": "objects/open-doodles-dog-jump.svg",
-    "original_filename": "Illustrations/dog-jump.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "dog",
-      "fast",
-      "happy",
-      "jump",
-      "object"
-    ],
-    "style": "doodle",
-    "sha256": "1c66983517c0d7b2b300438972d9ea6f75f830d49276bd8a412b50b1d8098cb4",
-    "colors": [
-      "#cf536d",
-      "#000000",
-      "#ff5678"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-doggie",
-    "file": "objects/open-doodles-doggie.svg",
-    "original_filename": "Illustrations/Doggie.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "companion",
-      "dog",
-      "doggie",
-      "mascot",
-      "object",
-      "pet"
-    ],
-    "style": "doodle",
-    "sha256": "f416243b781112771cf71a55967760b226f7555b6e8cc40402cbf13c5ac50549",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-feature-moons",
-    "file": "objects/open-doodles-feature-moons.svg",
-    "original_filename": "Website Example/Assets/feature-moons.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "dark",
-      "doodle",
-      "feature",
-      "moon",
-      "moons",
-      "night",
-      "object",
-      "space",
-      "stars"
-    ],
-    "style": "doodle",
-    "sha256": "1d6c082bb753c06dd5d4100b8803525addff918fc6a7a137ce5d09cd22ec50bb",
-    "colors": [
-      "#25ff82",
-      "#ffffff"
-    ],
-    "ink_color": null,
-    "accent_color": "#25ff82",
-    "recolorable": false,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-float",
-    "file": "people/open-doodles-float.svg",
-    "original_filename": "Illustrations/float.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "chill",
-      "float",
-      "idea",
-      "person",
-      "relax"
-    ],
-    "style": "doodle",
-    "sha256": "3771277c0c0860cc1aea95d925a9e470f0b8b003ff5d502ff670894b56b5cabc",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-groovy",
-    "file": "people/open-doodles-groovy.svg",
-    "original_filename": "Illustrations/groovy.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "celebrate",
-      "creative",
-      "groovy",
-      "music",
-      "person",
-      "vibe"
-    ],
-    "style": "doodle",
-    "sha256": "c7894a176069c5fd087ff94683b1c4cbaa912d21a8e0651f514223f7c441bef4",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-hero-coffee",
-    "file": "objects/open-doodles-hero-coffee.svg",
-    "original_filename": "Website Example/Assets/hero-coffee.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "coffee",
-      "creator",
-      "doodle",
-      "morning",
-      "object",
-      "person",
-      "space",
-      "work"
-    ],
-    "style": "doodle",
-    "sha256": "b76f9be4584b0c1d21175bbf100a954bfc21a289167b4d6c6612bc7c6f3297c2",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-ice-cream",
-    "file": "objects/open-doodles-ice-cream.svg",
-    "original_filename": "Illustrations/ice-cream.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "cream",
-      "fun",
-      "ice",
-      "object",
-      "reward",
-      "treat"
-    ],
-    "style": "doodle",
-    "sha256": "d3181f32febd90053d54bea12f477e005050bac8371bea37fd47a6d05caaa0f5",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-jumping",
-    "file": "people/open-doodles-jumping.svg",
-    "original_filename": "Illustrations/jumping.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "celebrate",
-      "growth",
-      "happy",
-      "jumping",
-      "person",
-      "success",
-      "win"
-    ],
-    "style": "doodle",
-    "sha256": "7b8ea4697d343bb79b3479ee6a4a3103e0c03531db9ce34c1698e039a2844377",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-laying",
-    "file": "people/open-doodles-laying.svg",
-    "original_filename": "Illustrations/laying.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "chill",
-      "idle",
-      "laying",
-      "person",
-      "relax",
-      "sleep"
-    ],
-    "style": "doodle",
-    "sha256": "ed747ea6f479e48d2f248661830784f44bec927375edeff75749baa05ff0fb78",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-levitate",
-    "file": "people/open-doodles-levitate.svg",
-    "original_filename": "Illustrations/levitate.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "ai",
-      "fast",
-      "float",
-      "future",
-      "growth",
-      "levitate",
-      "magic",
-      "person"
-    ],
-    "style": "doodle",
-    "sha256": "075f0b338badcf6e73ab6fa04306c0af601c6f7e6cc8a2b5544e1a971083f19e",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-loving",
-    "file": "people/open-doodles-loving.svg",
-    "original_filename": "Illustrations/loving.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "audience",
-      "community",
-      "heart",
-      "like",
-      "loving",
-      "person"
-    ],
-    "style": "doodle",
-    "sha256": "9ae1b39a9612048905ae0a292d7ee34c108db558781636b33d2c0801968644b0",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-meditating",
-    "file": "people/open-doodles-meditating.svg",
-    "original_filename": "Illustrations/meditating.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "ai",
-      "calm",
-      "focus",
-      "meditating",
-      "mind",
-      "person",
-      "thinking",
-      "zen"
-    ],
-    "style": "doodle",
-    "sha256": "c225f33f3aafb935b8e8bc0b7f82b554002662ce28ec96549424e5a2285daddd",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-moshing",
-    "file": "people/open-doodles-moshing.svg",
-    "original_filename": "Illustrations/moshing.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "energy",
-      "hype",
-      "moshing",
-      "person",
-      "shouting",
-      "viral"
-    ],
-    "style": "doodle",
-    "sha256": "0e8305684610bd99b0ed1184eaa656bae9d4b3e511b1acb24ba3765fa57877eb",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-petting",
-    "file": "people/open-doodles-petting.svg",
-    "original_filename": "Illustrations/petting.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "companion",
-      "dog",
-      "friendly",
-      "person",
-      "petting"
-    ],
-    "style": "doodle",
-    "sha256": "d3502367d279151e6894f5e28096a59c33f2f64fc2c4bde9477abe4fbaa5442a",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-plant",
-    "file": "objects/open-doodles-plant.svg",
-    "original_filename": "Illustrations/plant.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "calm",
-      "growth",
-      "nature",
-      "object",
-      "plant"
-    ],
-    "style": "doodle",
-    "sha256": "e8a6aa4f2f5d1f0fc7e0d2885bfe4cf0ed11cef4518d85c3cda146c7d73e5cd6",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-reading",
-    "file": "people/open-doodles-reading.svg",
-    "original_filename": "Illustrations/reading.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "book",
-      "docs",
-      "learn",
-      "person",
-      "reading",
-      "study",
-      "thinking"
-    ],
-    "style": "doodle",
-    "sha256": "d3cd90daa5aa0c28bb1335bfc5236849f84557340dc1c74704f48058b6437a23",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-reading-side",
-    "file": "people/open-doodles-reading-side.svg",
-    "original_filename": "Illustrations/reading-side.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "book",
-      "docs",
-      "learn",
-      "person",
-      "reading",
-      "side",
-      "study",
-      "thinking"
-    ],
-    "style": "doodle",
-    "sha256": "87592659134fe04172e70bc369f1b1f60784f70ba770d842a869bdfed4f69a31",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-roller-skating",
-    "file": "people/open-doodles-roller-skating.svg",
-    "original_filename": "Illustrations/roller-skating.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "fast",
-      "motion",
-      "person",
-      "roller",
-      "skating",
-      "smooth",
-      "speed"
-    ],
-    "style": "doodle",
-    "sha256": "c974c50f0afe14955aa08552cae744c4e3bbd8eb1df3bfb8c453aec5715913d9",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-rolling",
-    "file": "people/open-doodles-rolling.svg",
-    "original_filename": "Illustrations/rolling.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "people",
-      "rolling"
-    ],
-    "style": "doodle",
-    "sha256": "fe4b45897e5bdd009769a424d049d5806de457228ae8fe8d561b16507d862c1d",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-running",
-    "file": "people/open-doodles-running.svg",
-    "original_filename": "Illustrations/running.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "fast",
-      "hustle",
-      "person",
-      "running",
-      "speed",
-      "sprint",
-      "urgent"
-    ],
-    "style": "doodle",
-    "sha256": "fefcc0f70494a0e23e1fb8c47b6098ea3c474709ad8831f2185832d8b2e3e512",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-selfie",
-    "file": "people/open-doodles-selfie.svg",
-    "original_filename": "Illustrations/selfie.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "camera",
-      "creator",
-      "person",
-      "phone",
-      "selfie",
-      "social",
-      "tiktok"
-    ],
-    "style": "doodle",
-    "sha256": "105f67a244ca8a289f4dd34cfa69639274fa6716cd4d9f42fbcd56c7ad6287fd",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-sitting",
-    "file": "people/open-doodles-sitting.svg",
-    "original_filename": "Illustrations/sitting.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "listen",
-      "person",
-      "sit",
-      "sitting",
-      "thinking",
-      "wait"
-    ],
-    "style": "doodle",
-    "sha256": "67f0659bcd3cc080ced807cdef8fe7f2011937e6226db7d94faf2f835944e621",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-sitting-reading",
-    "file": "people/open-doodles-sitting-reading.svg",
-    "original_filename": "Illustrations/sitting-reading.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "docs",
-      "learn",
-      "person",
-      "reading",
-      "sitting",
-      "study",
-      "thinking"
-    ],
-    "style": "doodle",
-    "sha256": "80d94a7df169167f163e1000e02ec979fd80f51ec90217e87db4f0aa5ed8fbf9",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-sleek",
-    "file": "people/open-doodles-sleek.svg",
-    "original_filename": "Illustrations/sleek.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "confident",
-      "fashion",
-      "minimal",
-      "person",
-      "sleek",
-      "style"
-    ],
-    "style": "doodle",
-    "sha256": "976dd0e4a52cd22f46890b05ef8c6fa10f8ccc7275500a46c155ecb7a76dd9cc",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-space-doggie",
-    "file": "objects/open-doodles-space-doggie.svg",
-    "original_filename": "Website Example/Space Doodles/Assets/doggie.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "companion",
-      "dog",
-      "doggie",
-      "doodle",
-      "mascot",
-      "object",
-      "pet",
-      "space"
-    ],
-    "style": "doodle",
-    "sha256": "bd29e9d1d9986070efae8a4cc64901c842e61f5ab0aef4aa3a48bb904a4b5472",
-    "colors": [
-      "#000000",
-      "#ff5678"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-space-jumping",
-    "file": "objects/open-doodles-space-jumping.svg",
-    "original_filename": "Website Example/Space Doodles/Assets/jumping.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "celebrate",
-      "doodle",
-      "growth",
-      "happy",
-      "jumping",
-      "object",
-      "person",
-      "space",
-      "success",
-      "win"
-    ],
-    "style": "doodle",
-    "sha256": "921d6a357135b9f5f288b26e05397efe95448a8226d7285f2f8ef81dd9892ce5",
-    "colors": [
-      "#000000",
-      "#ff5678"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-sprinting",
-    "file": "people/open-doodles-sprinting.svg",
-    "original_filename": "Illustrations/sprinting.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "deadline",
-      "fast",
-      "person",
-      "rocket",
-      "rush",
-      "speed",
-      "sprinting"
-    ],
-    "style": "doodle",
-    "sha256": "383b46035f1366d5e98e643c4c840137f6c5b69e2e5701a52d76235ebf522a35",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-strolling",
-    "file": "people/open-doodles-strolling.svg",
-    "original_filename": "Illustrations/strolling.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "casual",
-      "explore",
-      "journey",
-      "person",
-      "strolling",
-      "walk"
-    ],
-    "style": "doodle",
-    "sha256": "435ad8c1aaac15c8bc2a4dc675e1aec2a1e9f969315ebd968a57308bf3d67d3c",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-swinging",
-    "file": "people/open-doodles-swinging.svg",
-    "original_filename": "Illustrations/swinging.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "creative",
-      "freedom",
-      "person",
-      "play",
-      "swinging"
-    ],
-    "style": "doodle",
-    "sha256": "fa7e79e06e274ef7b7cbaffe13de3aa964789e949ede1e3f93e54cc8105fc407",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-unboxing",
-    "file": "people/open-doodles-unboxing.svg",
-    "original_filename": "Illustrations/unboxing.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "box",
-      "launch",
-      "open",
-      "person",
-      "product",
-      "reveal",
-      "surprise",
-      "surprised",
-      "unboxing"
-    ],
-    "style": "doodle",
-    "sha256": "bfdd76a6bae40976dc45162ec41e6bd93f5745ddc057b09785517ce2f5e8956d",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
-    "recolorable": true,
-    "drawable": false
-  },
-  {
-    "id": "open-doodles-zombieing",
-    "file": "people/open-doodles-zombieing.svg",
-    "original_filename": "Illustrations/zombieing.svg",
-    "source": "Open Doodles",
-    "family": "open-doodles",
-    "license": "CC0-1.0",
-    "license_url": "https://www.opendoodles.com/about",
-    "license_file": "licenses/open-doodles.txt",
-    "download_date": "2026-12-18",
-    "tags": [
-      "bug",
-      "burnout",
-      "grind",
-      "night",
-      "person",
-      "tired",
-      "zombieing"
-    ],
-    "style": "doodle",
-    "sha256": "306495d08268adabf578682f221aa6e71e65e7dd7197cbcad06bbf450740c7f4",
-    "colors": [
-      "#ff5678",
-      "#000000"
-    ],
-    "ink_color": "#000000",
-    "accent_color": "#ff5678",
+    "ink_color": "currentColor",
+    "accent_color": null,
     "recolorable": true,
     "drawable": false
   },
@@ -2188,6 +398,37 @@
     "drawable": false
   },
   {
+    "id": "phosphor-currency-circle-dollar",
+    "file": "icons/phosphor/currency-circle-dollar.svg",
+    "original_filename": "@iconify-json/ph:currency-circle-dollar.svg",
+    "sha256": "ee1acbbedd288b0e1ec1fde6c26fc8cc2ea7601befed09e9bc2b4ee3db714e37",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "circle",
+      "cost",
+      "currency",
+      "dollar",
+      "flat",
+      "icon",
+      "money",
+      "paid",
+      "pricing"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
     "id": "phosphor-database",
     "file": "icons/phosphor/database.svg",
     "original_filename": "@iconify-json/ph:database.svg",
@@ -2204,6 +445,63 @@
       "database",
       "flat",
       "icon"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-desktop",
+    "file": "icons/phosphor/desktop.svg",
+    "original_filename": "@iconify-json/ph:desktop.svg",
+    "sha256": "76e97b24e82174fb59d5ea3c7813af9c87c5dc1bfa5deb37990e62e1f9f4a19c",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "app",
+      "computer",
+      "desktop",
+      "flat",
+      "icon",
+      "local"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-device-mobile",
+    "file": "icons/phosphor/device-mobile.svg",
+    "original_filename": "@iconify-json/ph:device-mobile.svg",
+    "sha256": "01cb676670eea8cdf3d357d983ea5699ad5b8bd659d134a7b0c7344984ea4a86",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "device",
+      "flat",
+      "icon",
+      "mobile",
+      "phone",
+      "tiktok",
+      "vertical"
     ],
     "style": "flat",
     "colors": [
@@ -2245,6 +543,35 @@
     "drawable": false
   },
   {
+    "id": "phosphor-fingerprint",
+    "file": "icons/phosphor/fingerprint.svg",
+    "original_filename": "@iconify-json/ph:fingerprint.svg",
+    "sha256": "4447011f8e567231f50ba21761b144b7e41484a397a7cd7daf472cd2ce2a9d34",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "auth",
+      "fingerprint",
+      "flat",
+      "hash",
+      "icon",
+      "security",
+      "verify"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
     "id": "phosphor-fire",
     "file": "icons/phosphor/fire.svg",
     "original_filename": "@iconify-json/ph:fire.svg",
@@ -2273,6 +600,35 @@
     "drawable": false
   },
   {
+    "id": "phosphor-folder-open",
+    "file": "icons/phosphor/folder-open.svg",
+    "original_filename": "@iconify-json/ph:folder-open.svg",
+    "sha256": "cea30db06668d5d56e4508df174afd3f6ea7a505a6c4f0edf119f58d39b5de7f",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "browse",
+      "extract",
+      "files",
+      "flat",
+      "folder",
+      "icon",
+      "open"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
     "id": "phosphor-gauge",
     "file": "icons/phosphor/gauge.svg",
     "original_filename": "@iconify-json/ph:gauge.svg",
@@ -2290,6 +646,35 @@
       "gauge",
       "icon",
       "speed"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-gear",
+    "file": "icons/phosphor/gear.svg",
+    "original_filename": "@iconify-json/ph:gear.svg",
+    "sha256": "dbffd9a7ec0552f5a7609016c807f4e606bbfd4aeae02f60c5e1fdacc793d5e1",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "config",
+      "engine",
+      "flat",
+      "gear",
+      "icon",
+      "settings",
+      "tools"
     ],
     "style": "flat",
     "colors": [
@@ -2358,6 +743,36 @@
     "drawable": false
   },
   {
+    "id": "phosphor-hand-palm",
+    "file": "icons/phosphor/hand-palm.svg",
+    "original_filename": "@iconify-json/ph:hand-palm.svg",
+    "sha256": "5c32f6da45dfb2b5c4306be2d4d44e3d6ec91439e67c477435b95bc6887c47fc",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "approval",
+      "block",
+      "flat",
+      "hand",
+      "human",
+      "icon",
+      "palm",
+      "stop"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
     "id": "phosphor-hard-drives",
     "file": "icons/phosphor/hard-drives.svg",
     "original_filename": "@iconify-json/ph:hard-drives.svg",
@@ -2377,6 +792,35 @@
       "icon",
       "server",
       "storage"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-heart",
+    "file": "icons/phosphor/heart.svg",
+    "original_filename": "@iconify-json/ph:heart.svg",
+    "sha256": "51fff9ba2d98506a152b409ebec02538ae8c2e4b4b23cb4f9d03ab1e69980991",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "community",
+      "engagement",
+      "flat",
+      "heart",
+      "icon",
+      "likes",
+      "viral"
     ],
     "style": "flat",
     "colors": [
@@ -2589,6 +1033,64 @@
     "drawable": false
   },
   {
+    "id": "phosphor-palette",
+    "file": "icons/phosphor/palette.svg",
+    "original_filename": "@iconify-json/ph:palette.svg",
+    "sha256": "694636282dd63a00d3f628dffbabb4daac46cf78a020e346008e8353615a177f",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "color",
+      "design",
+      "flat",
+      "icon",
+      "palette",
+      "paper",
+      "theme"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-plug",
+    "file": "icons/phosphor/plug.svg",
+    "original_filename": "@iconify-json/ph:plug.svg",
+    "sha256": "277be79f470e475fc96f2bc99c6f8c931da83000bcd4fa0d6413dcba35bf8653",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "connect",
+      "flat",
+      "icon",
+      "mcp",
+      "plug",
+      "plugin",
+      "tool"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
     "id": "phosphor-robot",
     "file": "icons/phosphor/robot.svg",
     "original_filename": "@iconify-json/ph:robot.svg",
@@ -2663,6 +1165,35 @@
       "security",
       "shield",
       "verify"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-sliders",
+    "file": "icons/phosphor/sliders.svg",
+    "original_filename": "@iconify-json/ph:sliders.svg",
+    "sha256": "686010243a5b46254a561f9246208ad1d2bcdcac3bd2554f1914e604d2b903b4",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "audio",
+      "controls",
+      "flat",
+      "icon",
+      "mix",
+      "sliders",
+      "tune"
     ],
     "style": "flat",
     "colors": [
@@ -2787,6 +1318,66 @@
     "drawable": false
   },
   {
+    "id": "phosphor-trend-up",
+    "file": "icons/phosphor/trend-up.svg",
+    "original_filename": "@iconify-json/ph:trend-up.svg",
+    "sha256": "a66b530bd157f1efdc8d9c517554824b01c3b57edb3fdfbc3f63fa0308a045e9",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "chart",
+      "flat",
+      "growth",
+      "icon",
+      "trend",
+      "trending",
+      "up",
+      "viral"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-user-focus",
+    "file": "icons/phosphor/user-focus.svg",
+    "original_filename": "@iconify-json/ph:user-focus.svg",
+    "sha256": "0f1261852d347f40e119ca4c9f2802eb964b360c49d4b62bf186f526ff05ad8d",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "creator",
+      "flat",
+      "focus",
+      "human",
+      "icon",
+      "people",
+      "target",
+      "user"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
     "id": "phosphor-warning",
     "file": "icons/phosphor/warning.svg",
     "original_filename": "@iconify-json/ph:warning.svg",
@@ -2803,6 +1394,35 @@
       "icon",
       "stop",
       "warning"
+    ],
+    "style": "flat",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": false
+  },
+  {
+    "id": "phosphor-waveform",
+    "file": "icons/phosphor/waveform.svg",
+    "original_filename": "@iconify-json/ph:waveform.svg",
+    "sha256": "603c07c9d628e5315b0cab45b6ace6a4b2c7f312de2f32477a0c00b4764656a4",
+    "source": "Phosphor Icons (@iconify-json/ph)",
+    "family": "phosphor",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "license_file": "licenses/phosphor.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "audio",
+      "flat",
+      "icon",
+      "sfx",
+      "sound",
+      "voice",
+      "waveform"
     ],
     "style": "flat",
     "colors": [
@@ -2871,6 +1491,153 @@
     "drawable": true
   },
   {
+    "id": "tabler-api",
+    "file": "icons/tabler/api.svg",
+    "original_filename": "@iconify-json/tabler:api.svg",
+    "sha256": "81e60092b59f0f95427e85dde277f01eff5357772f3735d40eaac5d2aaba0b88",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "api",
+      "backend",
+      "endpoint",
+      "http",
+      "icon",
+      "line",
+      "server"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-app-window",
+    "file": "icons/tabler/app-window.svg",
+    "original_filename": "@iconify-json/tabler:app-window.svg",
+    "sha256": "b96676a2cf5b2646a047c56bbb7355c865d2644c5ce0731078bf4d19a1afd80e",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "app",
+      "desktop",
+      "icon",
+      "line",
+      "software",
+      "ui",
+      "window"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-archive",
+    "file": "icons/tabler/archive.svg",
+    "original_filename": "@iconify-json/tabler:archive.svg",
+    "sha256": "08fd315f5bcedd75f142a23c1264356976caf55d7ae8867f7ff288082168117b",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "archive",
+      "extract",
+      "icon",
+      "line",
+      "nup",
+      "pack",
+      "storage"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-arrows-shuffle",
+    "file": "icons/tabler/arrows-shuffle.svg",
+    "original_filename": "@iconify-json/tabler:arrows-shuffle.svg",
+    "sha256": "2d24f6c7a76d1a6122aeb9e352972492178b5737e596d94cacb0ce81bbf13a1d",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "arrows",
+      "icon",
+      "line",
+      "mix",
+      "pipeline",
+      "random",
+      "rotate",
+      "shuffle"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-award",
+    "file": "icons/tabler/award.svg",
+    "original_filename": "@iconify-json/tabler:award.svg",
+    "sha256": "055d48bf7eee48a0c8756ea5d7c38b10e6a8fae3bf95fceda36aab54aca39dbb",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "award",
+      "best",
+      "icon",
+      "line",
+      "reward",
+      "top",
+      "trophy",
+      "winner"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
     "id": "tabler-ban",
     "file": "icons/tabler/ban.svg",
     "original_filename": "@iconify-json/tabler:ban.svg",
@@ -2890,6 +1657,36 @@
       "line",
       "no",
       "stop"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-binary-tree",
+    "file": "icons/tabler/binary-tree.svg",
+    "original_filename": "@iconify-json/tabler:binary-tree.svg",
+    "sha256": "70b85a8f17fb353a89465eb3fc8aff3514924aaeebb19d974ca6e096a294d85b",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "binary",
+      "files",
+      "icon",
+      "line",
+      "nodes",
+      "pipeline",
+      "structure",
+      "tree"
     ],
     "style": "line",
     "colors": [
@@ -2949,6 +1746,34 @@
       "learn",
       "line",
       "read"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-box",
+    "file": "icons/tabler/box.svg",
+    "original_filename": "@iconify-json/tabler:box.svg",
+    "sha256": "ba555f49d9f66abef78f509d440a1fa477b8c2af077b18b664eef95d7d615af8",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "box",
+      "container",
+      "icon",
+      "line",
+      "package",
+      "unboxing"
     ],
     "style": "line",
     "colors": [
@@ -3020,6 +1845,63 @@
     "drawable": true
   },
   {
+    "id": "tabler-brand-rust",
+    "file": "icons/tabler/brand-rust.svg",
+    "original_filename": "@iconify-json/tabler:brand-rust.svg",
+    "sha256": "5787fc6becb468204e136deaec2db79189360718ec8f7f30e24b9c524b9f73f6",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "brand",
+      "compiler",
+      "fast",
+      "icon",
+      "line",
+      "native",
+      "rust"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-browser",
+    "file": "icons/tabler/browser.svg",
+    "original_filename": "@iconify-json/tabler:browser.svg",
+    "sha256": "cf208ac149841b12de71654569cc81977df8311460567ff734b9b5c7d408afda",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "browser",
+      "chrome",
+      "icon",
+      "line",
+      "page",
+      "web"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
     "id": "tabler-bug",
     "file": "icons/tabler/bug.svg",
     "original_filename": "@iconify-json/tabler:bug.svg",
@@ -3067,6 +1949,63 @@
       "insight",
       "line",
       "thinking"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-cash",
+    "file": "icons/tabler/cash.svg",
+    "original_filename": "@iconify-json/tabler:cash.svg",
+    "sha256": "26048292958ef5af2052e57aa364948981cca82cf131830040bff3a18bde9b93",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "cash",
+      "icon",
+      "line",
+      "money",
+      "paid",
+      "revenue"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-certificate",
+    "file": "icons/tabler/certificate.svg",
+    "original_filename": "@iconify-json/tabler:certificate.svg",
+    "sha256": "0287f2da805c54d63ba50f6a8ca0a9bdade3032e5bf53a24b18064b57276b50f",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "cc0",
+      "certificate",
+      "icon",
+      "license",
+      "line",
+      "mit",
+      "verified"
     ],
     "style": "line",
     "colors": [
@@ -3135,6 +2074,35 @@
     "drawable": true
   },
   {
+    "id": "tabler-chart-pie",
+    "file": "icons/tabler/chart-pie.svg",
+    "original_filename": "@iconify-json/tabler:chart-pie.svg",
+    "sha256": "7a07d5a43b932c7b9eb6be05f160dae52a130f60de3850c7349a5a8625dd020c",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "analytics",
+      "chart",
+      "icon",
+      "line",
+      "pie",
+      "share",
+      "stats"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
     "id": "tabler-check",
     "file": "icons/tabler/check.svg",
     "original_filename": "@iconify-json/tabler:check.svg",
@@ -3152,6 +2120,35 @@
       "line",
       "ok",
       "pass",
+      "verify"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-checklist",
+    "file": "icons/tabler/checklist.svg",
+    "original_filename": "@iconify-json/tabler:checklist.svg",
+    "sha256": "378d5c14fa9fe133a89a864ba19559a7a127fc5cd6e3f4841eb6364fad918e4e",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "checklist",
+      "icon",
+      "line",
+      "spec",
+      "steps",
+      "tasks",
       "verify"
     ],
     "style": "line",
@@ -3210,6 +2207,34 @@
       "icon",
       "line",
       "web"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-cloud-lock",
+    "file": "icons/tabler/cloud-lock.svg",
+    "original_filename": "@iconify-json/tabler:cloud-lock.svg",
+    "sha256": "df8d1c5d6ca2fd1de8a6ff17e55f712d3053f6f8b8c6a8e692feff956b17992e",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "cloud",
+      "icon",
+      "line",
+      "lock",
+      "privacy",
+      "security"
     ],
     "style": "line",
     "colors": [
@@ -3298,6 +2323,91 @@
       "line",
       "money",
       "price"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-command",
+    "file": "icons/tabler/command.svg",
+    "original_filename": "@iconify-json/tabler:command.svg",
+    "sha256": "d8e75ce12053d3e41ef933eba282404eb866a9b7369391c2885de6530dc006e4",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "cli",
+      "command",
+      "icon",
+      "line",
+      "shortcut",
+      "terminal"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-compass",
+    "file": "icons/tabler/compass.svg",
+    "original_filename": "@iconify-json/tabler:compass.svg",
+    "sha256": "49ec57187598b1fe5114eceffb3e05a4c8471994c6abea2ffbdca00cf780eb06",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "compass",
+      "discover",
+      "explore",
+      "icon",
+      "line",
+      "research",
+      "search"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-copy",
+    "file": "icons/tabler/copy.svg",
+    "original_filename": "@iconify-json/tabler:copy.svg",
+    "sha256": "ab5c4e15c4967118c052057415ca668330866e5ef262523aac29f55fe8489203",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "clone",
+      "copy",
+      "duplicate",
+      "icon",
+      "line",
+      "repo"
     ],
     "style": "line",
     "colors": [
@@ -3429,6 +2539,92 @@
     "drawable": true
   },
   {
+    "id": "tabler-device-desktop",
+    "file": "icons/tabler/device-desktop.svg",
+    "original_filename": "@iconify-json/tabler:device-desktop.svg",
+    "sha256": "e391ae9cf9e07ba4bcff9ad71974f0fbf4cbeaf8cede85521c8464a4fc580498",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "app",
+      "computer",
+      "desktop",
+      "device",
+      "icon",
+      "line",
+      "local"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-device-mobile",
+    "file": "icons/tabler/device-mobile.svg",
+    "original_filename": "@iconify-json/tabler:device-mobile.svg",
+    "sha256": "25e247d72f9a920bb8323b3942629c030ec319948a6574b8d5ec3078528b2a56",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "device",
+      "icon",
+      "line",
+      "mobile",
+      "phone",
+      "tiktok",
+      "vertical"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-discount",
+    "file": "icons/tabler/discount.svg",
+    "original_filename": "@iconify-json/tabler:discount.svg",
+    "sha256": "cee5a0fccc67a707979132503064ace44fdbc3ec6607540ceddec6a127de0acc",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "cost",
+      "discount",
+      "free",
+      "icon",
+      "line",
+      "price"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
     "id": "tabler-download",
     "file": "icons/tabler/download.svg",
     "original_filename": "@iconify-json/tabler:download.svg",
@@ -3446,6 +2642,63 @@
       "line",
       "local",
       "save"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-ear",
+    "file": "icons/tabler/ear.svg",
+    "original_filename": "@iconify-json/tabler:ear.svg",
+    "sha256": "406b5982084df6e77356660e7cd2025c96cbe68e4b61a1082b7b1e913656b7cd",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "audio",
+      "ear",
+      "icon",
+      "line",
+      "listen",
+      "voice",
+      "whisper"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-edit",
+    "file": "icons/tabler/edit.svg",
+    "original_filename": "@iconify-json/tabler:edit.svg",
+    "sha256": "f92148941b2867236a7831fce2e5c0ccea7fec334d822f902e9281ea2aaf710b",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "author",
+      "edit",
+      "icon",
+      "line",
+      "script",
+      "write"
     ],
     "style": "line",
     "colors": [
@@ -3487,6 +2740,34 @@
     "drawable": true
   },
   {
+    "id": "tabler-file-code",
+    "file": "icons/tabler/file-code.svg",
+    "original_filename": "@iconify-json/tabler:file-code.svg",
+    "sha256": "8ad15f052770a67e45cfe50fe522f8eb74eb9b2eafed5c1952ea97c9c722bb70",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "code",
+      "file",
+      "icon",
+      "line",
+      "script",
+      "source"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
     "id": "tabler-file-zip",
     "file": "icons/tabler/file-zip.svg",
     "original_filename": "@iconify-json/tabler:file-zip.svg",
@@ -3505,6 +2786,63 @@
       "line",
       "pack",
       "zip"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-filter",
+    "file": "icons/tabler/filter.svg",
+    "original_filename": "@iconify-json/tabler:filter.svg",
+    "sha256": "15d056a25e465be6dd9dcc75305f08eb5dd47dc44d3202658a6bd505c8a315fd",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "clean",
+      "curate",
+      "filter",
+      "icon",
+      "line",
+      "rank"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-fingerprint",
+    "file": "icons/tabler/fingerprint.svg",
+    "original_filename": "@iconify-json/tabler:fingerprint.svg",
+    "sha256": "102d3c8148f4e907f50643773b69e1956e88c0e7c5a65de40a93f627e4fbdf6b",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "fingerprint",
+      "hash",
+      "icon",
+      "identity",
+      "line",
+      "security",
+      "sha256"
     ],
     "style": "line",
     "colors": [
@@ -3574,6 +2912,35 @@
     "drawable": true
   },
   {
+    "id": "tabler-folder-open",
+    "file": "icons/tabler/folder-open.svg",
+    "original_filename": "@iconify-json/tabler:folder-open.svg",
+    "sha256": "ebf3644f4e9f825e21c66b244293ad33a6852874481f1362df00094da9b373a0",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "browse",
+      "extract",
+      "files",
+      "folder",
+      "icon",
+      "line",
+      "open"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
     "id": "tabler-gauge",
     "file": "icons/tabler/gauge.svg",
     "original_filename": "@iconify-json/tabler:gauge.svg",
@@ -3632,6 +2999,65 @@
     "drawable": true
   },
   {
+    "id": "tabler-git-merge",
+    "file": "icons/tabler/git-merge.svg",
+    "original_filename": "@iconify-json/tabler:git-merge.svg",
+    "sha256": "518a8eac725171288f7c7dfb0bd92dcb331980527b3fda2a4293f480ae1cb3bf",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "branch",
+      "git",
+      "icon",
+      "line",
+      "merge",
+      "release"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-git-pull-request",
+    "file": "icons/tabler/git-pull-request.svg",
+    "original_filename": "@iconify-json/tabler:git-pull-request.svg",
+    "sha256": "a848234b13c72b1dfeefbd2a276af62bec49462977c5e89fdc7eeab22a012a75",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "code",
+      "git",
+      "github",
+      "icon",
+      "line",
+      "pr",
+      "pull",
+      "request",
+      "review"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
     "id": "tabler-hammer",
     "file": "icons/tabler/hammer.svg",
     "original_filename": "@iconify-json/tabler:hammer.svg",
@@ -3650,6 +3076,93 @@
       "icon",
       "line",
       "tools"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-hand-stop",
+    "file": "icons/tabler/hand-stop.svg",
+    "original_filename": "@iconify-json/tabler:hand-stop.svg",
+    "sha256": "320fc44c0db587ec413037cdc5de28ca6202f7b996afdb09105229d4149852c4",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "approval",
+      "block",
+      "captcha",
+      "hand",
+      "icon",
+      "line",
+      "stop"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-headphones",
+    "file": "icons/tabler/headphones.svg",
+    "original_filename": "@iconify-json/tabler:headphones.svg",
+    "sha256": "2c3b2765e00240f575f403ad731270448d8d8f416cabfbfdab919d257cf3383b",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "audio",
+      "headphones",
+      "icon",
+      "line",
+      "listen",
+      "sfx",
+      "sound"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-heart",
+    "file": "icons/tabler/heart.svg",
+    "original_filename": "@iconify-json/tabler:heart.svg",
+    "sha256": "039b8643a2f3090e59f69b367f65b03891fc99a5b71a165dc11cdd6e11e02c87",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "engagement",
+      "heart",
+      "icon",
+      "likes",
+      "line",
+      "love",
+      "viral"
     ],
     "style": "line",
     "colors": [
@@ -3690,6 +3203,35 @@
     "drawable": true
   },
   {
+    "id": "tabler-keyframe",
+    "file": "icons/tabler/keyframe.svg",
+    "original_filename": "@iconify-json/tabler:keyframe.svg",
+    "sha256": "bfc68c6aedc6682bfe562a98b1859418d8e7d515546c01f23e669f01b902b7e4",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "animation",
+      "frame",
+      "icon",
+      "keyframe",
+      "line",
+      "motion",
+      "remotion"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
     "id": "tabler-layers-intersect",
     "file": "icons/tabler/layers-intersect.svg",
     "original_filename": "@iconify-json/tabler:layers-intersect.svg",
@@ -3708,6 +3250,92 @@
       "layers",
       "line",
       "stack"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-layout",
+    "file": "icons/tabler/layout.svg",
+    "original_filename": "@iconify-json/tabler:layout.svg",
+    "sha256": "de9140909af281d47357547750a73fcff7b5be1de7180e2643382fd20576fa36",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "design",
+      "icon",
+      "layout",
+      "line",
+      "safe-zone",
+      "ui"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-link",
+    "file": "icons/tabler/link.svg",
+    "original_filename": "@iconify-json/tabler:link.svg",
+    "sha256": "5607e0e20a31059b78a79ecc71b6fc074e1b23ecb051069ab0953a461d9e80a7",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "icon",
+      "line",
+      "link",
+      "reel",
+      "social",
+      "url"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-list-check",
+    "file": "icons/tabler/list-check.svg",
+    "original_filename": "@iconify-json/tabler:list-check.svg",
+    "sha256": "26753a458a401227cd9bd3835a8fcf51e38a4546fc284748d0fb2dfb077b6585",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "check",
+      "checklist",
+      "done",
+      "icon",
+      "line",
+      "list",
+      "rules",
+      "spec"
     ],
     "style": "line",
     "colors": [
@@ -3767,6 +3395,36 @@
       "open",
       "open-source",
       "unlock"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-message-circle",
+    "file": "icons/tabler/message-circle.svg",
+    "original_filename": "@iconify-json/tabler:message-circle.svg",
+    "sha256": "6044a67ee0f07d6d325363fdcc31cbaf067b9cb67994c49663c2082976c59062",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "caption",
+      "chat",
+      "circle",
+      "comments",
+      "icon",
+      "line",
+      "message",
+      "social"
     ],
     "style": "line",
     "colors": [
@@ -3923,6 +3581,122 @@
     "drawable": true
   },
   {
+    "id": "tabler-palette",
+    "file": "icons/tabler/palette.svg",
+    "original_filename": "@iconify-json/tabler:palette.svg",
+    "sha256": "cf3505e136b8e2ba6dbbfe799ce7076280f2f43863dd0da56677c216b4bc3226",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "color",
+      "design",
+      "icon",
+      "line",
+      "palette",
+      "paper",
+      "theme"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-plug",
+    "file": "icons/tabler/plug.svg",
+    "original_filename": "@iconify-json/tabler:plug.svg",
+    "sha256": "0cbb22e2f5f3ac311ccb43337bd42a9ee0d4d643f9653ac287c5821641808797",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "icon",
+      "integration",
+      "line",
+      "mcp",
+      "plug",
+      "plugin",
+      "tool"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-puzzle",
+    "file": "icons/tabler/puzzle.svg",
+    "original_filename": "@iconify-json/tabler:puzzle.svg",
+    "sha256": "34d19c3904dfb9c731492c03c2589baaf07f9ec8bcf77272c7ea4d0ccb2ce006",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "build",
+      "component",
+      "icon",
+      "line",
+      "module",
+      "plugin",
+      "puzzle"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-radar",
+    "file": "icons/tabler/radar.svg",
+    "original_filename": "@iconify-json/tabler:radar.svg",
+    "sha256": "744d76d6dcb06146b7b1bf88a60a6b71f04d43f1fff7d9a97c594f4fdfa89270",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "discover",
+      "icon",
+      "line",
+      "radar",
+      "research",
+      "scan",
+      "trending"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
     "id": "tabler-receipt",
     "file": "icons/tabler/receipt.svg",
     "original_filename": "@iconify-json/tabler:receipt.svg",
@@ -4028,6 +3802,35 @@
       "line",
       "rocket",
       "speed"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-scale",
+    "file": "icons/tabler/scale.svg",
+    "original_filename": "@iconify-json/tabler:scale.svg",
+    "sha256": "a6137d571e42dd09a2e4afab22112604b64fff761c1314f92020793e7b38eeb8",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "balance",
+      "compare",
+      "icon",
+      "legal",
+      "license",
+      "line",
+      "scale"
     ],
     "style": "line",
     "colors": [
@@ -4212,6 +4015,36 @@
     "drawable": true
   },
   {
+    "id": "tabler-shield-off",
+    "file": "icons/tabler/shield-off.svg",
+    "original_filename": "@iconify-json/tabler:shield-off.svg",
+    "sha256": "d0624617bd77a8952e02d3d116213a6e856424781f08a765cc3a1f99bbd086e9",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "exposed",
+      "icon",
+      "line",
+      "off",
+      "risk",
+      "shield",
+      "unprotected",
+      "warning"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
     "id": "tabler-sparkles",
     "file": "icons/tabler/sparkles.svg",
     "original_filename": "@iconify-json/tabler:sparkles.svg",
@@ -4227,6 +4060,35 @@
       "feature",
       "free",
       "highlight",
+      "icon",
+      "line",
+      "magic",
+      "new",
+      "sparkles"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-sparkles-2",
+    "file": "icons/tabler/sparkles-2.svg",
+    "original_filename": "@iconify-json/tabler:sparkles-2.svg",
+    "sha256": "f9c7a8beb97eb1da1ed2055c839504e0cd55dc3049dc4974c2a7d21eefb36512",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "ai",
+      "effect",
       "icon",
       "line",
       "magic",
@@ -4260,6 +4122,63 @@
       "shouting",
       "social",
       "speakerphone",
+      "viral"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-stack-2",
+    "file": "icons/tabler/stack-2.svg",
+    "original_filename": "@iconify-json/tabler:stack-2.svg",
+    "sha256": "a62549ed74045ec4071b4b051b0e0b629dd7ed81b56d4073d7f3d5e388af48a9",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "architecture",
+      "icon",
+      "layers",
+      "line",
+      "scene",
+      "stack"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-stars",
+    "file": "icons/tabler/stars.svg",
+    "original_filename": "@iconify-json/tabler:stars.svg",
+    "sha256": "4d904d47902e8a30db5a7dad876f3d1a3906210b7a11d8d2629fee0f5cf86799",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "featured",
+      "highlight",
+      "icon",
+      "line",
+      "quality",
+      "stars",
       "viral"
     ],
     "style": "line",
@@ -4329,6 +4248,92 @@
     "drawable": true
   },
   {
+    "id": "tabler-tags",
+    "file": "icons/tabler/tags.svg",
+    "original_filename": "@iconify-json/tabler:tags.svg",
+    "sha256": "bd395600cf737ee2f77286b98a63b5a7d81ede1e6d45e450df7aeaebe31fd8fa",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "icon",
+      "keywords",
+      "line",
+      "metadata",
+      "paywall",
+      "tags"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-target",
+    "file": "icons/tabler/target.svg",
+    "original_filename": "@iconify-json/tabler:target.svg",
+    "sha256": "19c81897904bc17cc972efae32fe61cb997fb0e5af12a3a6b8a1dd5c2d594ceb",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "focus",
+      "goal",
+      "hook",
+      "icon",
+      "line",
+      "metric",
+      "target"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-terminal",
+    "file": "icons/tabler/terminal.svg",
+    "original_filename": "@iconify-json/tabler:terminal.svg",
+    "sha256": "8eea74b2d35d9e339d2986c3aa61ab0238df59588b7e21a40a882b407e1adc22",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "cli",
+      "command",
+      "icon",
+      "line",
+      "run",
+      "shell",
+      "terminal"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
     "id": "tabler-terminal-2",
     "file": "icons/tabler/terminal-2.svg",
     "original_filename": "@iconify-json/tabler:terminal-2.svg",
@@ -4347,6 +4352,36 @@
       "line",
       "shell",
       "terminal"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-thumb-up",
+    "file": "icons/tabler/thumb-up.svg",
+    "original_filename": "@iconify-json/tabler:thumb-up.svg",
+    "sha256": "af8262440378764fc57274e5a7b654fddf925aa798c209b3c63be03ce707315a",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "approval",
+      "approve",
+      "good",
+      "icon",
+      "like",
+      "line",
+      "thumb",
+      "up"
     ],
     "style": "line",
     "colors": [
@@ -4388,6 +4423,63 @@
     "drawable": true
   },
   {
+    "id": "tabler-tools",
+    "file": "icons/tabler/tools.svg",
+    "original_filename": "@iconify-json/tabler:tools.svg",
+    "sha256": "ea091726d3b964a65c72d479cd05a006121afadbb97dd27a450c3e6c1787250c",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "build",
+      "engine",
+      "icon",
+      "line",
+      "tools",
+      "utility"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-trash",
+    "file": "icons/tabler/trash.svg",
+    "original_filename": "@iconify-json/tabler:trash.svg",
+    "sha256": "d220bd0faa5e2f35eba2db603dcc659f30188659348ede2cdd83c0ba6bdc69ce",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "cleanup",
+      "delete",
+      "icon",
+      "line",
+      "remove",
+      "temp",
+      "trash"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
     "id": "tabler-trending-up",
     "file": "icons/tabler/trending-up.svg",
     "original_filename": "@iconify-json/tabler:trending-up.svg",
@@ -4406,6 +4498,35 @@
       "trending",
       "up",
       "viral"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-trophy",
+    "file": "icons/tabler/trophy.svg",
+    "original_filename": "@iconify-json/tabler:trophy.svg",
+    "sha256": "63ff697f5d40eb51334f66602a4fac99fa877526d5cfb32870035e03514abd27",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "best",
+      "icon",
+      "line",
+      "top",
+      "trophy",
+      "viral",
+      "win"
     ],
     "style": "line",
     "colors": [
@@ -4589,6 +4710,65 @@
     "drawable": true
   },
   {
+    "id": "tabler-wand",
+    "file": "icons/tabler/wand.svg",
+    "original_filename": "@iconify-json/tabler:wand.svg",
+    "sha256": "74b5dfe6f0d67d266e2e446fbe9de006c0e5d5efd655647074ef9633dc73e7cc",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "ai",
+      "automation",
+      "icon",
+      "line",
+      "magic",
+      "transform",
+      "wand"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-wave-sine",
+    "file": "icons/tabler/wave-sine.svg",
+    "original_filename": "@iconify-json/tabler:wave-sine.svg",
+    "sha256": "1e596b0fd7690fb00176cd354aeb1e8917914071afee52ddde9eaea7ea4397c3",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "audio",
+      "icon",
+      "line",
+      "sine",
+      "sound",
+      "voice",
+      "wave",
+      "waveform"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
     "id": "tabler-world",
     "file": "icons/tabler/world.svg",
     "original_filename": "@iconify-json/tabler:world.svg",
@@ -4607,6 +4787,36 @@
       "url",
       "web",
       "world"
+    ],
+    "style": "line",
+    "colors": [
+      "currentColor"
+    ],
+    "ink_color": "currentColor",
+    "accent_color": null,
+    "recolorable": true,
+    "drawable": true
+  },
+  {
+    "id": "tabler-zoom-in",
+    "file": "icons/tabler/zoom-in.svg",
+    "original_filename": "@iconify-json/tabler:zoom-in.svg",
+    "sha256": "f3e6a7eb5853d56a42cff2815e7d9d9047ec77608d06549b94b038c2f8790717",
+    "source": "Tabler Icons (@iconify-json/tabler)",
+    "family": "tabler",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "license_file": "licenses/tabler.txt",
+    "download_date": "2026-12-18",
+    "tags": [
+      "check",
+      "detail",
+      "icon",
+      "in",
+      "inspect",
+      "line",
+      "search",
+      "zoom"
     ],
     "style": "line",
     "colors": [

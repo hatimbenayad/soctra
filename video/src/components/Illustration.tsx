@@ -199,9 +199,15 @@ export const Illustration: React.FC<IllustrationProps> = ({
     );
   }
 
-  // Recolor if flagged recolorable
+  // Recolor if flagged recolorable (monochrome stroke sets use scene accent unless inside a dark-ink sticker)
   const coloredSvg = asset.recolorable
-    ? recolorSvg(asset.svg, asset.inkColor, asset.accentColor, palette.text, accent)
+    ? recolorSvg(
+        asset.svg,
+        asset.inkColor,
+        asset.accentColor,
+        !asset.accentColor && effAnim !== "sticker-slide" ? accent : palette.text,
+        accent
+      )
     : asset.svg;
   const scopedSvg = prefixSvgIds(coloredSvg, uidPrefix);
 
@@ -209,10 +215,11 @@ export const Illustration: React.FC<IllustrationProps> = ({
   if (effAnim === "draw-on") {
     const parsed = parseDrawableSvg(coloredSvg);
     if (parsed) {
+      const boxSize = Math.min(size, 250);
       const p = spring({ frame: relFrame, fps, config: { damping: 200 }, durationInFrames: 26 });
       const fillOpacity = interpolate(p, [0.7, 1], [0, 1], clamp);
       return (
-        <div style={{ width: size, height: size, maxWidth: "100%" }}>
+        <div style={{ width: boxSize, height: boxSize, maxWidth: "100%" }}>
           <svg viewBox={parsed.viewBox} width="100%" height="100%" style={{ overflow: "visible", display: "block" }}>
             {parsed.paths.map((pth, idx) => {
               const evolved = evolvePath(Math.min(1, p), pth.d);
@@ -240,7 +247,7 @@ export const Illustration: React.FC<IllustrationProps> = ({
   if (effAnim === "sticker-slide") {
     const slide = spring({ frame: relFrame, fps, config: { damping: 18, stiffness: 140 } });
     const tx = interpolate(slide, [0, 1], [-180, 0]);
-    const stickerW = Math.min(size, 520);
+    const stickerW = asset.drawable ? Math.min(size, 260) : Math.min(size, 520);
     return (
       <div
         style={{
@@ -251,13 +258,13 @@ export const Illustration: React.FC<IllustrationProps> = ({
           border: `3px solid ${palette.surfaceBorder}`,
           borderRadius: 18,
           boxShadow: palette.shadow,
-          padding: "20px 26px",
+          padding: asset.drawable ? "28px" : "20px 26px",
           transform: `translateX(${tx}px)`,
           opacity: Math.min(1, slide * 2.2),
         }}
       >
         <div
-          style={{ width: "100%", height: Math.round(stickerW * 0.62) }}
+          style={{ width: "100%", height: Math.round(stickerW * (asset.drawable ? 0.85 : 0.62)) }}
           dangerouslySetInnerHTML={{ __html: scopedSvg }}
         />
       </div>
@@ -269,11 +276,12 @@ export const Illustration: React.FC<IllustrationProps> = ({
     const pop = spring({ frame: relFrame, fps, config: { damping: 16, stiffness: 160 } });
     const bob = Math.sin(relFrame / 18) * 8;
     const tilt = Math.cos(relFrame / 24) * 2.2;
+    const boxSize = asset.drawable ? Math.min(size, 240) : size;
     return (
       <div
         style={{
-          width: size,
-          height: Math.round(size * 0.78),
+          width: boxSize,
+          height: Math.round(boxSize * (asset.drawable ? 1 : 0.78)),
           maxWidth: "100%",
           transform: `translateY(${bob}px) rotate(${tilt}deg) scale(${interpolate(pop, [0, 1], [0.55, 1])})`,
           opacity: Math.min(1, pop * 2),
@@ -286,11 +294,12 @@ export const Illustration: React.FC<IllustrationProps> = ({
   // 4. pop-in (default, spring overshoot)
   const pop = spring({ frame: relFrame, fps, config: { damping: 12, stiffness: 180, mass: 0.8 } });
   const scale = interpolate(pop, [0, 1], [0.45, 1]);
+  const boxSize = asset.drawable ? Math.min(size, 240) : size;
   return (
     <div
       style={{
-        width: size,
-        height: Math.round(size * 0.78),
+        width: boxSize,
+        height: Math.round(boxSize * (asset.drawable ? 1 : 0.78)),
         maxWidth: "100%",
         transform: `scale(${scale})`,
         opacity: Math.min(1, pop * 2.2),

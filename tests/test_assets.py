@@ -119,10 +119,11 @@ def test_svgo_cleaner_strips_scripts_external_links_converts_shapes_and_rejects_
 
 def test_real_asset_library_integrity_and_config() -> None:
     cfg = load_config()
-    assert cfg.assets.default_family == "open-doodles"
+    assert cfg.assets.default_family == "tabler"
 
     entries = load_library(cfg.assets.library_dir, verify_hashes=True)
-    assert len(entries) >= 150
+    assert len(entries) >= 140
+    assert all(e.family != "open-doodles" for e in entries)
     assert (cfg.assets.library_dir / "contact-sheet.html").is_file()
     for e in entries:
         assert (cfg.assets.library_dir / e.file).stat().st_size <= 204800
@@ -133,16 +134,17 @@ def test_resolve_scene_illustrations_enforces_single_family(tmp_path: Path) -> N
     from soctra.video import SceneSpec
 
     scenes_ok = [
-        SceneSpec(type="kinetic_text", title="Hook", start=0.0, end=2.0, illustration_id="open-doodles-unboxing"),
+        SceneSpec(type="kinetic_text", title="Hook", start=0.0, end=2.0, illustration_id="tabler-lock"),
         SceneSpec(type="big_number", title="Num", start=2.0, end=4.0, illustration_id="lucide:rocket"),
     ]
-    resolved = resolve_scene_illustrations(scenes_ok, active_family="open-doodles")
-    assert "open-doodles-unboxing" in resolved
-    assert resolved["open-doodles-unboxing"]["recolorable"] is True
+    resolved = resolve_scene_illustrations(scenes_ok, active_family="tabler")
+    assert "tabler-lock" in resolved
+    assert resolved["tabler-lock"]["recolorable"] is True
+    assert resolved["tabler-lock"]["drawable"] is True
     assert resolved["lucide:rocket"]["family"] == "lucide"
 
     scenes_bad = [
-        SceneSpec(type="kinetic_text", title="Mix", start=0.0, end=2.0, illustration_id="tabler-lock"),
+        SceneSpec(type="kinetic_text", title="Mix", start=0.0, end=2.0, illustration_id="phosphor-robot"),
     ]
     with pytest.raises(SoctraError, match="Style consistency error"):
-        resolve_scene_illustrations(scenes_bad, active_family="open-doodles")
+        resolve_scene_illustrations(scenes_bad, active_family="tabler")

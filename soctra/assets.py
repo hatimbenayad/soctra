@@ -384,7 +384,7 @@ def resolve_scene_illustrations(
     scenes: list[Any],
     *,
     library_dir: Path | str | None = None,
-    active_family: str = "open-doodles",
+    active_family: str = "tabler",
     allow_mixed_families: bool = False,
 ) -> dict[str, dict[str, Any]]:
     """Validate single-family consistency and load SVG payloads for scenes with illustration_id."""

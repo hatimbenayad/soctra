@@ -12,16 +12,9 @@ Provide a curated (~150+ starting assets), 100% local, license-verified visual a
   - Record `source`, `license`, `license_url`, `download_date`, `original_filename`, and `sha256` for every asset in `assets/library/index.json` and `ASSETS.md`.
 
 ## Sources & Gate Rules
-1. **Hand-drawn & Characters (Paper & Ink priority)**:
-   - Open Doodles (`CC0-1.0`), Highlights (`CC0-1.0`), Illlustrations.co (`CC0-1.0`).
-   - Open Peeps SVGs: requires a free account (login wall) — STOP and notify user so they can download by hand and drop into a local import folder if wanted.
-   - Humaaans: skipped for now.
-2. **Scene Illustrations**:
-   - unDraw (`unDraw` license — read its official license page directly; never mislabel as CC0).
-3. **Curated Clipart**:
-   - Openclipart / FreeSVG.org (`CC0-1.0`), selectively curated only; skip real-person caricatures/portraits, logos, brands, and copyrighted characters.
-4. **Offline Icon Sets**:
-   - `@iconify-json/ph` (Phosphor) and/or `@iconify-json/tabler` (Tabler) via npm after reading each package's `LICENSE` file. Never call the live web API at render time. `lucide-react` stays as fallback.
+1. **Curated Offline Icon & Object Sets**:
+   - `@iconify-json/tabler` (Tabler, `MIT`, stroked `drawable: true`) and `@iconify-json/ph` (Phosphor, `MIT`) via npm after reading each package's `LICENSE` file. Never call the live web API at render time. `lucide-react` stays as fallback.
+   - *(Open Doodles removed per user preference; Humaaans skipped; Open Peeps SVGs gated by Pixels Market login wall — drop manually in `assets/inbox/open-peeps/` if wanted later; unDraw skipped per anti-scraping license.)*
 - **Download Rules**: Official download packs, GitHub release archives, official download buttons, and npm packages only. No scraping loops, no hotlinking at render time. Stop immediately on CAPTCHA, login wall, or block. Target ~150 strong assets to start (do not pad to 600).
 
 ## Directory Layout & Manifest
@@ -81,7 +74,7 @@ Each entry in `assets/library/index.json`:
   - Enforces **family isolation**: when `family` is set, search ONLY within `family` (never falls back to another illustration family).
   - If zero assets match, returns a Lucide/icon fallback match (`is_fallback=True`) and appends the unmatched keyword(s) with timestamp to `assets/library/missing_keywords.log`.
 - `load_soctra_config` `[assets]` table in `soctra.toml`:
-  - `default_family = "open-doodles"` (Paper default), `missing_log = "assets/library/missing_keywords.log"`.
+  - `default_family = "tabler"`, `missing_log = "assets/library/missing_keywords.log"`.
 
 ## Tests (`tests/test_assets.py`)
 1. License & manifest validation: requires `license_url`, license proof text file, `sha256`, `original_filename`, and rejects disallowed licenses (`CC-BY-4.0`, `NC`).

@@ -150,6 +150,62 @@ CURATED_TABLER_ICONS: list[tuple[str, list[str]]] = [
     ("download", ["download", "fetch", "local", "save"]),
     ("upload", ["publish", "upload", "deploy", "share"]),
     ("world", ["web", "browser", "link", "url"]),
+    # Additional curated stroked tech, reaction, and object icons
+    ("api", ["api", "endpoint", "backend", "server", "http"]),
+    ("app-window", ["app", "desktop", "window", "ui", "software"]),
+    ("archive", ["archive", "nup", "pack", "extract", "storage"]),
+    ("arrows-shuffle", ["rotate", "random", "mix", "shuffle", "pipeline"]),
+    ("award", ["winner", "best", "top", "trophy", "reward"]),
+    ("binary-tree", ["tree", "structure", "nodes", "pipeline", "files"]),
+    ("box", ["container", "package", "box", "unboxing"]),
+    ("brand-rust", ["rust", "native", "fast", "compiler"]),
+    ("browser", ["browser", "chrome", "web", "page"]),
+    ("cash", ["money", "cash", "revenue", "paid"]),
+    ("certificate", ["license", "mit", "cc0", "verified"]),
+    ("chart-pie", ["chart", "analytics", "share", "stats"]),
+    ("checklist", ["tasks", "spec", "steps", "verify"]),
+    ("cloud-lock", ["privacy", "cloud", "security", "lock"]),
+    ("command", ["command", "shortcut", "cli", "terminal"]),
+    ("compass", ["explore", "research", "search", "discover"]),
+    ("copy", ["duplicate", "clone", "copy", "repo"]),
+    ("device-desktop", ["desktop", "local", "computer", "app"]),
+    ("device-mobile", ["mobile", "phone", "tiktok", "vertical"]),
+    ("discount", ["price", "cost", "discount", "free"]),
+    ("ear", ["listen", "audio", "voice", "whisper"]),
+    ("edit", ["script", "write", "edit", "author"]),
+    ("file-code", ["source", "code", "script", "file"]),
+    ("filter", ["filter", "curate", "rank", "clean"]),
+    ("fingerprint", ["security", "identity", "hash", "sha256"]),
+    ("folder-open", ["folder", "extract", "browse", "files"]),
+    ("git-merge", ["merge", "git", "release", "branch"]),
+    ("git-pull-request", ["pr", "github", "review", "code"]),
+    ("hand-stop", ["stop", "block", "captcha", "approval"]),
+    ("headphones", ["audio", "sfx", "listen", "sound"]),
+    ("heart", ["likes", "engagement", "viral", "love"]),
+    ("keyframe", ["animation", "motion", "remotion", "frame"]),
+    ("layout", ["layout", "ui", "design", "safe-zone"]),
+    ("link", ["url", "link", "reel", "social"]),
+    ("list-check", ["checklist", "spec", "rules", "done"]),
+    ("message-circle", ["comments", "caption", "chat", "social"]),
+    ("palette", ["theme", "paper", "color", "design"]),
+    ("plug", ["plugin", "mcp", "integration", "tool"]),
+    ("puzzle", ["module", "component", "plugin", "build"]),
+    ("radar", ["scan", "research", "trending", "discover"]),
+    ("scale", ["license", "legal", "compare", "balance"]),
+    ("shield-off", ["warning", "unprotected", "risk", "exposed"]),
+    ("sparkles-2", ["ai", "magic", "effect", "new"]),
+    ("stack-2", ["layers", "stack", "scene", "architecture"]),
+    ("stars", ["viral", "highlight", "featured", "quality"]),
+    ("tags", ["tags", "keywords", "metadata", "paywall"]),
+    ("target", ["goal", "focus", "metric", "hook"]),
+    ("terminal", ["cli", "shell", "command", "run"]),
+    ("thumb-up", ["approve", "approval", "like", "good"]),
+    ("tools", ["tools", "utility", "build", "engine"]),
+    ("trash", ["cleanup", "delete", "remove", "temp"]),
+    ("trophy", ["win", "top", "viral", "best"]),
+    ("wand", ["magic", "automation", "transform", "ai"]),
+    ("wave-sine", ["audio", "waveform", "sound", "voice"]),
+    ("zoom-in", ["inspect", "search", "detail", "check"]),
 ]
 
 # Curated Phosphor icons (~35 icons, MIT)
@@ -189,6 +245,22 @@ CURATED_PHOSPHOR_ICONS: list[tuple[str, list[str]]] = [
     ("browsers", ["browser", "web", "ui"]),
     ("globe", ["web", "link", "url", "world"]),
     ("check-circle", ["done", "verify", "pass"]),
+    ("archive", ["archive", "nup", "pack", "extract"]),
+    ("arrows-clockwise", ["sync", "refresh", "loop", "update"]),
+    ("currency-circle-dollar", ["money", "cost", "pricing", "paid"]),
+    ("desktop", ["desktop", "local", "computer", "app"]),
+    ("device-mobile", ["mobile", "phone", "tiktok", "vertical"]),
+    ("fingerprint", ["security", "hash", "verify", "auth"]),
+    ("folder-open", ["folder", "browse", "extract", "files"]),
+    ("gear", ["settings", "config", "tools", "engine"]),
+    ("hand-palm", ["stop", "approval", "human", "block"]),
+    ("heart", ["likes", "viral", "engagement", "community"]),
+    ("palette", ["theme", "color", "paper", "design"]),
+    ("plug", ["plugin", "mcp", "tool", "connect"]),
+    ("sliders", ["controls", "mix", "audio", "tune"]),
+    ("trend-up", ["growth", "viral", "trending", "chart"]),
+    ("user-focus", ["creator", "human", "people", "target"]),
+    ("waveform", ["audio", "sfx", "voice", "sound"]),
 ]
 
 
@@ -331,12 +403,12 @@ def extract_iconify_svgs(
 
 
 def build_initial_library(
-    open_doodles_zip: Path,
+    open_doodles_zip: Path | None = None,
     library_dir: Path = Path("assets/library"),
     video_dir: Path | None = None,
     download_date: str | None = None,
 ) -> list[dict[str, Any]]:
-    """Curate, clean, inspect, and index ~150+ initial verified assets into assets/library/."""
+    """Curate, clean, inspect, and index ~150+ verified MIT vector assets into assets/library/."""
     vdir = video_dir or DEFAULT_VIDEO_DIR
     today = download_date or date.today().isoformat()
     library_dir.mkdir(parents=True, exist_ok=True)
@@ -344,85 +416,11 @@ def build_initial_library(
         (library_dir / sub).mkdir(parents=True, exist_ok=True)
 
     # Verify license proofs exist
-    for lf in ("open-doodles.txt", "tabler.txt", "phosphor.txt"):
+    for lf in ("tabler.txt", "phosphor.txt"):
         if not (library_dir / "licenses" / lf).is_file():
             raise SoctraError(f"Missing required license proof file: {library_dir / 'licenses' / lf}")
 
     manifest: list[dict[str, Any]] = []
-
-    # 1. Open Doodles from official Dropbox zip
-    od_jobs: list[dict[str, Any]] = []
-    od_meta: dict[str, dict[str, Any]] = {}
-    with zipfile.ZipFile(open_doodles_zip) as zf:
-        for info in zf.infolist():
-            fn = info.filename
-            if not fn.lower().endswith(".svg"):
-                continue
-            slug = Path(fn).stem.lower().replace(" ", "-")
-            if fn.startswith("Illustrations/"):
-                sub = "people"
-                if slug in {"doggie", "dog-jump", "plant", "ice-cream"}:
-                    sub = "objects"
-                extra = OPEN_DOODLES_ENRICHED_TAGS.get(slug, [sub, slug])
-            elif fn.startswith("Compositions/"):
-                sub = "scenes"
-                extra = COMPOSITION_ENRICHED_TAGS.get(slug, ["scene", slug])
-            elif fn in {
-                "Website Example/Assets/hero-coffee.svg",
-                "Website Example/Assets/feature-moons.svg",
-                "Website Example/Space Doodles/Assets/doggie.svg",
-                "Website Example/Space Doodles/Assets/jumping.svg",
-            }:
-                sub = "objects"
-                if "space doodles" in fn.lower():
-                    slug = f"space-{slug}"
-                extra = sorted(set(["space", "object", "doodle"] + OPEN_DOODLES_ENRICHED_TAGS.get(Path(fn).stem.lower(), [])))
-            else:
-                continue
-
-            aid = f"open-doodles-{slug}"
-            if aid in od_meta:
-                continue
-            rel = f"{sub}/{aid}.svg"
-            raw_svg = zf.read(fn).decode("utf-8", errors="replace")
-            od_jobs.append({"id": aid, "rawSvg": raw_svg, "outputPath": str((library_dir / rel).resolve())})
-            od_meta[aid] = {
-                "id": aid,
-                "file": rel,
-                "original_filename": fn,
-                "source": "Open Doodles",
-                "family": "open-doodles",
-                "license": "CC0-1.0",
-                "license_url": "https://www.opendoodles.com/about",
-                "license_file": "licenses/open-doodles.txt",
-                "download_date": today,
-                "tags": sorted(set(auto_tags_from_filename(fn) + extra)),
-                "style": "doodle",
-            }
-
-    od_results = run_svgo_batch(od_jobs, video_dir=vdir)
-    for res in od_results:
-        aid = res["id"]
-        if not res.get("ok"):
-            print(f"[skip] {aid}: {res.get('error')}")
-            continue
-        meta = od_meta[aid]
-        out_path = library_dir / meta["file"]
-        svg_text = out_path.read_text(encoding="utf-8")
-        info = inspect_svg_colors_and_drawability(svg_text)
-        sha = hashlib.sha256(out_path.read_bytes()).hexdigest()
-        meta.update(
-            {
-                "sha256": sha,
-                "colors": info["colors"],
-                "ink_color": info["ink_color"],
-                "accent_color": info["accent_color"],
-                # Verified across Open Doodles CC0 monochrome/2-tone ink+accent SVG structure
-                "recolorable": bool(info["ink_color"] is not None),
-                "drawable": info["drawable"],
-            }
-        )
-        manifest.append(meta)
 
     # 2. Tabler Icons (MIT, offline npm @iconify-json/tabler)
     tb_json = vdir / "node_modules" / "@iconify-json" / "tabler" / "icons.json"

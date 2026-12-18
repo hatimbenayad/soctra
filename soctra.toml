@@ -54,5 +54,5 @@ bgm_duck_db = -6.0
 
 [assets]
 library_dir = "assets/library"
-default_family = "open-doodles"
+default_family = "tabler"
 missing_log = "assets/library/missing_keywords.log"
