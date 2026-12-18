@@ -67,6 +67,12 @@ class SceneSpec:
     after: list[str] = field(default_factory=list)
     tiles: list[dict[str, str]] = field(default_factory=list)
     quote_author: str | None = None
+    layout: str | None = None
+    mockup: str | None = None
+    screenshot: str | None = None
+    sublabel: str | None = None
+    compare_left: list[str] = field(default_factory=list)
+    compare_right: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
@@ -115,6 +121,18 @@ class SceneSpec:
             payload["tiles"] = self.tiles
         if self.quote_author is not None:
             payload["quoteAuthor"] = self.quote_author
+        if self.layout is not None:
+            payload["layout"] = self.layout
+        if self.mockup is not None:
+            payload["mockup"] = self.mockup
+        if self.screenshot is not None:
+            payload["screenshot"] = self.screenshot
+        if self.sublabel is not None:
+            payload["sublabel"] = self.sublabel
+        if self.compare_left:
+            payload["compareLeft"] = self.compare_left
+        if self.compare_right:
+            payload["compareRight"] = self.compare_right
         return payload
 
 
@@ -157,8 +175,10 @@ def render_video(
     for idx, scene in enumerate(scenes):
         _validate_scene(idx, scene)
 
-    if theme_mode not in {"swiss", "paper", "ember", "dark", "light"}:
-        raise SoctraError(f"Unsupported theme_mode '{theme_mode}'. Must be 'swiss', 'paper', or 'ember'.")
+    if theme_mode not in {"swiss", "paper", "ember", "style2", "dark", "light"}:
+        raise SoctraError(
+            f"Unsupported theme_mode '{theme_mode}'. Must be 'paper', 'swiss', 'ember', or 'style2'."
+        )
 
     audio_src = Path(voice_result.audio_path)
     timing_src = Path(voice_result.timing_json_path)

@@ -48,6 +48,13 @@ export interface SceneSpec {
   end: number;
   ghost?: string;
   invert?: boolean;
+  layout?: "centered" | "asymmetric" | "mockup" | "compare";
+  mockup?: "browser" | "phone" | "screenshot";
+  screenshot?: string;
+  sublabel?: string;
+  compareLeft?: string[];
+  compareRight?: string[];
+  revealWord?: string;
   icon?: string;
   body?: string[];
   code?: string;

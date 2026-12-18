@@ -21,7 +21,13 @@ class MotionRuleError(SoctraError):
 
 
 def _scene_has_visual(scene: SceneSpec) -> bool:
-    if getattr(scene, "icon", None):
+    if (
+        getattr(scene, "icon", None)
+        or getattr(scene, "layout", None)
+        or getattr(scene, "mockup", None)
+        or getattr(scene, "screenshot", None)
+        or getattr(scene, "compare_left", None)
+    ):
         return True
     if scene.type in {"diagram", "chart", "icon_grid", "code", "terminal", "split", "table", "big_number", "stat"}:
         return bool(
@@ -62,8 +68,8 @@ def _scene_beats(scene: SceneSpec) -> list[tuple[float, str]]:
             beats.append((scene.start + 0.2 + j * (dur * 0.45 / count), "number_count"))
         for j in range(len(scene.body)):
             beats.append((scene.start + dur * (0.55 + (j * 0.32) / max(1, len(scene.body))), "element_appear"))
-        if not scene.body:
-            beats.append((scene.start + dur * 0.72, "element_appear"))
+        if dur > 2.0:
+            beats.append((scene.start + dur * 0.76, "element_appear"))
     elif scene.type == "diagram":
         n = max(1, len(scene.steps))
         for i in range(n):
@@ -88,7 +94,16 @@ def _scene_beats(scene: SceneSpec) -> list[tuple[float, str]]:
             kind = "number_count" if scene.type == "chart" else "element_appear"
             beats.append((scene.start + 0.28 + i * (dur * 0.62 / n), kind))
     elif scene.type in {"split", "quote"}:
+        beats.append((scene.start + 0.25, "element_appear"))
+        if scene.type == "split":
+            beats.append((scene.start + dur * 0.28, "element_appear"))
         beats.append((scene.start + dur * 0.45, "reveal"))
+        items = getattr(scene, "compare_right", None) or scene.after or scene.body
+        for j in range(len(items)):
+            beats.append((scene.start + dur * (0.55 + (j * 0.3) / max(1, len(items))), "element_appear"))
+
+    if getattr(scene, "layout", None) and dur > 1.8:
+        beats.append((scene.start + dur * 0.74, "element_appear"))
 
     # Add synthetic camera/highlight midpoint beat if a short scene is otherwise sparse
     if not beats and dur > 1.5:
@@ -109,14 +124,15 @@ def validate_motion_rules(scenes: list[SceneSpec], total_duration: float) -> lis
         )
 
     events: list[SoundEvent] = []
-    prev_type: str | None = None
+    prev_key: str | None = None
 
     for idx, scene in enumerate(scenes):
-        if prev_type is not None and scene.type == prev_type:
+        scene_key = f"{scene.type}:{getattr(scene, 'layout', None) or ''}"
+        if prev_key is not None and scene_key == prev_key:
             raise MotionRuleError(
-                f"Rule 8 (Scene variety): Scene {idx + 1} uses '{scene.type}' right after another '{prev_type}'."
+                f"Rule 8 (Scene variety): Scene {idx + 1} uses '{scene.type}' right after another '{scene.type}'."
             )
-        prev_type = scene.type
+        prev_key = scene_key
 
         if not _scene_has_visual(scene):
             raise MotionRuleError(

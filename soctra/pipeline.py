@@ -39,6 +39,12 @@ class ScriptScene:
     after: list[str] = field(default_factory=list)
     tiles: list[dict[str, str]] = field(default_factory=list)
     quote_author: str | None = None
+    layout: str | None = None
+    mockup: str | None = None
+    screenshot: str | None = None
+    sublabel: str | None = None
+    compare_left: list[str] = field(default_factory=list)
+    compare_right: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -138,6 +144,12 @@ def build_video_from_script(
                 after=scene.after,
                 tiles=scene.tiles,
                 quote_author=scene.quote_author,
+                layout=scene.layout,
+                mockup=scene.mockup,
+                screenshot=scene.screenshot,
+                sublabel=scene.sublabel,
+                compare_left=scene.compare_left,
+                compare_right=scene.compare_right,
             )
         )
 

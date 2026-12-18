@@ -88,3 +88,7 @@ This log records key technical choices made during the design and construction o
 ### D-019: PAPER Selected as Default Editorial Theme
 - **Choice**: Lock `PAPER` (`#F2EDE4` warm paper, `#14110F` ink, `#E8452C` vermilion accent, `#2B3A67` secondary, `#FFD84D` highlighter, `Bricolage Grotesque` + `JetBrains Mono`) as the default `theme_mode` in `soctra/video.py` and `soctra/pipeline.py`, while keeping `SWISS` and `EMBER` available.
 - **Why**: User reviewed all 9 rendered preview stills (`SWISS`, `PAPER`, `EMBER` × `hook`, `bignum`, `diagram`) and selected `PAPER`.
+
+### D-024: Style 2 — Swiss Editorial Motion-Design System (`feat/style2-editorial`)
+- **Choice**: Keep Style 1 (`paper`, `swiss`, `ember`) completely intact and implement **Style 2** (`theme_mode="style2"`) inside an isolated `video/src/styles/style2/` module suite (`theme.ts`, `animations.ts`, `transitions.tsx`, `graphics.tsx`, `typography.tsx`, `media.tsx`, `scenes.tsx`, `Style2Video.tsx`) using `Space Grotesk`, `Inter`, `IBM Plex Mono`, mixed-weight headlines, coral starbursts, floating browser/smartphone mockups, and 6 distinct art-directed compositions.
+- **Why**: Preserves approved Style 1 while delivering a distinct ultra-clean Swiss minimalist editorial alternative driven by negative space, mixed typography weights, subtle architectural grids, and product mockups.

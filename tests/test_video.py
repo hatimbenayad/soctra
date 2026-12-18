@@ -99,7 +99,12 @@ def test_render_video_invokes_remotion_and_cleans_staged_files(
     assert not list(video_dir.glob("staged_props_*.json"))
 
 
-def _render_with_capture(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, scenes: list[SceneSpec]) -> dict:
+def _render_with_capture(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    scenes: list[SceneSpec],
+    theme_mode: str = "paper",
+) -> dict:
     monkeypatch.setattr("shutil.which", lambda name: f"/usr/bin/{name}")
     vr = _fake_voice_result(tmp_path)
     video_dir = tmp_path / "video"
@@ -116,7 +121,7 @@ def _render_with_capture(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, scenes
 
     monkeypatch.setattr("subprocess.run", fake_run)
     cfg = SoctraConfig(audio=AudioConfig(sfx_enabled=False))
-    render_video(scenes, vr, out_mp4, video_dir=video_dir, config=cfg, enforce_motion_rules=False)
+    render_video(scenes, vr, out_mp4, theme_mode=theme_mode, video_dir=video_dir, config=cfg, enforce_motion_rules=False)
     return captured
 
 
@@ -173,3 +178,34 @@ def test_unknown_scene_type_raises(tmp_path: Path) -> None:
     scenes = [SceneSpec(type="hologram", title="Nope", start=0.0, end=3.0)]
     with pytest.raises(SoctraError, match="Unsupported scene type"):
         render_video(scenes, vr, tmp_path / "out.mp4")
+
+
+def test_style2_theme_and_layouts_serialize_into_props(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    scenes = [
+        SceneSpec(
+            type="kinetic_text",
+            title="Zero **Paid APIs** Locally",
+            start=0.0,
+            end=1.5,
+            layout="centered",
+            mockup="browser",
+            sublabel="local://soctra",
+            body=["Built in Python"],
+        ),
+        SceneSpec(
+            type="split",
+            title="Cloud vs **Local**",
+            start=1.5,
+            end=3.0,
+            compare_left=["Rate limits"],
+            compare_right=["Zero fees"],
+        ),
+    ]
+    captured = _render_with_capture(tmp_path, monkeypatch, scenes, theme_mode="style2")
+    assert captured["props"]["themeMode"] == "style2"
+    sent = captured["props"]["scenes"]
+    assert sent[0]["layout"] == "centered"
+    assert sent[0]["mockup"] == "browser"
+    assert sent[0]["sublabel"] == "local://soctra"
+    assert sent[1]["compareLeft"] == ["Rate limits"]
+    assert sent[1]["compareRight"] == ["Zero fees"]
