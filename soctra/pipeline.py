@@ -39,6 +39,10 @@ class ScriptScene:
     after: list[str] = field(default_factory=list)
     tiles: list[dict[str, str]] = field(default_factory=list)
     quote_author: str | None = None
+    ghost: str | None = None
+    invert: bool = False
+    illustration_id: str | None = None
+    illustration_animation: str | None = None
 
 
 @dataclass
@@ -90,6 +94,8 @@ def build_video_from_script(
     config: SoctraConfig | None = None,
     on_progress: PipelineCallback | None = None,
     verify_motion: bool = True,
+    illustration_family: str | None = None,
+    allow_mixed_families: bool = False,
 ) -> PipelineResult:
     """Run voice -> scene timing -> Remotion render + SFX -> 0.5s motion check, pausing for approval."""
     if not scenes:
@@ -138,6 +144,10 @@ def build_video_from_script(
                 after=scene.after,
                 tiles=scene.tiles,
                 quote_author=scene.quote_author,
+                ghost=scene.ghost,
+                invert=scene.invert,
+                illustration_id=scene.illustration_id,
+                illustration_animation=scene.illustration_animation,
             )
         )
 
@@ -150,6 +160,8 @@ def build_video_from_script(
         theme_mode=theme_mode,
         config=cfg,
         enforce_motion_rules=verify_motion,
+        illustration_family=illustration_family,
+        allow_mixed_families=allow_mixed_families,
     )
 
     _emit(on_progress, "extracting_frames", 0.85, "Extracting 0.5s check frames and verifying motion")

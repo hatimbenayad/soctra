@@ -4,13 +4,18 @@ import { Code2, Cpu, Globe, Layers, Mic, ShieldCheck, Video, Zap, type LucideIco
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { activeIndex } from "../anim";
 import { THEME, type Palette } from "../theme";
+import type { IllustrationAnimation, ResolvedAssetPayload } from "../types";
 import { MaskLine, MonoLabel } from "./EditorialPrimitives";
+import { Illustration } from "./Illustration";
 
 interface DiagramCardProps {
   title: string;
   steps?: string[];
   stepIcons?: string[];
   icon?: string;
+  illustrationId?: string;
+  illustrationAnimation?: IllustrationAnimation;
+  illustrationAsset?: ResolvedAssetPayload;
   palette: Palette;
   accentColor?: string;
 }
@@ -60,6 +65,9 @@ export const DiagramCard: React.FC<DiagramCardProps> = ({
   steps = [],
   stepIcons = [],
   icon = "layers",
+  illustrationId,
+  illustrationAnimation = "pop-in",
+  illustrationAsset,
   palette,
   accentColor,
 }) => {
@@ -75,6 +83,7 @@ export const DiagramCard: React.FC<DiagramCardProps> = ({
   return (
     <div
       style={{
+        position: "relative",
         width: "100%",
         height: "100%",
         display: "flex",
@@ -165,6 +174,20 @@ export const DiagramCard: React.FC<DiagramCardProps> = ({
           );
         })}
       </div>
+
+      {illustrationId && illustrationAsset ? (
+        <div style={{ position: "absolute", right: 0, bottom: 16 }}>
+          <Illustration
+            id={illustrationId}
+            animation={illustrationAnimation}
+            asset={illustrationAsset}
+            palette={palette}
+            accentColor={accent}
+            size={240}
+            delay={12}
+          />
+        </div>
+      ) : null}
     </div>
   );
 };

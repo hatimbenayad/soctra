@@ -378,3 +378,57 @@ def recolor_svg_text(
         for v in _hex_variants(accent_source):
             out = re.compile(re.escape(v) + r"(?![0-9a-fA-F])", re.IGNORECASE).sub(accent_target, out)
     return out
+
+
+def resolve_scene_illustrations(
+    scenes: list[Any],
+    *,
+    library_dir: Path | str | None = None,
+    active_family: str = "open-doodles",
+    allow_mixed_families: bool = False,
+) -> dict[str, dict[str, Any]]:
+    """Validate single-family consistency and load SVG payloads for scenes with illustration_id."""
+    lib_root = Path(library_dir) if library_dir is not None else DEFAULT_LIBRARY_DIR
+    requested_ids = [getattr(s, "illustration_id", None) for s in scenes if getattr(s, "illustration_id", None)]
+    if not requested_ids:
+        return {}
+
+    entries = load_library(lib_root)
+    by_id = {e.id: e for e in entries}
+    resolved: dict[str, dict[str, Any]] = {}
+
+    for aid in requested_ids:
+        if aid in resolved:
+            continue
+        if aid.startswith("lucide:"):
+            icon_name = aid.split(":", 1)[1] or "sparkles"
+            resolved[aid] = {
+                "id": aid,
+                "family": "lucide",
+                "recolorable": False,
+                "drawable": False,
+                "lucideIcon": icon_name,
+            }
+            continue
+
+        entry = by_id.get(aid)
+        if entry is None:
+            raise SoctraError(f"Requested illustration_id '{aid}' does not exist in {lib_root / 'index.json'}.")
+        if not allow_mixed_families and entry.family != active_family:
+            raise SoctraError(
+                f"Style consistency error: illustration '{aid}' uses family '{entry.family}', "
+                f"expected '{active_family}' (fall back to a 'lucide:*' icon instead of mixing families)."
+            )
+
+        svg_path = lib_root / entry.file
+        resolved[aid] = {
+            "id": entry.id,
+            "svg": svg_path.read_text(encoding="utf-8"),
+            "family": entry.family,
+            "inkColor": entry.ink_color,
+            "accentColor": entry.accent_color,
+            "recolorable": entry.recolorable,
+            "drawable": entry.drawable,
+        }
+
+    return resolved

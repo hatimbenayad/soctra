@@ -41,6 +41,19 @@ export interface TileItem {
   label: string;
 }
 
+export type IllustrationAnimation = "draw-on" | "pop-in" | "idle" | "sticker-slide";
+
+export interface ResolvedAssetPayload {
+  id: string;
+  svg?: string;
+  family: string;
+  inkColor?: string | null;
+  accentColor?: string | null;
+  recolorable: boolean;
+  drawable: boolean;
+  lucideIcon?: string | null;
+}
+
 export interface SceneSpec {
   type: SceneType;
   title: string;
@@ -48,6 +61,8 @@ export interface SceneSpec {
   end: number;
   ghost?: string;
   invert?: boolean;
+  illustrationId?: string;
+  illustrationAnimation?: IllustrationAnimation;
   icon?: string;
   body?: string[];
   code?: string;
@@ -77,4 +92,5 @@ export type ExplainerProps = {
   themeMode: ThemeMode;
   scenes: SceneSpec[];
   words: WordTiming[];
+  resolvedAssets?: Record<string, ResolvedAssetPayload>;
 };

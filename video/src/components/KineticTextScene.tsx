@@ -1,13 +1,18 @@
 import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { THEME, type Palette } from "../theme";
+import type { IllustrationAnimation, ResolvedAssetPayload } from "../types";
 import { EditorialGlyph, Highlight, MaskLine, MonoLabel } from "./EditorialPrimitives";
+import { Illustration } from "./Illustration";
 
 interface KineticTextSceneProps {
   title: string;
   badge?: string;
   icon?: string;
   body?: string[];
+  illustrationId?: string;
+  illustrationAnimation?: IllustrationAnimation;
+  illustrationAsset?: ResolvedAssetPayload;
   palette: Palette;
   accentColor?: string;
 }
@@ -33,6 +38,9 @@ export const KineticTextScene: React.FC<KineticTextSceneProps> = ({
   badge,
   icon = "lock",
   body = [],
+  illustrationId,
+  illustrationAnimation = "pop-in",
+  illustrationAsset,
   palette,
   accentColor,
 }) => {
@@ -98,9 +106,21 @@ export const KineticTextScene: React.FC<KineticTextSceneProps> = ({
         </div>
       </div>
 
-      {/* Middle: Self-drawing SVG glyph directly on the background (no card) */}
-      <div style={{ paddingLeft: 6 }}>
-        <EditorialGlyph name={icon} palette={palette} accentColor={accent} delay={14} size={156} />
+      {/* Middle: Library illustration when resolved, otherwise self-drawing SVG glyph */}
+      <div style={{ width: "100%", display: "flex", justifyContent: "flex-start", paddingLeft: 4 }}>
+        {illustrationId && illustrationAsset ? (
+          <Illustration
+            id={illustrationId}
+            animation={illustrationAnimation}
+            asset={illustrationAsset}
+            palette={palette}
+            accentColor={accent}
+            size={540}
+            delay={12}
+          />
+        ) : (
+          <EditorialGlyph name={icon} palette={palette} accentColor={accent} delay={14} size={156} />
+        )}
       </div>
 
       {/* Low in safe box: Support line at 60px */}

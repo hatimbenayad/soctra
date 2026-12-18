@@ -126,3 +126,23 @@ def test_real_asset_library_integrity_and_config() -> None:
     assert (cfg.assets.library_dir / "contact-sheet.html").is_file()
     for e in entries:
         assert (cfg.assets.library_dir / e.file).stat().st_size <= 204800
+
+
+def test_resolve_scene_illustrations_enforces_single_family(tmp_path: Path) -> None:
+    from soctra.assets import resolve_scene_illustrations
+    from soctra.video import SceneSpec
+
+    scenes_ok = [
+        SceneSpec(type="kinetic_text", title="Hook", start=0.0, end=2.0, illustration_id="open-doodles-unboxing"),
+        SceneSpec(type="big_number", title="Num", start=2.0, end=4.0, illustration_id="lucide:rocket"),
+    ]
+    resolved = resolve_scene_illustrations(scenes_ok, active_family="open-doodles")
+    assert "open-doodles-unboxing" in resolved
+    assert resolved["open-doodles-unboxing"]["recolorable"] is True
+    assert resolved["lucide:rocket"]["family"] == "lucide"
+
+    scenes_bad = [
+        SceneSpec(type="kinetic_text", title="Mix", start=0.0, end=2.0, illustration_id="tabler-lock"),
+    ]
+    with pytest.raises(SoctraError, match="Style consistency error"):
+        resolve_scene_illustrations(scenes_bad, active_family="open-doodles")
