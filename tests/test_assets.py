@@ -10,7 +10,7 @@ import pytest
 from soctra.assets import find_assets, load_library, recolor_svg_text
 from soctra.assets_import import inspect_svg_colors_and_drawability, run_svgo_batch
 from soctra.config import load_config
-from soctra.models import SoctraError
+from soctra.models import SoctraError, ToolMissingError
 
 
 def _make_mini_lib(tmp_path: Path, lic: str = "CC0-1.0", family: str = "open-doodles") -> Path:
@@ -148,3 +148,12 @@ def test_resolve_scene_illustrations_enforces_single_family(tmp_path: Path) -> N
     ]
     with pytest.raises(SoctraError, match="Style consistency error"):
         resolve_scene_illustrations(scenes_bad, active_family="tabler")
+
+
+def test_run_svgo_batch_raises_tool_missing_when_svgo_not_installed(tmp_path: Path) -> None:
+    vdir = tmp_path / "video"
+    (vdir / "scripts").mkdir(parents=True)
+    (vdir / "scripts" / "clean_svg.mjs").write_text("// stub", encoding="utf-8")
+
+    with pytest.raises(ToolMissingError, match="npm install"):
+        run_svgo_batch([], video_dir=vdir)
