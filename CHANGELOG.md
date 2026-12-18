@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.0 (2026-12-18)
+- **Style 2 — Swiss Editorial Motion-Design System (`theme_mode="style2"`)**:
+  - Kept **Style 1** (`paper`, `swiss`, `ember`) completely intact and added `video/src/styles/style2/` (`theme.ts`, `animations.ts`, `transitions.tsx`, `graphics.tsx`, `typography.tsx`, `media.tsx`, `scenes.tsx`, `Style2Video.tsx`).
+  - Uses warm off-white `#FAF8F5` + pitch-black `#0D0D0D` + coral `#FF5A36` + subtle drifting architectural grid, `Space Grotesk` + `Inter` + `IBM Plex Mono`, mixed-weight headlines (`**bold**` spans), `CoralStarburst`, `BrowserMockup`, `SmartphoneMockup`, `FloatingScreenshot`, and 6 art-directed compositions (`centered`, `asymmetric`, `mockup`, `oversized_stat`, `concept_diagram`, `comparison`).
+- **Honest Open-and-Close Loop Scripting (`soctra.loops`)**:
+  - Added `ResearchFact`, `LoopBeat`, `validate_loops`, `generate_loop_script` (3-retry validator loop), and `format_loop_map` table with mandatory research `fact_id` grounding and `[loops]` config in `soctra.toml`.
+  - Added `beats_to_script_scenes` & `build_video_from_loops` with `250ms` silence pauses before answer beats, `loop_open` / `loop_reveal` Wyzowl SFX cues, `reveal_word` promotion in `soctra.captions`, and blurred `LoopTeasePill` + timed reveal reactions in Remotion.
+- **Curated Asset Library (`soctra.assets`, `soctra.assets_import`, `<Illustration>`)**:
+  - Built 168-asset MIT library (`117` Tabler stroked `drawable: true` + `51` Phosphor flat) with license proof files (`assets/library/licenses/`), SHA-256 verification, SVGO cleaner (`video/scripts/clean_svg.mjs`, `<200 KB`, scripts/links stripped, shapes converted to paths), `KEYWORD_SYNONYMS`, missing-keyword logging, single-family enforcement, and interactive [contact-sheet.html](assets/library/contact-sheet.html).
+  - Made icons and illustrations strictly opt-in (`soctra/motion_check.py`, `KineticTextScene.tsx`, numbered `DiagramCard.tsx` steps by default).
+
 ## 0.5.0 (2026-12-18)
 - **Cardless Editorial Motion System (`video/src/`)**:
   - Removed default rounded-rectangle card borders, scene counters, and multi-glow clutter; anchored layouts left-aligned in the top third of the safe box (`x: 64..932`, `y: 140..1310`).
