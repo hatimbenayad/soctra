@@ -231,28 +231,37 @@ def classify_caption_keywords(
     words: list[WordTiming],
     chunk_size: int = 5,
     max_highlights_per_chunk: int = 2,
+    forced_keywords: set[str] | None = None,
 ) -> list[CaptionWord]:
-    """Tag at most 1-2 meaningful keywords per chunk (numbers, tech terms, action verbs)."""
+    """Tag at most 1-2 meaningful keywords per chunk, prioritizing loop reveal_words."""
     if not words:
         return []
     cap = max(1, min(2, max_highlights_per_chunk))
+    forced = {_CLEAN_RE.sub("", k).lower() for k in (forced_keywords or set()) if k.strip()}
     result: list[CaptionWord] = []
 
     for start_idx in range(0, len(words), chunk_size):
         chunk = words[start_idx : start_idx + chunk_size]
-        scored = [(_score_word(w.word), idx) for idx, w in enumerate(chunk)]
-        # Pick top 1-2 strictly positive scores
+        scored: list[tuple[float, int]] = []
+        for idx, w in enumerate(chunk):
+            cleaned = _CLEAN_RE.sub("", w.word).lower()
+            sc = _score_word(w.word)
+            if cleaned and cleaned in forced:
+                sc = max(sc, 200.0)
+            scored.append((sc, idx))
         positive = [(score, idx) for score, idx in scored if score > 0.0]
         positive.sort(key=lambda item: (-item[0], item[1]))
         chosen = {idx for _, idx in positive[:cap]}
 
         for idx, w in enumerate(chunk):
+            cleaned = _CLEAN_RE.sub("", w.word).lower()
+            is_kw = (idx in chosen) or (cleaned in forced and len(forced) > 0)
             result.append(
                 CaptionWord(
                     word=w.word,
                     start=w.start,
                     end=w.end,
-                    is_keyword=(idx in chosen),
+                    is_keyword=is_kw,
                 )
             )
     return result

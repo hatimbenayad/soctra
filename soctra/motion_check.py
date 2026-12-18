@@ -21,8 +21,10 @@ class MotionRuleError(SoctraError):
 
 
 def _scene_has_visual(scene: SceneSpec) -> bool:
-    if getattr(scene, "icon", None):
+    if getattr(scene, "icon", None) or getattr(scene, "opens_loop", None) or getattr(scene, "closes_loop", None):
         return True
+    if scene.type in {"kinetic_text", "popup", "list", "panel", "quote"}:
+        return bool(str(scene.title).strip() or scene.body)
     if scene.type in {"diagram", "chart", "icon_grid", "code", "terminal", "split", "table", "big_number", "stat"}:
         return bool(
             scene.steps
@@ -90,6 +92,9 @@ def _scene_beats(scene: SceneSpec) -> list[tuple[float, str]]:
     elif scene.type in {"split", "quote"}:
         beats.append((scene.start + dur * 0.45, "reveal"))
 
+    if getattr(scene, "opens_loop", None):
+        beats.append((scene.start + dur * 0.72, "element_appear"))
+
     # Add synthetic camera/highlight midpoint beat if a short scene is otherwise sparse
     if not beats and dur > 1.5:
         beats.append((scene.start + dur * 0.5, "element_appear"))
@@ -135,6 +140,14 @@ def validate_motion_rules(scenes: list[SceneSpec], total_duration: float) -> lis
 
         if getattr(scene, "icon", None) in {"lock", "shield", "alert", "warning"}:
             events.append(SoundEvent(kind="warning", time=scene.start + 0.35))
+
+        if getattr(scene, "opens_loop", None):
+            events.append(SoundEvent(kind="loop_open", time=max(scene.start + 0.25, scene.end - 0.55)))
+        if getattr(scene, "closes_loop", None):
+            rev_t = getattr(scene, "reveal_time", None)
+            if rev_t is None:
+                rev_t = scene.start + 0.35
+            events.append(SoundEvent(kind="loop_reveal", time=float(rev_t)))
 
         beats = _scene_beats(scene)
         for beat_t, beat_kind in beats:

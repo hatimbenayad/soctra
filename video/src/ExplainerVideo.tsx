@@ -29,6 +29,8 @@ const SceneRenderer: React.FC<{
           suffix={scene.suffix}
           body={scene.body}
           stats={scene.stats}
+          opensLoop={scene.opensLoop}
+          loopTease={scene.loopTease}
           palette={palette}
           accentColor={accentColor}
         />
@@ -40,6 +42,8 @@ const SceneRenderer: React.FC<{
           steps={scene.steps}
           stepIcons={scene.stepIcons}
           icon={scene.icon}
+          opensLoop={scene.opensLoop}
+          loopTease={scene.loopTease}
           palette={palette}
           accentColor={accentColor}
         />
@@ -53,6 +57,12 @@ const SceneRenderer: React.FC<{
           badge={scene.badge}
           icon={scene.icon}
           body={scene.body}
+          sceneStart={scene.start}
+          opensLoop={scene.opensLoop}
+          closesLoop={scene.closesLoop}
+          revealWord={scene.revealWord}
+          revealTime={scene.revealTime}
+          loopTease={scene.loopTease}
           palette={palette}
           accentColor={accentColor}
         />

@@ -154,3 +154,61 @@ export const EditorialGlyph: React.FC<{
     </svg>
   );
 };
+
+export const LoopTeasePill: React.FC<{
+  text?: string;
+  palette: Palette;
+  accentColor?: string;
+  delay?: number;
+}> = ({ text = "WAIT FOR IT", palette, accentColor, delay = 20 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const p = spring({ frame: Math.max(0, frame - delay), fps, config: { damping: 18, stiffness: 160 } });
+  const accent = accentColor ?? palette.accent;
+  const pulse = 1 + Math.sin(Math.max(0, frame - delay) / 10) * 0.025;
+
+  return (
+    <div
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 16,
+        padding: "12px 22px",
+        borderRadius: 12,
+        background: palette.surface,
+        border: `3px solid ${palette.surfaceBorder}`,
+        boxShadow: palette.shadow,
+        opacity: Math.min(1, p * 1.6),
+        transform: `translateY(${interpolate(p, [0, 1], [24, 0])}px) scale(${pulse})`,
+      }}
+    >
+      <span
+        style={{
+          fontFamily: palette.fonts.mono,
+          fontSize: 32,
+          fontWeight: 700,
+          color: palette.accentInk,
+          backgroundColor: accent,
+          padding: "2px 12px",
+          borderRadius: 6,
+        }}
+      >
+        ?
+      </span>
+      <span
+        style={{
+          fontFamily: palette.fonts.mono,
+          fontSize: 32,
+          fontWeight: 600,
+          letterSpacing: "0.06em",
+          textTransform: "uppercase",
+          color: palette.text,
+          filter: "blur(3.5px)",
+          userSelect: "none",
+        }}
+      >
+        {text}
+      </span>
+    </div>
+  );
+};

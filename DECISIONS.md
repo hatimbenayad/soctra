@@ -88,3 +88,7 @@ This log records key technical choices made during the design and construction o
 ### D-019: PAPER Selected as Default Editorial Theme
 - **Choice**: Lock `PAPER` (`#F2EDE4` warm paper, `#14110F` ink, `#E8452C` vermilion accent, `#2B3A67` secondary, `#FFD84D` highlighter, `Bricolage Grotesque` + `JetBrains Mono`) as the default `theme_mode` in `soctra/video.py` and `soctra/pipeline.py`, while keeping `SWISS` and `EMBER` available.
 - **Why**: User reviewed all 9 rendered preview stills (`SWISS`, `PAPER`, `EMBER` × `hook`, `bignum`, `diagram`) and selected `PAPER`.
+
+### D-023: Honest Open-and-Close Loop Scripting & Scene Mapping (`feat/open-loops`)
+- **Choice**: Structure every script as 5–8 sourced `LoopBeat`s validated by `soctra/loops.py` (`validate_loops`) with mandatory `fact_id` grounding, max 10-word opening hook, max 2-beat loop delay, retry loop (up to 3 retries), mandatory human Loop Map approval gate before voice/render, `250ms` audio silence gap before answers, `loop_open`/`loop_reveal` SFX cues synced to `reveal_word` word timestamps, visual tease/reveal effects in Paper & Ink, and `reveal_word` promotion in keyword captions.
+- **Why**: Eliminates aimless fact listing by creating curiosity chains while hard-enforcing factual honesty and preventing unverified claims or clickbait.

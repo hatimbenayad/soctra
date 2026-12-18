@@ -48,6 +48,11 @@ export interface SceneSpec {
   end: number;
   ghost?: string;
   invert?: boolean;
+  opensLoop?: string;
+  closesLoop?: string;
+  revealWord?: string;
+  revealTime?: number;
+  loopTease?: string;
   icon?: string;
   body?: string[];
   code?: string;

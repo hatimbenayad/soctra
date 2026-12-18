@@ -1,12 +1,14 @@
 from __future__ import annotations
 
+import re
 import threading
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
 from soctra.config import load_config
-from soctra.models import SoctraConfig, SoctraError, VoiceResult
+from soctra.loops import LoopBeat, ResearchFact, validate_loops
+from soctra.models import SoctraConfig, SoctraError, VoiceResult, WordTiming
 from soctra.motion_check import extract_interval_frames, verify_rendered_motion
 from soctra.video import SceneSpec, render_video
 from soctra.voice import synthesize_voice
@@ -39,6 +41,13 @@ class ScriptScene:
     after: list[str] = field(default_factory=list)
     tiles: list[dict[str, str]] = field(default_factory=list)
     quote_author: str | None = None
+    ghost: str | None = None
+    invert: bool = False
+    opens_loop: str | None = None
+    closes_loop: str | None = None
+    reveal_word: str | None = None
+    loop_tease: str | None = None
+    pause_ms_before: int = 0
 
 
 @dataclass
@@ -103,15 +112,18 @@ def build_video_from_script(
     out_dir.mkdir(parents=True, exist_ok=True)
 
     _emit(on_progress, "synthesizing_voice", 0.2, "Generating Kokoro voiceover and word timings")
+    pauses = [max(0, int(s.pause_ms_before)) for s in scenes]
     voice_result = synthesize_voice(
         [s.narration for s in scenes],
         config=cfg,
         output_dir=out_dir,
         stem=stem,
+        pause_ms_before=pauses if any(pauses) else None,
     )
 
     scene_specs: list[SceneSpec] = []
     for scene, seg in zip(scenes, voice_result.segments):
+        reveal_time = _find_reveal_time(seg.words, scene.reveal_word, seg.start)
         scene_specs.append(
             SceneSpec(
                 type=scene.type,
@@ -138,6 +150,13 @@ def build_video_from_script(
                 after=scene.after,
                 tiles=scene.tiles,
                 quote_author=scene.quote_author,
+                ghost=scene.ghost,
+                invert=scene.invert,
+                opens_loop=scene.opens_loop,
+                closes_loop=scene.closes_loop,
+                reveal_word=scene.reveal_word,
+                reveal_time=reveal_time,
+                loop_tease=scene.loop_tease,
             )
         )
 
@@ -166,6 +185,90 @@ def build_video_from_script(
     )
     _emit(on_progress, "awaiting_approval", 1.0, "Ready for human review and approval", result=result)
     return result
+
+
+def _find_reveal_time(words: list[WordTiming], reveal_word: str | None, seg_start: float) -> float | None:
+    if not reveal_word:
+        return None
+    target = re.sub(r"[^a-z0-9]+", "", reveal_word.lower())
+    for w in words:
+        cleaned = re.sub(r"[^a-z0-9]+", "", w.word.lower())
+        if cleaned == target or (target and target in cleaned):
+            return w.start
+    return seg_start + 0.3
+
+
+def beats_to_script_scenes(beats: list[LoopBeat], *, pause_ms: int = 250) -> list[ScriptScene]:
+    """Map validated LoopBeats 1-to-1 into Paper & Ink ScriptScenes with answer pauses."""
+    out: list[ScriptScene] = []
+    for idx, b in enumerate(beats):
+        scene_type = b.scene_type
+        if not scene_type:
+            if b.steps:
+                scene_type = "diagram"
+            elif b.number is not None:
+                scene_type = "big_number"
+            else:
+                scene_type = "kinetic_text"
+
+        out.append(
+            ScriptScene(
+                type=scene_type,
+                title=b.title or b.text,
+                narration=b.text,
+                badge=b.badge,
+                body=list(b.body),
+                number=b.number,
+                prefix=b.prefix,
+                suffix=b.suffix,
+                steps=list(b.steps),
+                ghost=(b.reveal_word or "").upper() or None,
+                opens_loop=b.opens,
+                closes_loop=b.closes,
+                reveal_word=b.reveal_word,
+                loop_tease=b.tease_text,
+                pause_ms_before=pause_ms if (idx > 0 and b.closes) else 0,
+            )
+        )
+    return out
+
+
+def build_video_from_loops(
+    title: str,
+    beats: list[LoopBeat],
+    facts: dict[str, ResearchFact],
+    caption: str,
+    output_dir: Path,
+    stem: str = "short",
+    theme_mode: str = "paper",
+    config: SoctraConfig | None = None,
+    on_progress: PipelineCallback | None = None,
+    verify_motion: bool = True,
+) -> PipelineResult:
+    """Validate open-and-close loops, map 1 beat -> 1 scene, add answer pauses, and render."""
+    cfg = config or load_config()
+    issues = validate_loops(
+        beats,
+        facts,
+        allow_series_teaser=cfg.loops.series_teaser,
+        max_open_gap=cfg.loops.max_open_gap,
+    )
+    if issues:
+        msg = "; ".join(f"[{i.code} @ beat {i.beat_index}] {i.message}" for i in issues)
+        raise SoctraError(f"Cannot build video from invalid loop script: {msg}")
+
+    scenes = beats_to_script_scenes(beats, pause_ms=cfg.loops.pause_ms)
+    return build_video_from_script(
+        title=title,
+        scenes=scenes,
+        caption=caption,
+        output_dir=output_dir,
+        stem=stem,
+        theme_mode=theme_mode,
+        config=cfg,
+        on_progress=on_progress,
+        verify_motion=verify_motion,
+    )
 
 
 def run_pipeline_background(
