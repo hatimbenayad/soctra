@@ -96,3 +96,7 @@ This log records key technical choices made during the design and construction o
 ### D-021: Remove Open Doodles & Switch Default Family to Tabler
 - **Choice**: Deleted all `open-doodles` assets and `licenses/open-doodles.txt`; expanded `tabler` (`draw-on` capable, MIT) and `phosphor` (MIT) curated icon sets and set `[assets].default_family = "tabler"`.
 - **Why**: User rejected sketchy Open Doodles aesthetic; `tabler` stroked SVGs pair cleanly with Paper & Ink's crisp geometric editorial design and natively support `draw-on` (`evolvePath`) animations.
+
+### D-022: Make Icons & Illustrations Strictly Opt-In
+- **Choice**: Removed mandatory icon requirement in `soctra/motion_check.py` for text/typography scenes (`kinetic_text`, `popup`, `list`, `panel`, `quote`), removed default `icon="lock"` from `KineticTextScene.tsx` (rendering an animated editorial accent bar instead when omitted), and switched `DiagramCard.tsx` step circles to numbered steps (`01`, `02`, ...) unless icons are explicitly supplied.
+- **Why**: User prefers typography-led Paper & Ink scenes without icons/illustrations unless explicitly asked to include icons.

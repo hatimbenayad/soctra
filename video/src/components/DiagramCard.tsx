@@ -64,7 +64,7 @@ export const DiagramCard: React.FC<DiagramCardProps> = ({
   title,
   steps = [],
   stepIcons = [],
-  icon = "layers",
+  icon,
   illustrationId,
   illustrationAnimation = "pop-in",
   illustrationAsset,
@@ -114,7 +114,8 @@ export const DiagramCard: React.FC<DiagramCardProps> = ({
           const p = spring({ frame: Math.max(0, frame - delay), fps, config: { damping: 200 } });
           const isActive = i === active;
           const dimmed = active !== -1 && !isActive;
-          const IconCmp = ICONS[(stepIcons[i] || icon).toLowerCase()] ?? Layers;
+          const explicitIcon = stepIcons[i] || icon;
+          const IconCmp = explicitIcon ? (ICONS[explicitIcon.toLowerCase()] ?? Layers) : null;
 
           return (
             <React.Fragment key={i}>
@@ -128,7 +129,7 @@ export const DiagramCard: React.FC<DiagramCardProps> = ({
                   transformOrigin: "left center",
                 }}
               >
-                {/* Circle node with icon — no big rectangle card */}
+                {/* Circle node: numbered step by default, or icon only when explicitly requested */}
                 <div
                   style={{
                     width: 92,
@@ -143,7 +144,20 @@ export const DiagramCard: React.FC<DiagramCardProps> = ({
                     flexShrink: 0,
                   }}
                 >
-                  <IconCmp size={42} color={isActive ? palette.accentInk : palette.text} strokeWidth={2.4} />
+                  {IconCmp ? (
+                    <IconCmp size={42} color={isActive ? palette.accentInk : palette.text} strokeWidth={2.4} />
+                  ) : (
+                    <span
+                      style={{
+                        fontFamily: palette.fonts.mono,
+                        fontSize: 34,
+                        fontWeight: 700,
+                        color: isActive ? palette.accentInk : palette.text,
+                      }}
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  )}
                 </div>
 
                 <div

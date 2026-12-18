@@ -8,7 +8,7 @@ Render local curated SVGs from `assets/library/` inside Remotion scenes with per
 [assets]
 default_family = "tabler"
 ```
-- `tabler` (MIT stroked vector icons, `drawable: true`) is the default illustration family after removing sketchy Open Doodles.
+- `tabler` (MIT stroked vector icons, `drawable: true`) is the default family when icons/illustrations are explicitly requested; by default, scenes render purely typographic/editorial visuals without forcing any icons or illustrations unless requested by the user.
 - If a scene requests a keyword that has no asset in the active video's `family`, `find_assets` falls back to an icon (`lucide` or offline icon), **never** mixing another illustration family into the video.
 
 ## `<Illustration>` Component (`video/src/components/Illustration.tsx`)

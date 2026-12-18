@@ -21,8 +21,10 @@ class MotionRuleError(SoctraError):
 
 
 def _scene_has_visual(scene: SceneSpec) -> bool:
-    if getattr(scene, "icon", None):
+    if getattr(scene, "icon", None) or getattr(scene, "illustration_id", None):
         return True
+    if scene.type in {"kinetic_text", "popup", "list", "panel", "quote"}:
+        return bool(str(scene.title).strip() or scene.body)
     if scene.type in {"diagram", "chart", "icon_grid", "code", "terminal", "split", "table", "big_number", "stat"}:
         return bool(
             scene.steps

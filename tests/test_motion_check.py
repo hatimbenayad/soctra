@@ -29,12 +29,19 @@ def test_validate_motion_rules_rejects_consecutive_same_type() -> None:
         validate_motion_rules(scenes, 5.0)
 
 
-def test_validate_motion_rules_rejects_missing_visual() -> None:
-    scenes = [
-        SceneSpec(type="kinetic_text", title="No icon", start=0.0, end=2.5),
+def test_validate_motion_rules_allows_iconless_text_and_rejects_empty_data_scene() -> None:
+    text_only = [
+        SceneSpec(type="kinetic_text", title="Clean Paper Hook", start=0.0, end=2.5, body=["Zero icons"]),
+    ]
+    events = validate_motion_rules(text_only, 2.5)
+    assert events
+
+    empty_diagram = [
+        SceneSpec(type="kinetic_text", title="Hook", start=0.0, end=2.0),
+        SceneSpec(type="diagram", title="Empty", start=2.0, end=4.0, steps=[]),
     ]
     with pytest.raises(MotionRuleError, match="Rule 2"):
-        validate_motion_rules(scenes, 2.5)
+        validate_motion_rules(empty_diagram, 4.0)
 
 
 def test_validate_motion_rules_emits_sound_events() -> None:
