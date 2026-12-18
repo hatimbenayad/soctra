@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from soctra.assets import resolve_scene_illustrations
 from soctra.captions import classify_caption_keywords
 from soctra.config import load_config
 from soctra.models import AudioConfig, SoctraConfig, SoctraError, ToolMissingError, VoiceResult, WordTiming
@@ -67,6 +68,21 @@ class SceneSpec:
     after: list[str] = field(default_factory=list)
     tiles: list[dict[str, str]] = field(default_factory=list)
     quote_author: str | None = None
+    ghost: str | None = None
+    invert: bool = False
+    illustration_id: str | None = None
+    illustration_animation: str | None = None
+    opens_loop: str | None = None
+    closes_loop: str | None = None
+    reveal_word: str | None = None
+    reveal_time: float | None = None
+    loop_tease: str | None = None
+    layout: str | None = None
+    mockup: str | None = None
+    screenshot: str | None = None
+    sublabel: str | None = None
+    compare_left: list[str] = field(default_factory=list)
+    compare_right: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
@@ -115,6 +131,36 @@ class SceneSpec:
             payload["tiles"] = self.tiles
         if self.quote_author is not None:
             payload["quoteAuthor"] = self.quote_author
+        if self.ghost is not None:
+            payload["ghost"] = self.ghost
+        if self.invert:
+            payload["invert"] = True
+        if self.illustration_id is not None:
+            payload["illustrationId"] = self.illustration_id
+        if self.illustration_animation is not None:
+            payload["illustrationAnimation"] = self.illustration_animation
+        if self.opens_loop is not None:
+            payload["opensLoop"] = self.opens_loop
+        if self.closes_loop is not None:
+            payload["closesLoop"] = self.closes_loop
+        if self.reveal_word is not None:
+            payload["revealWord"] = self.reveal_word
+        if self.reveal_time is not None:
+            payload["revealTime"] = round(self.reveal_time, 3)
+        if self.loop_tease is not None:
+            payload["loopTease"] = self.loop_tease
+        if self.layout is not None:
+            payload["layout"] = self.layout
+        if self.mockup is not None:
+            payload["mockup"] = self.mockup
+        if self.screenshot is not None:
+            payload["screenshot"] = self.screenshot
+        if self.sublabel is not None:
+            payload["sublabel"] = self.sublabel
+        if self.compare_left:
+            payload["compareLeft"] = self.compare_left
+        if self.compare_right:
+            payload["compareRight"] = self.compare_right
         return payload
 
 
@@ -150,6 +196,8 @@ def render_video(
     video_dir: Path | None = None,
     config: SoctraConfig | None = None,
     enforce_motion_rules: bool = True,
+    illustration_family: str | None = None,
+    allow_mixed_families: bool = False,
 ) -> Path:
     """Render a 1080x1920 Remotion video synced to Kokoro voice, keyword captions, and SFX."""
     if not scenes:
@@ -157,8 +205,10 @@ def render_video(
     for idx, scene in enumerate(scenes):
         _validate_scene(idx, scene)
 
-    if theme_mode not in {"swiss", "paper", "ember", "dark", "light"}:
-        raise SoctraError(f"Unsupported theme_mode '{theme_mode}'. Must be 'swiss', 'paper', or 'ember'.")
+    if theme_mode not in {"swiss", "paper", "ember", "style2", "dark", "light"}:
+        raise SoctraError(
+            f"Unsupported theme_mode '{theme_mode}'. Must be 'paper', 'swiss', 'ember', or 'style2'."
+        )
 
     audio_src = Path(voice_result.audio_path)
     timing_src = Path(voice_result.timing_json_path)
@@ -184,13 +234,21 @@ def render_video(
         WordTiming(word=str(w["word"]), start=float(w["start"]), end=float(w["end"]))
         for w in raw_words
     ]
-    caption_words = [cw.to_dict() for cw in classify_caption_keywords(word_objs)]
+    forced_kws = {s.reveal_word.strip() for s in scenes if s.reveal_word and s.reveal_word.strip()}
+    caption_words = [cw.to_dict() for cw in classify_caption_keywords(word_objs, forced_keywords=forced_kws or None)]
     total_duration = float(timing_data.get("total_duration", voice_result.total_duration))
 
     sound_events = validate_motion_rules(scenes, total_duration) if enforce_motion_rules else []
 
     cfg = config or load_config()
     audio_cfg: AudioConfig = cfg.audio
+    active_family = illustration_family or cfg.assets.default_family
+    resolved_assets = resolve_scene_illustrations(
+        scenes,
+        library_dir=cfg.assets.library_dir,
+        active_family=active_family,
+        allow_mixed_families=allow_mixed_families,
+    )
 
     public_dir = remotion_dir / "public"
     public_dir.mkdir(parents=True, exist_ok=True)
@@ -226,6 +284,7 @@ def render_video(
             "themeMode": theme_mode,
             "scenes": [s.to_dict() for s in scenes],
             "words": caption_words,
+            "resolvedAssets": resolved_assets,
         }
         props_path.write_text(json.dumps(props, indent=2, ensure_ascii=False), encoding="utf-8")
 

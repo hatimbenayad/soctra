@@ -51,3 +51,14 @@ sfx_density = "medium"
 bgm_enabled = false
 bgm_relative_db = -22.0
 bgm_duck_db = -6.0
+
+[assets]
+library_dir = "assets/library"
+default_family = "tabler"
+missing_log = "assets/library/missing_keywords.log"
+
+[loops]
+series_teaser = false
+pause_ms = 250
+max_open_gap = 2
+max_retries = 3

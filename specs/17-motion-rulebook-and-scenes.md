@@ -21,7 +21,7 @@ Replace the slide-deck look with fast, engaging, motion-first 1080×1920 videos 
   - Add the remaining scene types so the library has **11 distinct types** (8+ required): `code`, `terminal`, `split` (before/after), `table`, `list` (item-by-item with per-item icons), `icon_grid`, `quote`, and `chart` (animated growing chart), and render/audit again.
 
 ## Inputs
-- `scenes: list[SceneSpec]` with `icon: str` (and/or visual items/steps/stats/bars).
+- `scenes: list[SceneSpec]` with structured data (`steps`/`stats`/`bars`/`code`/`number`) and optional opt-in `icon: str` / `illustration_id: str` (never required unless requested).
 - `voice_result: VoiceResult` (`audio_path`, `words`, `total_duration`).
 - `video/src/theme.ts` (all colors, fonts, safe zones, shadows, and motion presets in one file).
 
@@ -33,7 +33,7 @@ Replace the slide-deck look with fast, engaging, motion-first 1080×1920 videos 
 - `soctra/motion_check.py`:
   - `MotionRuleError(SoctraError)`
   - `validate_motion_rules(scenes: list[SceneSpec], total_duration: float) -> list[SoundEvent]`:
-    - Enforces: first scene starts at `0.0s` as a hook (not a title card); no two consecutive scenes share the same `type`; every scene has a matching visual (`icon` or structured visual elements); no internal beat gap `> 1.5s`.
+    - Enforces: first scene starts at `0.0s` as a hook (not a title card); no two consecutive scenes share the same `type`; structured scenes have their data (`steps`, `number`/`stats`, `code`, etc.) while typography/text scenes do not require icons; no internal beat gap `> 1.5s`.
   - `extract_interval_frames(video_path: Path, out_dir: Path, interval_sec: float = 0.5) -> list[Path]`:
     - Uses `ffmpeg` (`fps=2`) to export frames every `0.5s`.
   - `verify_rendered_motion(frames: list[Path], min_mean_abs_diff: float = 0.5) -> list[float]`:
@@ -42,7 +42,7 @@ Replace the slide-deck look with fast, engaging, motion-first 1080×1920 videos 
 ## Error Cases
 - Two neighboring `0.5s` rendered frames are nearly identical -> raise `MotionRuleError`.
 - Two consecutive scenes share the same `type` -> raise `MotionRuleError`.
-- Any scene lacks a visual (`icon` or visual elements) -> raise `MotionRuleError`.
+- Any structured scene lacks its required data (`steps`, `number`/`stats`, `code`, etc.) -> raise `MotionRuleError`.
 - Any caption chunk highlights `> 2` words or highlights stopwords -> rejected by caption tests.
 
 ## How It Will Be Tested

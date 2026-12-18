@@ -6,9 +6,11 @@ from typing import Any
 
 from soctra.models import (
     VALID_MODEL_SIZES,
+    AssetsConfig,
     AudioConfig,
     BlenderConfig,
     ConfigError,
+    LoopsConfig,
     ResearchConfig,
     SoctraConfig,
     VoiceConfig,
@@ -93,6 +95,26 @@ def load_config(
                     av = Path(av)
                 setattr(cfg.audio, ak, av)
             continue
+        if key == "assets":
+            if not isinstance(value, dict):
+                raise ConfigError("Config section [assets] must be a table.")
+            valid_assets = set(AssetsConfig.__dataclass_fields__.keys())
+            for xk, xv in value.items():
+                if xk not in valid_assets:
+                    raise ConfigError(f"Unknown option '{xk}' in [assets].")
+                if xk in {"library_dir", "missing_log"} and xv is not None:
+                    xv = Path(xv)
+                setattr(cfg.assets, xk, xv)
+            continue
+        if key == "loops":
+            if not isinstance(value, dict):
+                raise ConfigError("Config section [loops] must be a table.")
+            valid_loops = set(LoopsConfig.__dataclass_fields__.keys())
+            for lk, lv in value.items():
+                if lk not in valid_loops:
+                    raise ConfigError(f"Unknown option '{lk}' in [loops].")
+                setattr(cfg.loops, lk, lv)
+            continue
         if key in _PATH_FIELDS and value is not None:
             value = Path(value)
         setattr(cfg, key, value)
@@ -145,3 +167,12 @@ def _validate_config(cfg: SoctraConfig) -> None:
         raise ConfigError("Invalid [audio].bgm_relative_db: must be <= -6.0 dB so music stays quiet.")
     if cfg.audio.bgm_enabled and (cfg.audio.bgm_path is None or not cfg.audio.bgm_path.is_file()):
         raise ConfigError("Invalid [audio]: bgm_enabled=true requires an existing bgm_path.")
+    if not isinstance(cfg.assets.default_family, str) or not cfg.assets.default_family.strip():
+        raise ConfigError("Invalid [assets].default_family: must be a non-empty family name.")
+    cfg.assets.default_family = cfg.assets.default_family.strip()
+    if not isinstance(cfg.loops.series_teaser, bool):
+        raise ConfigError("Invalid [loops].series_teaser: must be true or false.")
+    if not isinstance(cfg.loops.pause_ms, int) or not (0 <= cfg.loops.pause_ms <= 1000):
+        raise ConfigError("Invalid [loops].pause_ms: must be an integer between 0 and 1000.")
+    if not isinstance(cfg.loops.max_open_gap, int) or not (1 <= cfg.loops.max_open_gap <= 2):
+        raise ConfigError("Invalid [loops].max_open_gap: must be 1 or 2.")

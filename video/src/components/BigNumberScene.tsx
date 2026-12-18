@@ -3,8 +3,9 @@ import { fitText } from "@remotion/layout-utils";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { clamp } from "../anim";
 import { THEME, type Palette } from "../theme";
-import type { StatItem } from "../types";
-import { MonoLabel } from "./EditorialPrimitives";
+import type { IllustrationAnimation, ResolvedAssetPayload, StatItem } from "../types";
+import { LoopTeasePill, MonoLabel } from "./EditorialPrimitives";
+import { Illustration } from "./Illustration";
 
 interface BigNumberSceneProps {
   title: string;
@@ -13,6 +14,11 @@ interface BigNumberSceneProps {
   suffix?: string;
   body?: string[];
   stats?: StatItem[];
+  illustrationId?: string;
+  illustrationAnimation?: IllustrationAnimation;
+  illustrationAsset?: ResolvedAssetPayload;
+  opensLoop?: string;
+  loopTease?: string;
   palette: Palette;
   accentColor?: string;
 }
@@ -24,6 +30,11 @@ export const BigNumberScene: React.FC<BigNumberSceneProps> = ({
   suffix = "",
   body = [],
   stats = [],
+  illustrationId,
+  illustrationAnimation = "idle",
+  illustrationAsset,
+  opensLoop,
+  loopTease,
   palette,
   accentColor,
 }) => {
@@ -133,6 +144,25 @@ export const BigNumberScene: React.FC<BigNumberSceneProps> = ({
             }}
           />
         </div>
+
+        {illustrationId && illustrationAsset ? (
+          <div style={{ marginTop: 34, display: "flex", justifyContent: "flex-start" }}>
+            <Illustration
+              id={illustrationId}
+              animation={illustrationAnimation}
+              asset={illustrationAsset}
+              palette={palette}
+              accentColor={accent}
+              size={420}
+              delay={10}
+            />
+          </div>
+        ) : null}
+        {opensLoop ? (
+          <div style={{ marginTop: 28 }}>
+            <LoopTeasePill text={loopTease || opensLoop} palette={palette} accentColor={accent} delay={24} />
+          </div>
+        ) : null}
       </div>
 
       {/* Low in safe box: 60px support line */}

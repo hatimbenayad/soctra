@@ -4,13 +4,20 @@ import { Code2, Cpu, Globe, Layers, Mic, ShieldCheck, Video, Zap, type LucideIco
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { activeIndex } from "../anim";
 import { THEME, type Palette } from "../theme";
-import { MaskLine, MonoLabel } from "./EditorialPrimitives";
+import type { IllustrationAnimation, ResolvedAssetPayload } from "../types";
+import { LoopTeasePill, MaskLine, MonoLabel } from "./EditorialPrimitives";
+import { Illustration } from "./Illustration";
 
 interface DiagramCardProps {
   title: string;
   steps?: string[];
   stepIcons?: string[];
   icon?: string;
+  illustrationId?: string;
+  illustrationAnimation?: IllustrationAnimation;
+  illustrationAsset?: ResolvedAssetPayload;
+  opensLoop?: string;
+  loopTease?: string;
   palette: Palette;
   accentColor?: string;
 }
@@ -59,7 +66,12 @@ export const DiagramCard: React.FC<DiagramCardProps> = ({
   title,
   steps = [],
   stepIcons = [],
-  icon = "layers",
+  icon,
+  illustrationId,
+  illustrationAnimation = "pop-in",
+  illustrationAsset,
+  opensLoop,
+  loopTease,
   palette,
   accentColor,
 }) => {
@@ -75,6 +87,7 @@ export const DiagramCard: React.FC<DiagramCardProps> = ({
   return (
     <div
       style={{
+        position: "relative",
         width: "100%",
         height: "100%",
         display: "flex",
@@ -105,7 +118,8 @@ export const DiagramCard: React.FC<DiagramCardProps> = ({
           const p = spring({ frame: Math.max(0, frame - delay), fps, config: { damping: 200 } });
           const isActive = i === active;
           const dimmed = active !== -1 && !isActive;
-          const IconCmp = ICONS[(stepIcons[i] || icon).toLowerCase()] ?? Layers;
+          const explicitIcon = stepIcons[i] || icon;
+          const IconCmp = explicitIcon ? (ICONS[explicitIcon.toLowerCase()] ?? Layers) : null;
 
           return (
             <React.Fragment key={i}>
@@ -119,7 +133,7 @@ export const DiagramCard: React.FC<DiagramCardProps> = ({
                   transformOrigin: "left center",
                 }}
               >
-                {/* Circle node with icon — no big rectangle card */}
+                {/* Circle node: numbered step by default, or icon only when explicitly requested */}
                 <div
                   style={{
                     width: 92,
@@ -134,7 +148,20 @@ export const DiagramCard: React.FC<DiagramCardProps> = ({
                     flexShrink: 0,
                   }}
                 >
-                  <IconCmp size={42} color={isActive ? palette.accentInk : palette.text} strokeWidth={2.4} />
+                  {IconCmp ? (
+                    <IconCmp size={42} color={isActive ? palette.accentInk : palette.text} strokeWidth={2.4} />
+                  ) : (
+                    <span
+                      style={{
+                        fontFamily: palette.fonts.mono,
+                        fontSize: 34,
+                        fontWeight: 700,
+                        color: isActive ? palette.accentInk : palette.text,
+                      }}
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  )}
                 </div>
 
                 <div
@@ -165,6 +192,25 @@ export const DiagramCard: React.FC<DiagramCardProps> = ({
           );
         })}
       </div>
+
+      {illustrationId && illustrationAsset ? (
+        <div style={{ position: "absolute", right: 0, bottom: 16 }}>
+          <Illustration
+            id={illustrationId}
+            animation={illustrationAnimation}
+            asset={illustrationAsset}
+            palette={palette}
+            accentColor={accent}
+            size={240}
+            delay={12}
+          />
+        </div>
+      ) : null}
+      {opensLoop ? (
+        <div style={{ marginTop: 8 }}>
+          <LoopTeasePill text={loopTease || opensLoop} palette={palette} accentColor={accent} delay={24} />
+        </div>
+      ) : null}
     </div>
   );
 };
