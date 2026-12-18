@@ -89,18 +89,10 @@ This log records key technical choices made during the design and construction o
 - **Choice**: Lock `PAPER` (`#F2EDE4` warm paper, `#14110F` ink, `#E8452C` vermilion accent, `#2B3A67` secondary, `#FFD84D` highlighter, `Bricolage Grotesque` + `JetBrains Mono`) as the default `theme_mode` in `soctra/video.py` and `soctra/pipeline.py`, while keeping `SWISS` and `EMBER` available.
 - **Why**: User reviewed all 9 rendered preview stills (`SWISS`, `PAPER`, `EMBER` × `hook`, `bignum`, `diagram`) and selected `PAPER`.
 
-### D-020: Local License-Checked Asset Library & `<Illustration>` Component (`feat/asset-library`)
-- **Choice**: Store ~150 curated starting assets under `assets/library/` with license proofs saved in `assets/library/licenses/`, `sha256` + `original_filename` + color roles (`ink_color`, `accent_color`, `colors`) + `drawable` + `recolorable` in `assets/library/index.json`, SVGO optimization + 200 KB max + script/external-link stripping + shape-to-path normalization at import, keyword synonym map + missing-keyword log in `soctra.assets`, single-family consistency (`default_family = "tabler"` in `soctra.toml`), and a Remotion `<Illustration>` component with per-instance SVG ID prefixing, safe-zone `sticker-slide`, and `draw-on` -> `pop-in` fallback for non-drawable SVGs.
-- **Why**: Fixed hex recoloring fails on varied SVG palettes, unprefixed SVG `<clipPath>`/`<linearGradient>` IDs collide when two assets share a frame, and `evolvePath` requires stroked paths; handling cleaning, license verification, shape conversion, and visual contact-sheet inspection at import makes rendering fast, safe, and consistent.
-
-### D-021: Remove Open Doodles & Switch Default Family to Tabler
-- **Choice**: Deleted all `open-doodles` assets and `licenses/open-doodles.txt`; expanded `tabler` (`draw-on` capable, MIT) and `phosphor` (MIT) curated icon sets and set `[assets].default_family = "tabler"`.
-- **Why**: User rejected sketchy Open Doodles aesthetic; `tabler` stroked SVGs pair cleanly with Paper & Ink's crisp geometric editorial design and natively support `draw-on` (`evolvePath`) animations.
-
-### D-022: Make Icons & Illustrations Strictly Opt-In
-- **Choice**: Removed mandatory icon requirement in `soctra/motion_check.py` for text/typography scenes (`kinetic_text`, `popup`, `list`, `panel`, `quote`), removed default `icon="lock"` from `KineticTextScene.tsx` (rendering an animated editorial accent bar instead when omitted), and switched `DiagramCard.tsx` step circles to numbered steps (`01`, `02`, ...) unless icons are explicitly supplied.
-- **Why**: User prefers typography-led Paper & Ink scenes without icons/illustrations unless explicitly asked to include icons.
-
 ### D-023: Honest Open-and-Close Loop Scripting & Scene Mapping (`feat/open-loops`)
 - **Choice**: Structure every script as 5–8 sourced `LoopBeat`s validated by `soctra/loops.py` (`validate_loops`) with mandatory `fact_id` grounding, max 10-word opening hook, max 2-beat loop delay, retry loop (up to 3 retries), mandatory human Loop Map approval gate before voice/render, `250ms` audio silence gap before answers, `loop_open`/`loop_reveal` SFX cues synced to `reveal_word` word timestamps, visual tease/reveal effects in Paper & Ink, and `reveal_word` promotion in keyword captions.
 - **Why**: Eliminates aimless fact listing by creating curiosity chains while hard-enforcing factual honesty and preventing unverified claims or clickbait.
+
+### D-024: Style 2 — Swiss Editorial Motion-Design System (`feat/style2-editorial`)
+- **Choice**: Keep Style 1 (`paper`, `swiss`, `ember`) completely intact and implement **Style 2** (`theme_mode="style2"`) inside an isolated `video/src/styles/style2/` module suite (`theme.ts`, `animations.ts`, `transitions.tsx`, `graphics.tsx`, `typography.tsx`, `media.tsx`, `scenes.tsx`, `Style2Video.tsx`) using `Space Grotesk`, `Inter`, `IBM Plex Mono`, mixed-weight headlines, coral starbursts, floating browser/smartphone mockups, and 6 distinct art-directed compositions.
+- **Why**: Preserves approved Style 1 while delivering a distinct ultra-clean Swiss minimalist editorial alternative driven by negative space, mixed typography weights, subtle architectural grids, and product mockups.

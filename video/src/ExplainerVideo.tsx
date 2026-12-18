@@ -6,6 +6,7 @@ import { DiagramCard } from "./components/DiagramCard";
 import { KineticTextScene } from "./components/KineticTextScene";
 import { SceneFrame } from "./components/SceneFrame";
 import { WordCaptions } from "./components/WordCaptions";
+import { Style2Video } from "./styles/style2/Style2Video";
 import { getPalette, THEME } from "./theme";
 import type { ExplainerProps, SceneSpec } from "./types";
 
@@ -81,7 +82,7 @@ const SceneRenderer: React.FC<{
   }
 };
 
-export const ExplainerVideo: React.FC<ExplainerProps> = ({
+const Style1Video: React.FC<ExplainerProps> = ({
   audioFile,
   themeMode,
   scenes,
@@ -139,4 +140,11 @@ export const ExplainerVideo: React.FC<ExplainerProps> = ({
       <WordCaptions words={words} palette={palette} />
     </BackgroundStage>
   );
+};
+
+export const ExplainerVideo: React.FC<ExplainerProps> = (props) => {
+  if (props.themeMode === "style2") {
+    return <Style2Video {...props} />;
+  }
+  return <Style1Video {...props} />;
 };

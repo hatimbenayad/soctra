@@ -68,6 +68,12 @@ export interface SceneSpec {
   revealWord?: string;
   revealTime?: number;
   loopTease?: string;
+  layout?: "centered" | "asymmetric" | "mockup" | "compare";
+  mockup?: "browser" | "phone" | "screenshot";
+  screenshot?: string;
+  sublabel?: string;
+  compareLeft?: string[];
+  compareRight?: string[];
   icon?: string;
   body?: string[];
   code?: string;

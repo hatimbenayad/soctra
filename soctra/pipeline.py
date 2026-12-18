@@ -50,6 +50,12 @@ class ScriptScene:
     reveal_word: str | None = None
     loop_tease: str | None = None
     pause_ms_before: int = 0
+    layout: str | None = None
+    mockup: str | None = None
+    screenshot: str | None = None
+    sublabel: str | None = None
+    compare_left: list[str] = field(default_factory=list)
+    compare_right: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -163,6 +169,12 @@ def build_video_from_script(
                 reveal_word=scene.reveal_word,
                 reveal_time=reveal_time,
                 loop_tease=scene.loop_tease,
+                layout=scene.layout,
+                mockup=scene.mockup,
+                screenshot=scene.screenshot,
+                sublabel=scene.sublabel,
+                compare_left=scene.compare_left,
+                compare_right=scene.compare_right,
             )
         )
 
