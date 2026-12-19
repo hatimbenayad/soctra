@@ -1,93 +1,194 @@
 # Soctra
 
-A 100% free, local-only tool that turns social media video links (YouTube, Instagram, TikTok, and X) into timestamped transcripts (`.txt`, `.md`, `.srt`, `.json`).
+**A 100% free, local-only AI content engine for researching, scripting, voicing, sound-designing, and rendering vertical (`9:16`, `1080×1920`) short-form videos — powered by open-source tools on your own machine.**
 
-- **Zero paid APIs, zero accounts, zero cloud servers.** Everything runs locally on your own machine and home connection.
-- **YouTube captions-first:** Fetches existing YouTube captions when available; falls back to local `faster-whisper` speech recognition when none exist.
-- **Local speech recognition:** Uses `faster-whisper` on CPU (`small` model by default) with Silero VAD (`vad_filter = true`) to prevent hallucinated words on silence or music.
-- **Smart caching:** Caches by `(platform, video_id)` so the same video is never downloaded or transcribed twice.
-- **Dual interface:** Clean Python API (`soctra.transcribe`, `soctra.transcribe_batch`) for integration into larger software, plus a thin CLI (`soctra`).
+- **Zero paid APIs, zero subscriptions, zero cloud servers.** Everything runs locally on your own computer and home connection.
+- **End-to-end production pipeline:** Transcribe social videos or inspect repos → structure fact-grounded open-loop scripts → synthesize local Kokoro-82M neural voiceovers with word timings → mix & duck CC0 sound effects → render across **5 distinct 2D & 3D video modes** → preview and approve before publishing.
+- **Agent-ready & modular:** Works as an autonomous AI agent workflow (`.agents/skills/soctra-content-engine/SKILL.md`), a clean importable Python library (`soctra.*`), and a CLI (`soctra`).
 
 ---
 
-## One-Command Setup
+## How the Pipeline Works
 
-### 1. System tools (`ffmpeg` and `yt-dlp`)
+```text
+  Video Links / Repos / Topics
+             │
+             ▼
+  1. Research & Transcribe    yt-dlp + faster-whisper (Silero VAD) + smart cache
+             │                Outputs: .txt, .md, .srt, .json
+             ▼
+  2. Open-Loop Scripting      Fact-grounded curiosity beats + strict validator (soctra.loops)
+             │
+             ▼
+  3. Local Voice & Timing     Kokoro-82M TTS + word-by-word timestamps (soctra.voice)
+             │
+             ▼
+  4. Sound Design & Mix       Wyzowl CC0 SFX placed on sync points + voiceover ducking (soctra.sfx)
+             │
+             ▼
+  5. Multi-Mode 9:16 Render   Remotion (Modes 1, 2, 4, 5) or Blender 5.3 EEVEE (Mode 3)
+             │                Motion QA & frame-diff verification (soctra.motion_check)
+             ▼
+  6. Human Approval Gate      Review final MP4 + caption before posting (soctra.publish)
+```
+
+---
+
+## Five Video Production Modes (`1080×1920`)
+
+Soctra keeps each visual style isolated so you can pick the right look for every video without touching the voice, SFX, or caption engines:
+
+| Mode | `theme_mode` / Module | Visual Style | Best For |
+|---|---|---|---|
+| **Mode 1** | `paper` *(default)*, `swiss`, `ember` (`video/src/`) | **Cardless Editorial Motion** — oversized typography, 4-layer living stage (spotlight, parallax ghost type, grain, vignette), SVG reveals, keyword captions. | Fast developer explainers, repo spotlights, punchy hooks. |
+| **Mode 2** | `style2` (`video/src/styles/style2/`) | **Swiss Minimalist Editorial** — off-white canvas, mixed-weight typography, coral starbursts, thin grids, floating browser & phone mockups. | Design-led explainers, tool launches, clean tech breakdowns. |
+| **Mode 3** | `soctra.video_3d` + Blender 5.3 (`ahujasid/mcp-for-blender`) | **Stylized 3D Animated Videos** — toy-proportioned 3D characters, cozy room sets, live in-scene UI screens, multi-camera cuts, GPU EEVEE rendering, lip-sync & captions. | Viral 3D cartoon skits, character dialogues, visual storytelling. |
+| **Mode 4** | `apple` (`video/src/styles/apple/`) | **Apple Keynote / Product Reveal** — Obsidian Dark / Alabaster Light contrast, physics springs, 3D-tilted mockups, specular sweeps, animated callouts, subtle SFX, optional talking-head footage. | Product reveals, feature launches, sleek talking-head edits. |
+| **Mode 5** | `mode5` / `desk` (`video/src/styles/mode5/`) | **Dynamic Editorial Desk** — warm graph-paper canvas, top-anchored mixed `Inter` + crimson italic `Instrument Serif` captions, animated hand-drawn red-ink SVG markup, subject-driven monitor/terminal/diagram cutouts, marker & keyboard SFX, optional presenter avatar. | High-retention whiteboard breakdowns, architecture & repo deep dives. |
+
+All theme palettes, typography, and isolated mode components live under [video/src/theme.ts](video/src/theme.ts) and `video/src/styles/`.
+
+---
+
+## Core Capabilities
+
+- **Multi-Platform Transcription (`soctra.api`, `soctra.media`, `soctra.transcriber`):** Supports YouTube (captions-first with Whisper fallback), Instagram Reels/posts, TikTok, and X. Runs `faster-whisper` locally with Silero VAD (`vad_filter = true`), caches by `(platform, video_id)`, queues batch jobs with progress callbacks, and exports `.txt`, `.md`, `.srt`, and `.json`.
+- **Honest Open-Loop Scripting (`soctra.loops`):** Structures scripts into 5–8 curiosity beats where every answer is tied to a verified `fact_id`, with automated retry validation (`validate_loops`), 250 ms reveal pauses, and visual tease-to-reveal mapping.
+- **Local Neural Voiceovers (`soctra.voice`):** Runs **Kokoro-82M** (Apache 2.0) on CPU across multiple voices and languages (including multi-character dialogue) with exact word-by-word timestamps.
+- **Sync-Point Sound Design (`soctra.sfx`):** Uses the **Wyzowl SFX Kit** (`CC0-1.0`, local WAV library) to align whooshes, pops, hits, keyboard clacks, markers, and stings to exact visual sync points, mixed relative to voice loudness with automatic speech ducking.
+- **Motion QA & Keyword Captions (`soctra.motion_check`, `soctra.captions`):** Automatically highlights 1–2 high-signal keywords per chunk inside TikTok/Reels safe zones and verifies rendered videos via 0.5 s frame-diff checks so no static slides slip through.
+- **Safety & Human-in-the-Loop Guardrails (`soctra.research`, `soctra.publish`):** Configurable daily/session research caps, stop-on-anomaly browser rules, strict copyright rules (facts & ideas only — never copy creator media), and an explicit human approval gate before anything is published.
+
+---
+
+## Quick Start
+
+### 1. System Tools (`ffmpeg`, `yt-dlp`, Node.js)
 On Windows (via `winget`):
 ```powershell
-winget install Gyan.FFmpeg yt-dlp.yt-dlp
+winget install Gyan.FFmpeg yt-dlp.yt-dlp OpenJS.NodeJS.LTS
 ```
-Or install `yt-dlp` via `pip` (included in step 2) and `ffmpeg` via your OS package manager (`brew install ffmpeg` on macOS, `sudo apt install ffmpeg` on Ubuntu/Debian).
+On macOS / Linux, install `ffmpeg`, `yt-dlp`, and Node.js 18+ via your package manager (`brew` / `apt`).
 
-### 2. Install Soctra & Python dependencies
+### 2. Install Soctra (Python + Voice + Dev Tests)
 ```powershell
-pip install -e ".[dev]"
+pip install -e ".[dev,voice]"
 ```
+*(Omit `,voice` if you only need transcription without Kokoro TTS.)*
+
+### 3. Install Remotion Video Engine (Modes 1, 2, 4, 5)
+```powershell
+cd video
+npm install
+```
+
+### 4. Optional: Set Up Blender 3D Mode (Mode 3)
+Mode 3 uses your local **Blender Desktop (5.x)** controlled safely via [`ahujasid/mcp-for-blender`](https://github.com/ahujasid/mcp-for-blender) for GPU-accelerated EEVEE rendering, live viewport framing, and free Poly Haven / Poly Pizza assets:
+```powershell
+python -m venv "$env:USERPROFILE\.mcp-for-blender\.venv"
+& "$env:USERPROFILE\.mcp-for-blender\.venv\Scripts\pip.exe" install mcp-for-blender
+& "$env:USERPROFILE\.mcp-for-blender\.venv\Scripts\mcp-for-blender.exe" install-addon
+```
+Always configure the MCP server with safe mode enabled and telemetry disabled:
+```json
+{
+  "mcpServers": {
+    "blender": {
+      "command": "C:\\Users\\<you>\\.mcp-for-blender\\.venv\\Scripts\\mcp-for-blender.exe",
+      "args": [],
+      "env": {
+        "BLENDER_MCP_SAFE_MODE": "1",
+        "BLENDER_MCP_DISABLE_TELEMETRY": "1"
+      }
+    }
+  }
+}
+```
+> Ignore optional paid/cloud generation tools (`render_cloud`, Meshy, Tripo, etc.) to keep the pipeline 100% free and local.
 
 ---
 
-## Usage
+## Usage Examples
 
-### CLI
-Transcribe one or multiple links (queued sequentially with progress):
-```powershell
-soctra "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-soctra "https://www.instagram.com/reel/..." "https://www.tiktok.com/@user/video/..."
-```
-
-Useful flags:
-- `--model tiny|base|small|medium|large-v3` — override Whisper model size
-- `--language en` — force spoken language (default: auto-detect)
-- `--output ./my_transcripts` — change output directory
-- `--cookies cookies.txt` — optional cookies file (see warning below)
-- `--keep-audio` — keep temporary audio files instead of deleting them
-- `--no-update-check` — skip the startup `yt-dlp` version check
-
-Update `yt-dlp` when platforms change:
-```powershell
-soctra update-ytdlp
-```
-
-### Python Library API
-```python
-from soctra import transcribe, transcribe_batch, load_config
-
-# Single link
-result = transcribe("https://www.youtube.com/watch?v=dQw4w9WgXcQ")
-print(result.language, result.source, result.text)
-print(result.output_files)  # {"txt": Path(...), "md": ..., "srt": ..., "json": ...}
-
-# Batch queue with progress callback
-cfg = load_config("soctra.toml")
-statuses = transcribe_batch(
-    ["https://youtu.be/...", "https://x.com/user/status/..."],
-    config=cfg,
-    on_progress=lambda s: print(s.job_id, s.state, s.message),
-)
-```
-
-### Content Engine & Remotion v2 (`1080×1920`)
-Install Remotion dependencies once (`cd video && npm install`) and Kokoro (`pip install -e ".[dev,voice]"`):
+### 1. Render a Vertical Video from a Script (Python API)
 ```python
 from pathlib import Path
 from soctra import ScriptScene, build_video_from_script
 
 scenes = [
-    ScriptScene(type="popup", title="Free Local AI", badge="ZERO PAID APIS", body=["Runs on CPU"], narration="Run everything locally with zero paid APIs."),
-    ScriptScene(type="diagram", title="How It Works", steps=["Link", "Audio", "Transcript", "Video"], narration="One pipeline turns any video link into a finished short."),
-    ScriptScene(type="stat", title="Daily Limits", stats=[{"label": "Reels/session", "value": 30}], narration="Built-in budgets cap each session safely."),
+    ScriptScene(
+        type="hook",
+        title="100% Local AI Video",
+        badge="ZERO PAID APIS",
+        narration="You do not need paid APIs to automate short form videos.",
+    ),
+    ScriptScene(
+        type="diagram",
+        title="One Pipeline",
+        steps=["Link", "Transcript", "Kokoro Voice", "Render"],
+        narration="Soctra transcribes links, voices scripts, mixes sound effects, and renders locally.",
+    ),
+    ScriptScene(
+        type="stat",
+        title="Monthly Cost",
+        stats=[{"label": "API Subscriptions", "value": 0}],
+        narration="Everything runs on your own machine for zero dollars.",
+    ),
 ]
-result = build_video_from_script("SOCTRA ENGINE", scenes, "Local AI pipeline #python", Path("output/demo"))
-# result.approved is False until you inspect result.video_path and confirm
-```
-Supported video modes via `theme_mode` (or JSON plans via `soctra render-plan <plan.json> [--fps 30|60]`):
-- **Mode 1 (`paper` default, `swiss`, `ember`)**: Cardless editorial motion system in `video/src/`.
-- **Mode 2 (`style2`)**: Swiss minimalist editorial motion with mixed-weight typography, coral starbursts, and floating mockups (`video/src/styles/style2/`).
-- **Mode 3 (`soctra.video_3d`)**: Blender MCP 3D compositing with word-highlighted ASS captions.
-- **Mode 4 (`apple`)**: Apple Keynote / product-reveal style with Obsidian Dark / Alabaster Light contrast, physics springs, 3D-tilted mockups, SVG callouts, subtle SFX, and optional talking-head `<OffthreadVideo>` compositing (`video/src/styles/apple/`).
-- **Mode 5 (`mode5` / `desk`)**: Editorial graph-paper desk with top-anchored mixed `Inter` + crimson italic `Instrument Serif` captions, hand-drawn red-ink SVG markup, 8 cutout/monitor/terminal templates, tactile pen/keyboard SFX, and optional `presenter_image` avatar slot (`video/src/styles/mode5/`).
 
-All core theme palettes and fonts live in [video/src/theme.ts](video/src/theme.ts) and their isolated `video/src/styles/*` modules.
+# theme_mode: "paper" | "swiss" | "ember" | "style2" | "apple" | "mode5"
+result = build_video_from_script(
+    "SOCTRA ENGINE",
+    scenes,
+    "Local AI content engine #opensource #python",
+    Path("output/demo"),
+    theme_mode="mode5",
+)
+# result.approved stays False until you inspect result.video_path and approve
+```
+
+### 2. Render a Mode 4 (Apple Style) JSON Plan via CLI
+```powershell
+soctra render-plan path/to/plan.json --fps 30 --output output/apple_demo
+```
+
+### 3. Composite a Mode 3 Blender 3D Render with Kokoro Voice & Captions
+```python
+from pathlib import Path
+from soctra import synthesize_voice, render_blender_3d_video
+
+voice = synthesize_voice(["Built locally in Blender with zero paid APIs."], output_dir=Path("output/3d"))
+final_mp4 = render_blender_3d_video(
+    clip_or_frames=Path("output/3d/frames"),  # PNG sequence or MP4 clip
+    voice_result=voice,
+    output_path=Path("output/3d/final.mp4"),
+    fps=30,
+)
+```
+
+### 4. Transcribe Social Video Links (CLI & Python API)
+```powershell
+# Single or batch links (YouTube, Instagram, TikTok, X)
+soctra "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+soctra "https://www.instagram.com/reel/..." "https://www.tiktok.com/@user/video/..."
+
+# Keep yt-dlp current when platforms change
+soctra update-ytdlp
+```
+Useful CLI flags: `--model tiny|base|small|medium|large-v3`, `--language en`, `--output ./dir`, `--cookies cookies.txt`, `--keep-audio`, `--no-update-check`, `--fps 30|60`.
+
+```python
+from soctra import transcribe, transcribe_batch, load_config
+
+result = transcribe("https://www.youtube.com/watch?v=dQw4w9WgXcQ")
+print(result.language, result.source, result.output_files)  # txt, md, srt, json
+
+statuses = transcribe_batch(
+    ["https://youtu.be/...", "https://x.com/user/status/..."],
+    config=load_config("soctra.toml"),
+    on_progress=lambda s: print(s.job_id, s.state, s.message),
+)
+```
 
 ### Modular Agent Skills & CLI Helpers
 Invoke any visual mode or research/analysis stage directly in your coding agent via `.agents/skills/`:
@@ -99,12 +200,14 @@ Invoke any visual mode or research/analysis stage directly in your coding agent 
 
 ## Configuration (`soctra.toml`)
 
-Edit `soctra.toml` in your working directory (all fields are optional):
+All fields are optional and default to local-safe values:
+
 ```toml
-model_size = "small"   # tiny, base, small, medium, large-v2, large-v3, turbo
+# Transcription & caching
+model_size = "small"      # tiny, base, small, medium, large-v2, large-v3, turbo
 device = "cpu"
 compute_type = "int8"
-# language = "en"      # omit for auto-detect
+# language = "en"         # omit for auto-detect
 vad_filter = true
 # cookies_file = "cookies.txt"
 cache_dir = ".soctra_cache"
@@ -118,9 +221,21 @@ max_reels_per_session = 30
 max_sessions_per_day = 2
 
 [voice]
-lang = "a"
-name = "af_heart"
+lang = "a"                # a = US English, b = UK English, f = French, e = Spanish, ...
+name = "af_heart"         # e.g. af_heart, am_michael, bm_george
 speed = 1.0
+
+[audio]
+sfx_enabled = true
+sfx_relative_db = -10.0   # mixed relative to measured voice loudness
+sfx_density = "normal"    # low | normal | high
+
+[loops]
+min_beats = 5
+max_beats = 8
+max_hook_words = 10
+max_delay_beats = 2
+series_teaser = false
 
 [blender]
 width = 1080
@@ -128,6 +243,19 @@ height = 1920
 fps = 30
 render_dir = "output/blender"
 ```
+
+---
+
+## Project Layout & Spec-Driven Workflow
+
+Soctra is built using **AI-DLC + Spec-Driven Development**: every module has an approved specification in `/specs`, architectural rationale in [DECISIONS.md](DECISIONS.md), and license provenance for bundled assets in [ASSETS.md](ASSETS.md).
+
+- `soctra/` — Python engine (transcription, research, open-loop validator, Kokoro TTS, Wyzowl SFX mixer, motion QA, Remotion & Blender 3D pipelines, publish gate)
+- `video/` — Remotion React composition engine for Modes 1, 2, 4, and 5
+- `assets/` — Local CC0 sound effects (`assets/sfx/`) and license-checked visual library (`assets/library/`)
+- `.agents/skills/soctra-content-engine/SKILL.md` — Agent operating manual for end-to-end content production
+- `specs/` — Approved unit specifications (`01` through `29`)
+- `tests/` — Automated pytest suite (`pytest -v`)
 
 ---
 
@@ -141,22 +269,8 @@ By default, Soctra runs **without any login or cookies**.
 
 ## Troubleshooting
 
-- **"yt-dlp is outdated" or downloads suddenly fail:** Social platforms change frequently. Run `soctra update-ytdlp`.
-- **"No speech detected":** The video is silent, music-only, or an image post without speech; VAD filtering intentionally prevents hallucinated text.
-- **Slow CPU transcription:** Set `model_size = "tiny"` or `"base"` in `soctra.toml` for faster transcription on older CPUs.
-- **Private video / login required:** Private accounts cannot be accessed without authorization, and Soctra will report a plain-language error without crashing.
-
----
-
-## Optional 3D Style (`SafeBlenderMCP` / `smcp`)
-
-If you use the optional 3D style (`soctra.video_3d`), build `safe-blender-mcp` (`cargo build --release --locked`) and configure its `policy.toml` with `preset = "render"` and `allow_write` pointing to Soctra's `[blender].render_dir` (default `output/blender`):
-
-```toml
-preset = "render"
-read_only = false
-allow_read = ["C:\\Users\\hatim\\Downloads\\soctra\\output\\blender"]
-allow_write = ["C:\\Users\\hatim\\Downloads\\soctra\\output\\blender"]
-```
-
-Soctra's `[blender]` defaults in `soctra.toml` (`width = 1080`, `height = 1920`, `fps = 30`) match TikTok's 9:16 portrait format.
+- **`yt-dlp` outdated or downloads fail:** Social platforms change frequently — run `soctra update-ytdlp`.
+- **"No speech detected":** The video is silent, music-only, or speech-free; Silero VAD intentionally avoids hallucinated transcripts.
+- **Slow CPU transcription:** Switch `model_size = "tiny"` or `"base"` in `soctra.toml`.
+- **Blender MCP connection refused (Mode 3):** Open Blender Desktop 5.x and verify `MCP for Blender` is enabled (`N` sidebar → **MCP for Blender** → **Start MCP Server**).
+- **Private video / login required:** Private accounts cannot be accessed without authorization; Soctra reports a plain-language error without crashing.
