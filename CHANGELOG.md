@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.0 (2026-12-19)
+- **Mode 4 — Apple Keynote / Product-Reveal Style (`theme_mode="apple"`)**:
+  - Added isolated `video/src/styles/apple/` suite (`theme.ts`, `motion.ts`, `lighting.tsx`, `typography.tsx`, `transitions.tsx`, `TalkingHeadLayer.tsx`, `AppleCaptions.tsx`, `scenes.tsx`, `AppleVideo.tsx`) with Obsidian Dark + Alabaster Light invert, 4 single-hue studio glows (`blue`, `purple`, `amber`, `silver`), critically damped physics springs, blur-to-sharp text reveals, simulated frosted glass with specular light sweeps, 6 Keynote templates (`apple_hero`, `apple_callout` with animated SVG leader lines, `apple_stat`, `apple_compare`, `apple_mockup` with 3D perspective tilt, `apple_outro`), frameless safe-zone captions, and optional `<OffthreadVideo>` talking-head compositing.
+  - Added soft Apple SFX profile (`profile="apple"` in `soctra/sfx.py`), calm hold profile in `soctra/motion_check.py`, optional `30`/`60` fps override in `Root.tsx`/`soctra/video.py`, and JSON plan runner `soctra/apple_plan.py` + `soctra render-plan <plan.json>` CLI command.
+- **Mode 5 — Editorial Desk / Graph-Paper & Red-Ink Markup (`theme_mode="mode5"` / `"desk"`)**:
+  - Added isolated `video/src/styles/mode5/` suite (`theme.ts`, `ink.tsx`, `PaperStage.tsx`, `TopNarrativeCaptions.tsx`, `scenesCore.tsx`, `scenesExtra.tsx`, `scenes.tsx`, `Mode5Video.tsx`) featuring a warm ivory graph-paper canvas, top-anchored mixed `Inter` + crimson italic `Instrument Serif` live narration with `// comment` headers, animated `@remotion/paths` hand-drawn red-ink SVGs (`InkStrike`, `InkUnderline`, `InkCircle`, `InkCrossX`, `InkDashedArrow`, `RedTapeBadge`), optional bottom-right `presenter_image` slot, and 8 templates (`desk_strike_swap`, `desk_repo_card`, `desk_monitor`, `desk_terminal_install`, `desk_torn_paper`, `desk_key_card`, `desk_fallback_diagram`, `desk_social_cta`).
+  - Added tactile desk SFX profile (`profile="desk"` using Wyzowl CC0 `writing-marker-*`, `writing-pen-*`, and `keyboard-*` clips) and a Mode-5-only Kokoro cadence bump (`1.07×`) while keeping Modes 1–4 untouched.
+- **CI Stability**:
+  - Installed `video/` Node dependencies in CI and guarded missing `node_modules` in SVGO asset tests (`bugfix/ci-video-deps`).
+
 ## 0.6.0 (2026-12-18)
 - **Style 2 — Swiss Editorial Motion-Design System (`theme_mode="style2"`)**:
   - Kept **Style 1** (`paper`, `swiss`, `ember`) completely intact and added `video/src/styles/style2/` (`theme.ts`, `animations.ts`, `transitions.tsx`, `graphics.tsx`, `typography.tsx`, `media.tsx`, `scenes.tsx`, `Style2Video.tsx`).
