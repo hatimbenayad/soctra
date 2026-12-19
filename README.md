@@ -80,7 +80,14 @@ scenes = [
 result = build_video_from_script("SOCTRA ENGINE", scenes, "Local AI pipeline #python", Path("output/demo"))
 # result.approved is False until you inspect result.video_path and confirm
 ```
-Supported Remotion v2 scene types: `popup`, `panel`, `table`, `code`, `diagram`, `stat`. All palette colors, glows, and fonts live in [video/src/theme.ts](video/src/theme.ts).
+Supported video modes via `theme_mode` (or JSON plans via `soctra render-plan <plan.json> [--fps 30|60]`):
+- **Mode 1 (`paper` default, `swiss`, `ember`)**: Cardless editorial motion system in `video/src/`.
+- **Mode 2 (`style2`)**: Swiss minimalist editorial motion with mixed-weight typography, coral starbursts, and floating mockups (`video/src/styles/style2/`).
+- **Mode 3 (`soctra.video_3d`)**: Blender MCP 3D compositing with word-highlighted ASS captions.
+- **Mode 4 (`apple`)**: Apple Keynote / product-reveal style with Obsidian Dark / Alabaster Light contrast, physics springs, 3D-tilted mockups, SVG callouts, subtle SFX, and optional talking-head `<OffthreadVideo>` compositing (`video/src/styles/apple/`).
+- **Mode 5 (`mode5` / `desk`)**: Editorial graph-paper desk with top-anchored mixed `Inter` + crimson italic `Instrument Serif` captions, hand-drawn red-ink SVG markup, 8 cutout/monitor/terminal templates, tactile pen/keyboard SFX, and optional `presenter_image` avatar slot (`video/src/styles/mode5/`).
+
+All core theme palettes and fonts live in [video/src/theme.ts](video/src/theme.ts) and their isolated `video/src/styles/*` modules.
 
 ---
 
