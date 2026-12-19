@@ -26,6 +26,7 @@ class ApplePlan:
     fps: int = 30
     accent: str = "blue"
     source_video: Path | None = None
+    presenter_image: Path | None = None
     scenes: list[dict[str, Any]] = None  # type: ignore[assignment]
 
 
@@ -59,6 +60,12 @@ def load_apple_plan(plan_path: Path) -> ApplePlan:
         candidate = (p.parent / src_vid).resolve()
         src_vid = candidate if candidate.is_file() else src_vid
 
+    pres_raw = raw.get("presenter_image")
+    pres_img = Path(pres_raw) if pres_raw else None
+    if pres_img is not None and not pres_img.is_absolute():
+        candidate_p = (p.parent / pres_img).resolve()
+        pres_img = candidate_p if candidate_p.is_file() else pres_img
+
     return ApplePlan(
         title=str(raw.get("title", "Soctra Apple Keynote")).strip() or "Soctra Apple Keynote",
         caption=str(raw.get("caption", "")).strip(),
@@ -66,6 +73,7 @@ def load_apple_plan(plan_path: Path) -> ApplePlan:
         fps=fps,
         accent=accent,
         source_video=src_vid,
+        presenter_image=pres_img,
         scenes=scenes,
     )
 
@@ -248,6 +256,8 @@ def render_apple_plan(
         if verify_motion:
             if plan.theme_mode == "apple":
                 verify_rendered_motion(check_frames, min_mean_abs_diff=0.15)
+            elif plan.theme_mode in {"mode5", "desk"}:
+                verify_rendered_motion(check_frames, min_mean_abs_diff=0.25)
             else:
                 verify_rendered_motion(check_frames)
         return PipelineResult(
@@ -312,4 +322,5 @@ def render_apple_plan(
         verify_motion=verify_motion,
         fps=eff_fps,
         apple_accent=plan.accent,
+        presenter_image=plan.presenter_image,
     )

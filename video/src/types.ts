@@ -20,7 +20,15 @@ export type SceneType =
   | "apple_stat"
   | "apple_compare"
   | "apple_mockup"
-  | "apple_outro";
+  | "apple_outro"
+  | "desk_strike_swap"
+  | "desk_repo_card"
+  | "desk_monitor"
+  | "desk_terminal_install"
+  | "desk_torn_paper"
+  | "desk_key_card"
+  | "desk_fallback_diagram"
+  | "desk_social_cta";
 
 export interface WordTiming {
   word: string;
@@ -118,6 +126,7 @@ export type ExplainerProps = {
   themeMode: ThemeMode;
   fps?: number;
   sourceVideo?: string;
+  presenterImage?: string;
   appleAccent?: "blue" | "purple" | "amber" | "silver";
   scenes: SceneSpec[];
   words: WordTiming[];
