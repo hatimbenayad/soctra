@@ -13,7 +13,8 @@ from soctra.sfx import SoundEvent
 if TYPE_CHECKING:
     from soctra.video import SceneSpec
 
-HOOK_SCENE_TYPES = frozenset({"kinetic_text", "popup", "big_number", "stat", "split"})
+HOOK_SCENE_TYPES = frozenset({"kinetic_text", "popup", "big_number", "stat", "split", "apple_hero", "apple_stat"})
+APPLE_SCENE_TYPES = frozenset({"apple_hero", "apple_callout", "apple_stat", "apple_compare", "apple_mockup", "apple_outro"})
 
 
 class MotionRuleError(SoctraError):
@@ -32,6 +33,20 @@ def _scene_has_visual(scene: SceneSpec) -> bool:
         or getattr(scene, "compare_left", None)
     ):
         return True
+    if scene.type in APPLE_SCENE_TYPES:
+        return bool(
+            str(scene.title).strip()
+            or scene.body
+            or getattr(scene, "callouts", None)
+            or scene.steps
+            or scene.number is not None
+            or scene.stats
+            or scene.compare_left
+            or scene.before
+            or scene.code
+            or scene.command
+            or scene.screenshot
+        )
     if scene.type in {"kinetic_text", "popup", "list", "panel", "quote"}:
         return bool(str(scene.title).strip() or scene.body)
     if scene.type in {"diagram", "chart", "icon_grid", "code", "terminal", "split", "table", "big_number", "stat"}:
@@ -55,7 +70,15 @@ def _scene_beats(scene: SceneSpec) -> list[tuple[float, str]]:
     dur = max(0.1, scene.end - scene.start)
     beats: list[tuple[float, str]] = []
 
-    if scene.type in {"kinetic_text", "popup"}:
+    if scene.type in APPLE_SCENE_TYPES:
+        beats.append((scene.start + 0.12, "reveal" if scene.type in {"apple_hero", "apple_outro"} else "element_appear"))
+        if scene.type == "apple_stat":
+            beats.append((scene.start + min(0.25, dur * 0.2), "number_count"))
+        if dur > 1.8:
+            beats.append((scene.start + dur * 0.48, "element_appear"))
+        if dur > 3.2:
+            beats.append((scene.start + dur * 0.76, "element_appear"))
+    elif scene.type in {"kinetic_text", "popup"}:
         words = scene.title.split()
         word_window = dur * 0.42
         for i in range(1, len(words), 2):
@@ -119,7 +142,12 @@ def _scene_beats(scene: SceneSpec) -> list[tuple[float, str]]:
     return beats
 
 
-def validate_motion_rules(scenes: list[SceneSpec], total_duration: float) -> list[SoundEvent]:
+def validate_motion_rules(
+    scenes: list[SceneSpec],
+    total_duration: float,
+    *,
+    motion_profile: str = "default",
+) -> list[SoundEvent]:
     """Validate hard motion rules and emit sync-ready SoundEvents."""
     if not scenes:
         raise MotionRuleError("Cannot validate an empty scene list.")
@@ -176,7 +204,8 @@ def validate_motion_rules(scenes: list[SceneSpec], total_duration: float) -> lis
         checkpoints = sorted({scene.start, *[b[0] for b in beats], scene.end})
         max_gap = max(b - a for a, b in zip(checkpoints, checkpoints[1:]))
         # Note: continuous camera push-in runs on every scene, and checkpoints check discrete beats
-        if dur > 2.2 and max_gap > 1.85:
+        max_allowed_gap = 2.6 if motion_profile == "apple" else 1.85
+        if dur > 2.2 and max_gap > max_allowed_gap:
             raise MotionRuleError(
                 f"Rule 1 (Motion every 1-1.5s): Scene {idx + 1} ('{scene.title}') has a {max_gap:.2f}s "
                 "gap without a new visual beat."
