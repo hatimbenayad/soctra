@@ -41,3 +41,12 @@ Use this skill when asked to research trending topics and produce short vertical
 1. Show the finished video and caption to the user first.
 2. Only after the user explicitly says yes, upload it through the browser to TikTok.
 3. **Never post without explicit human approval.**
+
+## Mode 5 (`theme_mode="mode5"` / `"desk"`) Subject-Driven Directing Guide
+When producing a **Mode 5 (Editorial Desk)** video, NEVER reuse hardcoded motifs from past demos (no default AI orbs, no fake offline toasts, no fake `Ctrl+V` / `Installed` bars when unrelated). Compose every scene's props dynamically to match the topic:
+- Pick only the `desk_*` templates that fit the story (`desk_strike_swap`, `desk_repo_card`, `desk_monitor`, `desk_torn_paper`, `desk_terminal_install`, `desk_key_card`, `desk_fallback_diagram`, `desk_social_cta`).
+- Set `visual_kind` (`"icon"`, `"screenshot"`, `"badge_grid"`, `"none"`, or `"orb"` ONLY for voice/orb topics) and `icon` / `desk_meta.icon` (`shield`, `database`, `code`, `dollar`, `chart`, `lock`, `rocket`, `cpu`, `mail`, `calendar`, etc.).
+- On `desk_monitor`, choose `screen_kind` to match what is being discussed: `"code"` (syntax-highlighted editor + `desk_meta.callout`), `"chart"` (animated `bars`), `"inbox"` (red-circled row), `"calendar"`, `"screenshot"`, or `"app"`.
+- On `desk_fallback_diagram`, populate `desk_meta.diagram` (`top_label`, `top_status`, `left_node`, `left_icon`, `right_node`, `right_icon`, and optional `toast_title`/`toast_sub`) specifically for the topic's architecture or comparison.
+- On `desk_terminal_install`, set `desk_meta.show_progress` / `progress_label` / `show_keycaps` only when relevant to the subject.
+- Control hand-drawn crimson pen emphasis per scene via `ink_markup` (`"auto"`, `"strike"`, `"circle"`, `"underline"`, `"double_underline"`, `"cross_x"`, `"arrow"`, `"none"`).
