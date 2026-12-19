@@ -186,6 +186,14 @@ def _build_scene_spec_from_dict(item: dict[str, Any], start: float, end: float) 
         accent_color=item.get("accent_color"),
         talking_head_mode=item.get("talking_head_mode"),
         transition=item.get("transition"),
+        visual_kind=item.get("visual_kind"),
+        screen_kind=item.get("screen_kind"),
+        ink_markup=item.get("ink_markup"),
+        desk_meta=dict(item.get("desk_meta") or {}),
+        icon=item.get("icon"),
+        bars=list(item.get("bars") or []),
+        tiles=list(item.get("tiles") or []),
+        rows=list(item.get("rows") or []),
     )
 
 
@@ -308,6 +316,14 @@ def render_apple_plan(
                 accent_color=item.get("accent_color"),
                 talking_head_mode=item.get("talking_head_mode"),
                 transition=item.get("transition"),
+                visual_kind=item.get("visual_kind"),
+                screen_kind=item.get("screen_kind"),
+                ink_markup=item.get("ink_markup"),
+                desk_meta=dict(item.get("desk_meta") or {}),
+                icon=item.get("icon"),
+                bars=list(item.get("bars") or []),
+                tiles=list(item.get("tiles") or []),
+                rows=list(item.get("rows") or []),
             )
         )
 

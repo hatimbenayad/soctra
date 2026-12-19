@@ -117,6 +117,10 @@ export interface SceneSpec {
   accentColor?: "blue" | "purple" | "amber" | "silver";
   talkingHeadMode?: "full" | "pip_top" | "pip_corner" | "hidden";
   transition?: "focus_fade" | "match_zoom" | "mask_wipe";
+  visualKind?: "none" | "icon" | "screenshot" | "badge_grid" | "chart" | "orb";
+  screenKind?: "app" | "code" | "inbox" | "chart" | "calendar" | "screenshot";
+  inkMarkup?: "auto" | "strike" | "circle" | "underline" | "double_underline" | "cross_x" | "arrow" | "none";
+  deskMeta?: Record<string, unknown>;
 }
 
 export type ExplainerProps = {

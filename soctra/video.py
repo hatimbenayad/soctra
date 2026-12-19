@@ -103,6 +103,10 @@ class SceneSpec:
     accent_color: str | None = None
     talking_head_mode: str | None = None
     transition: str | None = None
+    visual_kind: str | None = None
+    screen_kind: str | None = None
+    ink_markup: str | None = None
+    desk_meta: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
@@ -189,6 +193,14 @@ class SceneSpec:
             payload["talkingHeadMode"] = self.talking_head_mode
         if self.transition is not None:
             payload["transition"] = self.transition
+        if self.visual_kind is not None:
+            payload["visualKind"] = self.visual_kind
+        if self.screen_kind is not None:
+            payload["screenKind"] = self.screen_kind
+        if self.ink_markup is not None:
+            payload["inkMarkup"] = self.ink_markup
+        if self.desk_meta:
+            payload["deskMeta"] = self.desk_meta
         return payload
 
 

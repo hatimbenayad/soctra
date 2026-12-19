@@ -40,6 +40,14 @@ Add **Mode 5** (`theme_mode="mode5"`, alias `"desk"`): a bright, tactile graph-p
    - New `profile="desk"` in `soctra/sfx.py` maps reveals/annotations to Wyzowl CC0 `writing-marker-draw`, `writing-pen-tick`, `writing-marker-tick`, `keyboard-letter-soft`, `keyboard-return-medium`, `swish-medium`, and `tone-ding-high`.
    - `soctra render-plan` supports `"theme_mode": "mode5"` (or `"desk"`) seamlessly alongside Mode 4.
 
+## Subject-Driven Dynamic Composition (No Hardcoded Topic Props)
+Every Mode 5 template must adapt dynamically to whatever subject the video covers (code, databases, finance, security, science, hardware, AI, design, etc.) via optional per-scene props:
+- `visual_kind`: `"none" | "icon" | "screenshot" | "badge_grid" | "chart" | "orb"` (defaults to `"icon"` or `"none"` — **never forces an AI orb** unless explicitly requested).
+- `screen_kind` (for `desk_monitor`): `"app" | "code" | "inbox" | "chart" | "calendar" | "screenshot"`.
+- `ink_markup`: `"auto" | "strike" | "circle" | "underline" | "double_underline" | "cross_x" | "arrow" | "none"`.
+- `desk_meta` (`dict[str, Any]` → `deskMeta`): subject-specific overrides including `icon` (Lucide icon name), `orb_label`, `show_progress`, `progress_label`, `show_keycaps`, `stamp`, `diagram` (`top_label`, `top_status`, `left_node`, `left_sub`, `right_node`, `right_sub`, `toast_title`, `toast_sub`, `cross_top`, `circle_right`), and `bars` for monitor charts.
+- `.agents/skills/soctra-content-engine/SKILL.md` documents the Mode 5 directing guide so any AI agent composes topic-relevant props instead of repeating generic placeholders.
+
 ## Tests & Verification
 - Unit tests in `tests/test_mode5_desk.py` covering all 8 `desk_*` scene types, `profile="desk"` pen/keyboard SFX selection, Mode 5 `1.07` speed bump (and Mode 1–4 preservation at `1.0`), `presenter_image` staging, and `load_apple_plan` / `render_plan` Mode 5 support.
 - Full `pytest -q` and `npx tsc --noEmit` must pass with 0 failures.
