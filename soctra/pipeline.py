@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 import threading
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable
 
@@ -56,6 +56,10 @@ class ScriptScene:
     sublabel: str | None = None
     compare_left: list[str] = field(default_factory=list)
     compare_right: list[str] = field(default_factory=list)
+    callouts: list[dict[str, str]] = field(default_factory=list)
+    accent_color: str | None = None
+    talking_head_mode: str | None = None
+    transition: str | None = None
 
 
 @dataclass
@@ -109,6 +113,10 @@ def build_video_from_script(
     verify_motion: bool = True,
     illustration_family: str | None = None,
     allow_mixed_families: bool = False,
+    fps: int | None = None,
+    source_video: Path | None = None,
+    apple_accent: str | None = None,
+    presenter_image: Path | None = None,
 ) -> PipelineResult:
     """Run voice -> scene timing -> Remotion render + SFX -> 0.5s motion check, pausing for approval."""
     if not scenes:
@@ -118,6 +126,9 @@ def build_video_from_script(
             raise SoctraError(f"Scene {idx + 1} has empty narration.")
 
     cfg = config or load_config()
+    # Mode 5 (Editorial Desk) uses a slightly snappier voice pace (1.07x) unless user already customized speed.
+    if theme_mode in {"mode5", "desk"} and abs(cfg.voice.speed - 1.0) < 1e-6:
+        cfg = replace(cfg, voice=replace(cfg.voice, speed=1.07))
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -175,6 +186,10 @@ def build_video_from_script(
                 sublabel=scene.sublabel,
                 compare_left=scene.compare_left,
                 compare_right=scene.compare_right,
+                callouts=scene.callouts,
+                accent_color=scene.accent_color,
+                talking_head_mode=scene.talking_head_mode,
+                transition=scene.transition,
             )
         )
 
@@ -189,12 +204,21 @@ def build_video_from_script(
         enforce_motion_rules=verify_motion,
         illustration_family=illustration_family,
         allow_mixed_families=allow_mixed_families,
+        fps=fps,
+        source_video=source_video,
+        apple_accent=apple_accent,
+        presenter_image=presenter_image,
     )
 
     _emit(on_progress, "extracting_frames", 0.85, "Extracting 0.5s check frames and verifying motion")
     check_frames = extract_interval_frames(video_path, out_dir / f"{stem}_frames", interval_sec=0.5)
     if verify_motion:
-        verify_rendered_motion(check_frames)
+        if theme_mode == "apple":
+            verify_rendered_motion(check_frames, min_mean_abs_diff=0.15)
+        elif theme_mode in {"mode5", "desk"}:
+            verify_rendered_motion(check_frames, min_mean_abs_diff=0.25)
+        else:
+            verify_rendered_motion(check_frames)
 
     result = PipelineResult(
         video_path=video_path,

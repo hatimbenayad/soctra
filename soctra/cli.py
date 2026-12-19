@@ -19,13 +19,14 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "targets",
         nargs="+",
-        help="One or more video URLs (YouTube, Instagram, TikTok, X), or 'update-ytdlp'.",
+        help="One or more video URLs, 'update-ytdlp', or 'render-plan <plan.json>'.",
     )
     parser.add_argument("--config", type=Path, default=None, help="Path to soctra.toml config file.")
     parser.add_argument("--model", dest="model_size", default=None, help="Whisper model size (default: small).")
     parser.add_argument("--language", default=None, help="Force spoken language code (e.g. en, fr).")
     parser.add_argument("--cookies", dest="cookies_file", type=Path, default=None, help="Optional cookies.txt path.")
     parser.add_argument("--output", dest="output_dir", type=Path, default=None, help="Output directory.")
+    parser.add_argument("--fps", type=int, choices=[30, 60], default=None, help="Override video FPS (30 or 60).")
     parser.add_argument("--keep-audio", action="store_true", default=None, help="Keep temporary audio files.")
     parser.add_argument("--no-update-check", action="store_true", help="Skip startup yt-dlp update check.")
     return parser
@@ -40,6 +41,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         stream = sys.stdout if ok else sys.stderr
         print(message, file=stream)
         return 0 if ok else 1
+
+    if len(args.targets) == 2 and args.targets[0] == "render-plan":
+        from soctra.apple_plan import render_apple_plan
+
+        try:
+            cfg = load_config(config_path=args.config)
+            res = render_apple_plan(Path(args.targets[1]), output_dir=args.output_dir, fps=args.fps, config=cfg)
+            print(f"Rendered Mode 4 video: {res.video_path}")
+            return 0
+        except SoctraError as exc:
+            print(f"Render failed: {exc}", file=sys.stderr)
+            return 1
 
     overrides = {
         "model_size": args.model_size,

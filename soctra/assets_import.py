@@ -4,6 +4,7 @@ import hashlib
 import html
 import json
 import re
+import shutil
 import subprocess
 import tempfile
 import zipfile
@@ -12,7 +13,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from soctra.models import SoctraError
+from soctra.models import SoctraError, ToolMissingError
 
 DEFAULT_VIDEO_DIR = Path(__file__).resolve().parent.parent / "video"
 CLEAN_SVG_SCRIPT = DEFAULT_VIDEO_DIR / "scripts" / "clean_svg.mjs"
@@ -351,11 +352,23 @@ def auto_tags_from_filename(filename: str) -> list[str]:
     return [p for p in parts if p not in {"svg", "icon", "doodle", "web", "hero"}]
 
 
-def run_svgo_batch(jobs: list[dict[str, Any]], video_dir: Path | None = None) -> list[dict[str, Any]]:
-    vdir = video_dir or DEFAULT_VIDEO_DIR
+def _require_svgo_env(vdir: Path) -> Path:
+    """Verify Node.js, clean_svg.mjs, and installed svgo package exist."""
+    if shutil.which("node") is None:
+        raise ToolMissingError("Node.js is required for SVG cleaning. Install Node.js 20+.")
     script = vdir / "scripts" / "clean_svg.mjs"
     if not script.is_file():
         raise SoctraError(f"SVG cleaner script missing: {script}")
+    if not (vdir / "node_modules" / "svgo").is_dir():
+        raise ToolMissingError(
+            f"SVGO npm dependency is not installed in '{vdir}'. Run: cd {vdir} && npm install"
+        )
+    return script
+
+
+def run_svgo_batch(jobs: list[dict[str, Any]], video_dir: Path | None = None) -> list[dict[str, Any]]:
+    vdir = video_dir or DEFAULT_VIDEO_DIR
+    script = _require_svgo_env(vdir)
 
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as tmp:
         json.dump(jobs, tmp)
@@ -382,7 +395,7 @@ def extract_iconify_svgs(
     video_dir: Path | None = None,
 ) -> list[dict[str, Any]]:
     vdir = video_dir or DEFAULT_VIDEO_DIR
-    script = vdir / "scripts" / "clean_svg.mjs"
+    script = _require_svgo_env(vdir)
     req_list = [{"name": name, "outName": f"{name}.svg"} for name, _ in icons]
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as tmp:
         json.dump(req_list, tmp)

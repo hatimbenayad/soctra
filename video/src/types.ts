@@ -14,7 +14,21 @@ export type SceneType =
   | "chart"
   | "popup"
   | "panel"
-  | "stat";
+  | "stat"
+  | "apple_hero"
+  | "apple_callout"
+  | "apple_stat"
+  | "apple_compare"
+  | "apple_mockup"
+  | "apple_outro"
+  | "desk_strike_swap"
+  | "desk_repo_card"
+  | "desk_monitor"
+  | "desk_terminal_install"
+  | "desk_torn_paper"
+  | "desk_key_card"
+  | "desk_fallback_diagram"
+  | "desk_social_cta";
 
 export interface WordTiming {
   word: string;
@@ -34,6 +48,11 @@ export interface BarItem {
   label: string;
   value: number;
   suffix?: string;
+}
+
+export interface CalloutItem {
+  label: string;
+  detail?: string;
 }
 
 export interface TileItem {
@@ -94,6 +113,10 @@ export interface SceneSpec {
   after?: string[];
   tiles?: TileItem[];
   quoteAuthor?: string;
+  callouts?: CalloutItem[];
+  accentColor?: "blue" | "purple" | "amber" | "silver";
+  talkingHeadMode?: "full" | "pip_top" | "pip_corner" | "hidden";
+  transition?: "focus_fade" | "match_zoom" | "mask_wipe";
 }
 
 export type ExplainerProps = {
@@ -101,6 +124,10 @@ export type ExplainerProps = {
   audioFile: string;
   totalDuration: number;
   themeMode: ThemeMode;
+  fps?: number;
+  sourceVideo?: string;
+  presenterImage?: string;
+  appleAccent?: "blue" | "purple" | "amber" | "silver";
   scenes: SceneSpec[];
   words: WordTiming[];
   resolvedAssets?: Record<string, ResolvedAssetPayload>;
