@@ -33,6 +33,13 @@ VALID_SCENE_TYPES = frozenset(
         "popup",
         "panel",
         "stat",
+        # Mode 4 (Apple Keynote) templates
+        "apple_hero",
+        "apple_callout",
+        "apple_stat",
+        "apple_compare",
+        "apple_mockup",
+        "apple_outro",
     }
 )
 MIN_DIAGRAM_STEPS = 2
@@ -83,6 +90,10 @@ class SceneSpec:
     sublabel: str | None = None
     compare_left: list[str] = field(default_factory=list)
     compare_right: list[str] = field(default_factory=list)
+    callouts: list[dict[str, str]] = field(default_factory=list)
+    accent_color: str | None = None
+    talking_head_mode: str | None = None
+    transition: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
@@ -161,6 +172,14 @@ class SceneSpec:
             payload["compareLeft"] = self.compare_left
         if self.compare_right:
             payload["compareRight"] = self.compare_right
+        if self.callouts:
+            payload["callouts"] = self.callouts
+        if self.accent_color is not None:
+            payload["accentColor"] = self.accent_color
+        if self.talking_head_mode is not None:
+            payload["talkingHeadMode"] = self.talking_head_mode
+        if self.transition is not None:
+            payload["transition"] = self.transition
         return payload
 
 
@@ -198,6 +217,9 @@ def render_video(
     enforce_motion_rules: bool = True,
     illustration_family: str | None = None,
     allow_mixed_families: bool = False,
+    fps: int | None = None,
+    source_video: Path | None = None,
+    apple_accent: str | None = None,
 ) -> Path:
     """Render a 1080x1920 Remotion video synced to Kokoro voice, keyword captions, and SFX."""
     if not scenes:
@@ -205,10 +227,12 @@ def render_video(
     for idx, scene in enumerate(scenes):
         _validate_scene(idx, scene)
 
-    if theme_mode not in {"swiss", "paper", "ember", "style2", "dark", "light"}:
+    if theme_mode not in {"swiss", "paper", "ember", "style2", "apple", "dark", "light"}:
         raise SoctraError(
-            f"Unsupported theme_mode '{theme_mode}'. Must be 'paper', 'swiss', 'ember', or 'style2'."
+            f"Unsupported theme_mode '{theme_mode}'. Must be 'paper', 'swiss', 'ember', 'style2', or 'apple'."
         )
+    if fps is not None and fps not in {30, 60}:
+        raise SoctraError(f"Unsupported fps '{fps}'. Must be 30 or 60.")
 
     audio_src = Path(voice_result.audio_path)
     timing_src = Path(voice_result.timing_json_path)
@@ -238,7 +262,12 @@ def render_video(
     caption_words = [cw.to_dict() for cw in classify_caption_keywords(word_objs, forced_keywords=forced_kws or None)]
     total_duration = float(timing_data.get("total_duration", voice_result.total_duration))
 
-    sound_events = validate_motion_rules(scenes, total_duration) if enforce_motion_rules else []
+    motion_profile = "apple" if theme_mode == "apple" else "default"
+    sound_events = (
+        validate_motion_rules(scenes, total_duration, motion_profile=motion_profile)
+        if enforce_motion_rules
+        else []
+    )
 
     cfg = config or load_config()
     audio_cfg: AudioConfig = cfg.audio
@@ -255,20 +284,34 @@ def render_video(
     run_id = uuid.uuid4().hex[:8]
     staged_audio_name = f"staged_{run_id}.wav"
     staged_audio_path = public_dir / staged_audio_name
+    staged_video_name: str | None = None
+    staged_video_path: Path | None = None
     props_path = remotion_dir / f"staged_props_{run_id}.json"
     out_file = Path(output_path).resolve()
     out_file.parent.mkdir(parents=True, exist_ok=True)
 
     try:
+        if source_video is not None:
+            src_vid = Path(source_video)
+            if not src_vid.is_file():
+                raise SoctraError(f"Source talking-head video not found: {src_vid}")
+            staged_video_name = f"staged_vid_{run_id}{src_vid.suffix}"
+            staged_video_path = public_dir / staged_video_name
+            shutil.copy2(src_vid, staged_video_path)
+
         if audio_cfg.sfx_enabled and sound_events:
             catalogue = load_sfx_catalogue(audio_cfg.sfx_dir)
             voice_lufs = measure_audio_lufs(audio_src)
+            sfx_profile = "apple" if theme_mode == "apple" else "default"
+            eff_rel_db = min(audio_cfg.sfx_relative_db, -14.0) if theme_mode == "apple" else audio_cfg.sfx_relative_db
+            eff_density = "low" if theme_mode == "apple" else audio_cfg.sfx_density
             cues = plan_sound_cues(
                 sound_events,
                 catalogue,
                 voice_lufs=voice_lufs,
-                sfx_relative_db=audio_cfg.sfx_relative_db,
-                density=audio_cfg.sfx_density,
+                sfx_relative_db=eff_rel_db,
+                density=eff_density,
+                profile=sfx_profile,
             )
             bgm = audio_cfg.bgm_path if audio_cfg.bgm_enabled else None
             mix_video_audio(audio_src, cues, word_objs, staged_audio_path, bgm_path=bgm, audio_cfg=audio_cfg)
@@ -277,7 +320,7 @@ def render_video(
             staged_audio_path = public_dir / staged_audio_name
             shutil.copy2(audio_src, staged_audio_path)
 
-        props = {
+        props: dict[str, Any] = {
             "title": title,
             "audioFile": staged_audio_name,
             "totalDuration": total_duration,
@@ -286,6 +329,12 @@ def render_video(
             "words": caption_words,
             "resolvedAssets": resolved_assets,
         }
+        if fps is not None:
+            props["fps"] = fps
+        if staged_video_name is not None:
+            props["sourceVideo"] = staged_video_name
+        if apple_accent is not None:
+            props["appleAccent"] = apple_accent
         props_path.write_text(json.dumps(props, indent=2, ensure_ascii=False), encoding="utf-8")
 
         cmd = [
@@ -304,4 +353,6 @@ def render_video(
         return out_file
     finally:
         staged_audio_path.unlink(missing_ok=True)
+        if staged_video_path is not None:
+            staged_video_path.unlink(missing_ok=True)
         props_path.unlink(missing_ok=True)

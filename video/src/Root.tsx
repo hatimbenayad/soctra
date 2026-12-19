@@ -32,10 +32,11 @@ export const RemotionRoot: React.FC = () => {
       height={THEME.height}
       defaultProps={defaultProps}
       calculateMetadata={({ props }) => {
-        const frames = Math.max(1, Math.ceil((props.totalDuration || 5) * THEME.fps));
+        const effectiveFps = props.fps === 60 ? 60 : THEME.fps;
+        const frames = Math.max(1, Math.ceil((props.totalDuration || 5) * effectiveFps));
         return {
           durationInFrames: frames,
-          fps: THEME.fps,
+          fps: effectiveFps,
           width: THEME.width,
           height: THEME.height,
         };

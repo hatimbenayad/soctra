@@ -6,6 +6,7 @@ import { DiagramCard } from "./components/DiagramCard";
 import { KineticTextScene } from "./components/KineticTextScene";
 import { SceneFrame } from "./components/SceneFrame";
 import { WordCaptions } from "./components/WordCaptions";
+import { AppleKeynoteVideo } from "./styles/apple/AppleVideo";
 import { Style2Video } from "./styles/style2/Style2Video";
 import { getPalette, THEME } from "./theme";
 import type { ExplainerProps, SceneSpec } from "./types";
@@ -143,6 +144,9 @@ const Style1Video: React.FC<ExplainerProps> = ({
 };
 
 export const ExplainerVideo: React.FC<ExplainerProps> = (props) => {
+  if (props.themeMode === "apple") {
+    return <AppleKeynoteVideo {...props} />;
+  }
   if (props.themeMode === "style2") {
     return <Style2Video {...props} />;
   }

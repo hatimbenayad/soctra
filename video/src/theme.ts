@@ -5,7 +5,7 @@ import { loadFont as loadPlexMono } from "@remotion/google-fonts/IBMPlexMono";
 import { loadFont as loadJetBrainsMono } from "@remotion/google-fonts/JetBrainsMono";
 import { loadFont as loadSora } from "@remotion/google-fonts/Sora";
 
-export type ThemeMode = "swiss" | "paper" | "ember" | "style2" | "dark" | "light";
+export type ThemeMode = "swiss" | "paper" | "ember" | "style2" | "apple" | "dark" | "light";
 export type CanonicalTheme = "swiss" | "paper" | "ember";
 export type ThemePalette = Palette;
 

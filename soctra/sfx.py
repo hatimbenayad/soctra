@@ -78,6 +78,53 @@ _EVENT_VARIANT_POOLS: dict[str, tuple[str, ...]] = {
     ),
 }
 
+_APPLE_EVENT_VARIANT_POOLS: dict[str, tuple[str, ...]] = {
+    "transition": (
+        "whoosh-fast-soft",
+        "whoosh-medium-soft",
+        "swish-medium",
+    ),
+    "element_appear": (
+        "click-tap-soft",
+        "click-hover-soft",
+        "shimmer-short-soft",
+    ),
+    "number_count": (
+        "data-tick",
+        "click-tap-soft",
+        "tone-ding-mid",
+    ),
+    "warning": (
+        "notification-attention-soft",
+        "click-tap-soft",
+    ),
+    "reveal": (
+        "shimmer-short-soft",
+        "whoosh-fast-soft",
+        "impact-light-soft",
+    ),
+    "keyword_pop": (
+        "click-hover-soft",
+        "click-tap-soft",
+    ),
+    "keystroke": (
+        "keyboard-letter-soft",
+        "click-tap-soft",
+    ),
+    "end_sting": (
+        "sting-minimal-short",
+        "sting-airy-short",
+    ),
+    "loop_open": (
+        "riser-1s-soft",
+        "data-tick",
+    ),
+    "loop_reveal": (
+        "shimmer-short-soft",
+        "impact-light-soft",
+    ),
+}
+
 _MICRO_EVENTS = frozenset({"element_appear", "keyword_pop", "keystroke"})
 _DENSITY_MIN_GAP_SEC = {"low": 0.90, "medium": 0.45, "high": 0.20}
 
@@ -241,10 +288,14 @@ def plan_sound_cues(
     voice_lufs: float,
     sfx_relative_db: float = -10.0,
     density: str = "medium",
+    profile: str = "default",
 ) -> list[SoundCue]:
     """Select, rotate, throttle, and sync-align SFX cues relative to voice loudness."""
     by_id = {entry.id: entry for entry in catalogue}
     min_micro_gap = _DENSITY_MIN_GAP_SEC.get(density, 0.45)
+    if profile == "apple":
+        min_micro_gap = max(min_micro_gap, 0.85)
+    pools = _APPLE_EVENT_VARIANT_POOLS if profile == "apple" else _EVENT_VARIANT_POOLS
 
     sorted_events = sorted(events, key=lambda e: e.time)
     cues: list[SoundCue] = []
@@ -256,7 +307,7 @@ def plan_sound_cues(
         if ev.kind in _MICRO_EVENTS and (ev.time - last_micro_time) < min_micro_gap:
             continue
 
-        pool_ids = _EVENT_VARIANT_POOLS.get(ev.kind, _EVENT_VARIANT_POOLS["element_appear"])
+        pool_ids = pools.get(ev.kind, pools["element_appear"])
         candidates = [by_id[sid] for sid in pool_ids if sid in by_id]
         if not candidates:
             candidates = catalogue
