@@ -40,6 +40,15 @@ VALID_SCENE_TYPES = frozenset(
         "apple_compare",
         "apple_mockup",
         "apple_outro",
+        # Mode 5 (Editorial Desk / Paper Whiteboard) templates
+        "desk_strike_swap",
+        "desk_repo_card",
+        "desk_monitor",
+        "desk_terminal_install",
+        "desk_torn_paper",
+        "desk_key_card",
+        "desk_fallback_diagram",
+        "desk_social_cta",
     }
 )
 MIN_DIAGRAM_STEPS = 2
@@ -220,6 +229,7 @@ def render_video(
     fps: int | None = None,
     source_video: Path | None = None,
     apple_accent: str | None = None,
+    presenter_image: Path | None = None,
 ) -> Path:
     """Render a 1080x1920 Remotion video synced to Kokoro voice, keyword captions, and SFX."""
     if not scenes:
@@ -227,9 +237,9 @@ def render_video(
     for idx, scene in enumerate(scenes):
         _validate_scene(idx, scene)
 
-    if theme_mode not in {"swiss", "paper", "ember", "style2", "apple", "dark", "light"}:
+    if theme_mode not in {"swiss", "paper", "ember", "style2", "apple", "mode5", "desk", "dark", "light"}:
         raise SoctraError(
-            f"Unsupported theme_mode '{theme_mode}'. Must be 'paper', 'swiss', 'ember', 'style2', or 'apple'."
+            f"Unsupported theme_mode '{theme_mode}'. Must be 'paper', 'swiss', 'ember', 'style2', 'apple', or 'mode5'."
         )
     if fps is not None and fps not in {30, 60}:
         raise SoctraError(f"Unsupported fps '{fps}'. Must be 30 or 60.")
@@ -286,6 +296,8 @@ def render_video(
     staged_audio_path = public_dir / staged_audio_name
     staged_video_name: str | None = None
     staged_video_path: Path | None = None
+    staged_presenter_name: str | None = None
+    staged_presenter_path: Path | None = None
     props_path = remotion_dir / f"staged_props_{run_id}.json"
     out_file = Path(output_path).resolve()
     out_file.parent.mkdir(parents=True, exist_ok=True)
@@ -299,12 +311,29 @@ def render_video(
             staged_video_path = public_dir / staged_video_name
             shutil.copy2(src_vid, staged_video_path)
 
+        if presenter_image is not None:
+            src_pres = Path(presenter_image)
+            if not src_pres.is_file():
+                raise SoctraError(f"Presenter avatar image not found: {src_pres}")
+            staged_presenter_name = f"staged_pres_{run_id}{src_pres.suffix}"
+            staged_presenter_path = public_dir / staged_presenter_name
+            shutil.copy2(src_pres, staged_presenter_path)
+
         if audio_cfg.sfx_enabled and sound_events:
             catalogue = load_sfx_catalogue(audio_cfg.sfx_dir)
             voice_lufs = measure_audio_lufs(audio_src)
-            sfx_profile = "apple" if theme_mode == "apple" else "default"
-            eff_rel_db = min(audio_cfg.sfx_relative_db, -14.0) if theme_mode == "apple" else audio_cfg.sfx_relative_db
-            eff_density = "low" if theme_mode == "apple" else audio_cfg.sfx_density
+            if theme_mode == "apple":
+                sfx_profile = "apple"
+                eff_rel_db = min(audio_cfg.sfx_relative_db, -14.0)
+                eff_density = "low"
+            elif theme_mode in {"mode5", "desk"}:
+                sfx_profile = "desk"
+                eff_rel_db = audio_cfg.sfx_relative_db
+                eff_density = audio_cfg.sfx_density
+            else:
+                sfx_profile = "default"
+                eff_rel_db = audio_cfg.sfx_relative_db
+                eff_density = audio_cfg.sfx_density
             cues = plan_sound_cues(
                 sound_events,
                 catalogue,
@@ -333,6 +362,8 @@ def render_video(
             props["fps"] = fps
         if staged_video_name is not None:
             props["sourceVideo"] = staged_video_name
+        if staged_presenter_name is not None:
+            props["presenterImage"] = staged_presenter_name
         if apple_accent is not None:
             props["appleAccent"] = apple_accent
         props_path.write_text(json.dumps(props, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -355,4 +386,6 @@ def render_video(
         staged_audio_path.unlink(missing_ok=True)
         if staged_video_path is not None:
             staged_video_path.unlink(missing_ok=True)
+        if staged_presenter_path is not None:
+            staged_presenter_path.unlink(missing_ok=True)
         props_path.unlink(missing_ok=True)

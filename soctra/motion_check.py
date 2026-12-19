@@ -13,8 +13,22 @@ from soctra.sfx import SoundEvent
 if TYPE_CHECKING:
     from soctra.video import SceneSpec
 
-HOOK_SCENE_TYPES = frozenset({"kinetic_text", "popup", "big_number", "stat", "split", "apple_hero", "apple_stat"})
+HOOK_SCENE_TYPES = frozenset(
+    {"kinetic_text", "popup", "big_number", "stat", "split", "apple_hero", "apple_stat", "desk_strike_swap", "desk_repo_card"}
+)
 APPLE_SCENE_TYPES = frozenset({"apple_hero", "apple_callout", "apple_stat", "apple_compare", "apple_mockup", "apple_outro"})
+DESK_SCENE_TYPES = frozenset(
+    {
+        "desk_strike_swap",
+        "desk_repo_card",
+        "desk_monitor",
+        "desk_terminal_install",
+        "desk_torn_paper",
+        "desk_key_card",
+        "desk_fallback_diagram",
+        "desk_social_cta",
+    }
+)
 
 
 class MotionRuleError(SoctraError):
@@ -33,6 +47,18 @@ def _scene_has_visual(scene: SceneSpec) -> bool:
         or getattr(scene, "compare_left", None)
     ):
         return True
+    if scene.type in DESK_SCENE_TYPES:
+        return bool(
+            str(scene.title).strip()
+            or scene.body
+            or scene.steps
+            or scene.before
+            or scene.compare_left
+            or scene.command
+            or scene.code
+            or scene.screenshot
+            or scene.number is not None
+        )
     if scene.type in APPLE_SCENE_TYPES:
         return bool(
             str(scene.title).strip()
@@ -70,7 +96,20 @@ def _scene_beats(scene: SceneSpec) -> list[tuple[float, str]]:
     dur = max(0.1, scene.end - scene.start)
     beats: list[tuple[float, str]] = []
 
-    if scene.type in APPLE_SCENE_TYPES:
+    if scene.type in DESK_SCENE_TYPES:
+        beats.append((scene.start + 0.14, "reveal"))
+        step = 1.25
+        cursor = scene.start + step
+        tick_idx = 0
+        while cursor < scene.end - 0.35:
+            if scene.type in {"desk_terminal_install", "desk_key_card"}:
+                kind = "keystroke" if tick_idx % 2 == 0 else "number_count"
+            else:
+                kind = "element_appear" if tick_idx % 2 == 0 else "reveal"
+            beats.append((cursor, kind))
+            cursor += step
+            tick_idx += 1
+    elif scene.type in APPLE_SCENE_TYPES:
         beats.append((scene.start + 0.12, "reveal" if scene.type in {"apple_hero", "apple_outro"} else "element_appear"))
         if scene.type == "apple_stat":
             beats.append((scene.start + min(0.25, dur * 0.2), "number_count"))

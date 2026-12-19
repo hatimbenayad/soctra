@@ -125,6 +125,55 @@ _APPLE_EVENT_VARIANT_POOLS: dict[str, tuple[str, ...]] = {
     ),
 }
 
+_DESK_EVENT_VARIANT_POOLS: dict[str, tuple[str, ...]] = {
+    "transition": (
+        "swish-medium",
+        "whoosh-fast-soft",
+        "whoosh-medium-soft",
+    ),
+    "element_appear": (
+        "writing-pen-tick",
+        "writing-marker-tick",
+        "click-tap-soft",
+    ),
+    "number_count": (
+        "tone-ding-high",
+        "data-tick",
+        "writing-pen-tick",
+    ),
+    "warning": (
+        "writing-marker-draw",
+        "notification-attention-soft",
+    ),
+    "reveal": (
+        "writing-marker-draw",
+        "writing-pen-draw",
+        "writing-highlighter",
+    ),
+    "keyword_pop": (
+        "writing-pen-tick",
+        "click-tap-soft",
+    ),
+    "keystroke": (
+        "keyboard-letter-soft",
+        "keyboard-return-medium",
+        "keyboard-typing-quick-short",
+    ),
+    "end_sting": (
+        "notification-success-soft",
+        "tone-ding-high",
+        "sting-minimal-short",
+    ),
+    "loop_open": (
+        "writing-pen-tick",
+        "riser-1s-soft",
+    ),
+    "loop_reveal": (
+        "writing-marker-draw",
+        "tone-ding-high",
+    ),
+}
+
 _MICRO_EVENTS = frozenset({"element_appear", "keyword_pop", "keystroke"})
 _DENSITY_MIN_GAP_SEC = {"low": 0.90, "medium": 0.45, "high": 0.20}
 
@@ -295,7 +344,12 @@ def plan_sound_cues(
     min_micro_gap = _DENSITY_MIN_GAP_SEC.get(density, 0.45)
     if profile == "apple":
         min_micro_gap = max(min_micro_gap, 0.85)
-    pools = _APPLE_EVENT_VARIANT_POOLS if profile == "apple" else _EVENT_VARIANT_POOLS
+    if profile == "apple":
+        pools = _APPLE_EVENT_VARIANT_POOLS
+    elif profile == "desk":
+        pools = _DESK_EVENT_VARIANT_POOLS
+    else:
+        pools = _EVENT_VARIANT_POOLS
 
     sorted_events = sorted(events, key=lambda e: e.time)
     cues: list[SoundCue] = []
