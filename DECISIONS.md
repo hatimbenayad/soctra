@@ -108,3 +108,15 @@ This log records key technical choices made during the design and construction o
 ### D-027: Mode 5 Subject-Driven Dynamic Props (`feat/mode5-dynamic-props`)
 - **Choice**: Remove topic-specific hardcoded visuals from Mode 5 (`desk_strike_swap` orb, `desk_monitor` fixed app card + orb, `desk_terminal_install` mandatory `Ctrl+V` / `Installed` bar, `desk_fallback_diagram` hardcoded `"No internet access"` / `"CPU"` labels). Replace them with subject-driven props (`visual_kind`, `screen_kind`, `ink_markup`, and `desk_meta` with dynamic Lucide icons, 6 monitor screen kinds, configurable diagram nodes/toasts, optional progress/keycaps, and selectable hand-drawn ink markup), plus a Mode 5 directing guide in `.agents/skills/soctra-content-engine/SKILL.md`.
 - **Why**: Ensures Mode 5 adapts authentically to any subject (databases, compilers, finance, security, AI, etc.) rather than repeating Ultron/offline-AI motifs across unrelated videos.
+
+### D-028: Modular Per-Mode & Capability Agent Skills (`.agents/skills/`)
+- **Choice**: Split directing and workflow guidance into focused, slash-invocable skills (`/mode1`, `/mode2`, `/mode3`, `/mode4`, `/mode5`, `/soctra-research`, `/soctra-analyze-ref`) while keeping `.agents/skills/soctra-content-engine/SKILL.md` as the master router. Incorporate `frontend-design` anti-slop typography/contrast rules (`anthropics/skills`, Apache-2.0) and `/brag-slim` 20–30 s launch-video storyboarding cadence (`latent-spaces/brag`, MIT).
+- **Why**: Lets the user invoke a specific visual mode or research/analysis stage directly (e.g. `/mode5`) with zero extra runtime dependencies while keeping all copyright, privacy, and human-approval guardrails enforced.
+
+### D-029: Safe Subprocess Adapter for Multi-Source Discovery (`soctra.discovery` / `Agent-Reach`)
+- **Choice**: Integrate `Panniantong/Agent-Reach` (MIT) as an optional external CLI invoked strictly via `subprocess.run(..., shell=False, timeout=...)` in `soctra/discovery.py`, converting JSON results directly into `ResearchFact` objects for `soctra.loops.validate_loops`. Do not add `agent-reach` to `pyproject.toml`.
+- **Why**: Extends topic and fact discovery to Reddit, X, YouTube, GitHub, and web search with zero paid API keys while isolating `Agent-Reach`'s pinned `yt-dlp` dependency from Soctra's `soctra update-ytdlp` workflow.
+
+### D-030: Reference Video Forensics & Offline `VIDEO.md` Parser (`soctra.ref_analysis` / `rea-video`)
+- **Choice**: Add a pure-Python `VIDEO.md` parser (`parse_video_md`) plus a safe `shell=False` subprocess wrapper (`analyze_reference_video`) for `JuneYaooo/rea-video` (Apache-2.0) in `soctra/ref_analysis.py` and CLI command `soctra analyze-ref <video_or_videomd>`.
+- **Why**: Automates structural shot-by-shot pacing and production-method analysis (formalizing `specs/18-visual-inspiration.md`) without requiring `rea-video` to be installed when parsing existing `VIDEO.md` files, and strictly extracts timing/structure only to preserve copyright compliance.
