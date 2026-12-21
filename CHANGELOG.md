@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1 (2026-12-21)
+- **Mode 5 Subject-Driven Dynamic Props (`feat/mode5-dynamic-props`)**:
+  - Replaced hardcoded topic motifs in Mode 5 templates with subject-driven props (`visual_kind`, `screen_kind`, `ink_markup`, and `desk_meta` with dynamic Lucide icons, 6 monitor screen kinds, configurable diagram nodes/toasts, optional progress/keycaps, and selectable hand-drawn red-ink markup).
+  - Added Mode 5 subject-driven directing guide in `.agents/skills/soctra-content-engine/SKILL.md`.
+  - Synced `soctra.__version__` with `pyproject.toml`.
+
 ## 0.7.0 (2026-12-19)
 - **Mode 4 — Apple Keynote / Product-Reveal Style (`theme_mode="apple"`)**:
   - Added isolated `video/src/styles/apple/` suite (`theme.ts`, `motion.ts`, `lighting.tsx`, `typography.tsx`, `transitions.tsx`, `TalkingHeadLayer.tsx`, `AppleCaptions.tsx`, `scenes.tsx`, `AppleVideo.tsx`) with Obsidian Dark + Alabaster Light invert, 4 single-hue studio glows (`blue`, `purple`, `amber`, `silver`), critically damped physics springs, blur-to-sharp text reveals, simulated frosted glass with specular light sweeps, 6 Keynote templates (`apple_hero`, `apple_callout` with animated SVG leader lines, `apple_stat`, `apple_compare`, `apple_mockup` with 3D perspective tilt, `apple_outro`), frameless safe-zone captions, and optional `<OffthreadVideo>` talking-head compositing.
