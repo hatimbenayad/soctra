@@ -224,3 +224,23 @@ def test_load_plan_supports_mode5_and_optional_presenter(tmp_path: Path) -> None
     plan = load_apple_plan(plan_file)
     assert plan.theme_mode == "mode5"
     assert plan.presenter_image is None
+
+
+def test_mode5_dynamic_subject_props_serialize_cleanly() -> None:
+    scene = SceneSpec(
+        type="desk_monitor",
+        title="Rattle Contract Check",
+        screen_kind="code",
+        visual_kind="icon",
+        ink_markup="circle",
+        icon="shield",
+        code="fn max(a: i64, b: i64) -> i64\nensures(res >= a && res >= b)",
+        desk_meta={"callout": "PROOF VERIFIED • LINE 2", "status_tag": "ANTT"},
+        start=0.0,
+        end=3.5,
+    )
+    payload = scene.to_dict()
+    assert payload["screenKind"] == "code"
+    assert payload["visualKind"] == "icon"
+    assert payload["inkMarkup"] == "circle"
+    assert payload["deskMeta"]["callout"] == "PROOF VERIFIED • LINE 2"

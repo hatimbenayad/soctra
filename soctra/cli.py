@@ -48,7 +48,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         try:
             cfg = load_config(config_path=args.config)
             res = render_apple_plan(Path(args.targets[1]), output_dir=args.output_dir, fps=args.fps, config=cfg)
-            print(f"Rendered Mode 4 video: {res.video_path}")
+            print(f"Rendered video: {res.video_path}")
             return 0
         except SoctraError as exc:
             print(f"Render failed: {exc}", file=sys.stderr)

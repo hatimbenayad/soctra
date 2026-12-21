@@ -60,6 +60,10 @@ class ScriptScene:
     accent_color: str | None = None
     talking_head_mode: str | None = None
     transition: str | None = None
+    visual_kind: str | None = None
+    screen_kind: str | None = None
+    ink_markup: str | None = None
+    desk_meta: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass
@@ -190,6 +194,10 @@ def build_video_from_script(
                 accent_color=scene.accent_color,
                 talking_head_mode=scene.talking_head_mode,
                 transition=scene.transition,
+                visual_kind=scene.visual_kind,
+                screen_kind=scene.screen_kind,
+                ink_markup=scene.ink_markup,
+                desk_meta=scene.desk_meta,
             )
         )
 
