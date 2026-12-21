@@ -48,12 +48,12 @@ export const TopNarrativeCaptions: React.FC<{
     <div
       style={{
         position: "absolute",
-        left: DESK_LAYOUT.left,
-        right: DESK_LAYOUT.right,
+        left: DESK_LAYOUT.captionLeft,
+        right: DESK_LAYOUT.captionRight,
         top: DESK_LAYOUT.topCommentY,
         display: "flex",
         flexDirection: "column",
-        gap: 16,
+        gap: 14,
         zIndex: 20,
         pointerEvents: "none",
       }}
