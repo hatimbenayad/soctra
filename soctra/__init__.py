@@ -3,6 +3,13 @@
 from soctra.api import TranscriptQueue, transcribe, transcribe_batch
 from soctra.captions import CaptionWord, classify_caption_keywords
 from soctra.config import load_config
+from soctra.discovery import (
+    SUPPORTED_DISCOVERY_SOURCES,
+    DiscoveryItem,
+    discover_topics,
+    discovery_items_to_facts,
+    parse_discovery_json,
+)
 from soctra.models import (
     AudioConfig,
     BlenderConfig,
@@ -46,6 +53,12 @@ from soctra.publish import (
     authorize_tiktok_publish,
     prepare_tiktok_publish,
 )
+from soctra.ref_analysis import (
+    RefShot,
+    RefVideoReport,
+    analyze_reference_video,
+    parse_video_md,
+)
 from soctra.research import (
     BudgetExceededError,
     RankedTopic,
@@ -86,6 +99,7 @@ __all__ = [
     "CaptionWord",
     "ConfigError",
     "CookiesRequiredError",
+    "DiscoveryItem",
     "JobStatus",
     "MotionRuleError",
     "NetworkError",
@@ -97,6 +111,8 @@ __all__ = [
     "PublishPreview",
     "RankedTopic",
     "ReelObservation",
+    "RefShot",
+    "RefVideoReport",
     "ResearchBudget",
     "ResearchConfig",
     "ResearchSession",
@@ -109,6 +125,7 @@ __all__ = [
     "SoundCue",
     "SoundEntry",
     "SoundEvent",
+    "SUPPORTED_DISCOVERY_SOURCES",
     "ToolMissingError",
     "TranscriptQueue",
     "TranscriptResult",
@@ -119,18 +136,23 @@ __all__ = [
     "VoiceResult",
     "VoiceSegment",
     "WordTiming",
+    "analyze_reference_video",
     "authorize_tiktok_publish",
     "blender_render_settings",
     "build_video_from_script",
     "check_page_safety",
     "classify_caption_keywords",
     "collect_reel_observation",
+    "discover_topics",
+    "discovery_items_to_facts",
     "extract_interval_frames",
     "generate_word_highlight_ass",
     "load_config",
     "load_sfx_catalogue",
     "measure_audio_lufs",
     "mix_video_audio",
+    "parse_discovery_json",
+    "parse_video_md",
     "plan_sound_cues",
     "prepare_tiktok_publish",
     "rank_observations",
