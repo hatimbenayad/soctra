@@ -8,7 +8,9 @@ description: Research trending topics on Instagram in a local browser, transcrib
 Use this skill when asked to research trending topics and produce short vertical (9:16, 1080×1920) videos locally.
 
 ## Tools Used
+- **Modular Mode & Capability Skills**: Route directly to `/mode1` (Cardless Editorial `paper`/`swiss`/`ember`), `/mode2` (Swiss Minimalist `style2`), `/mode3` (Blender 3D), `/mode4` (Apple Keynote & launch videos), `/mode5` (Editorial Desk graph-paper), `/soctra-research` (multi-platform zero-API discovery via `Agent-Reach` + budgeted Instagram Reels), and `/soctra-analyze-ref` (shot-by-shot reference video forensics via `rea-video` / `VIDEO.md`).
 - **Browser**: Playwright MCP attached to a dedicated Chrome profile (never the user's main profile).
+- **Discovery & Reference Forensics**: `soctra.discovery` (`soctra discover <source> <query>`) and `soctra.ref_analysis` (`soctra analyze-ref <video_or_videomd>`).
 - **Transcripts**: Soctra (`soctra.transcribe`) to turn Reel links into timestamped transcripts.
 - **Voice**: Kokoro-82M (`soctra.voice`) to generate local CPU voiceovers with sentence and word-by-word timing.
 - **Video (2D)**: Remotion to build and render vertical 1080×1920 videos from React code.

@@ -19,7 +19,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "targets",
         nargs="+",
-        help="One or more video URLs, 'update-ytdlp', or 'render-plan <plan.json>'.",
+        help="Video URLs, 'update-ytdlp', 'render-plan <plan.json>', 'discover <source> <query>', or 'analyze-ref <path>'.",
     )
     parser.add_argument("--config", type=Path, default=None, help="Path to soctra.toml config file.")
     parser.add_argument("--model", dest="model_size", default=None, help="Whisper model size (default: small).")
@@ -52,6 +52,35 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
         except SoctraError as exc:
             print(f"Render failed: {exc}", file=sys.stderr)
+            return 1
+
+    if len(args.targets) >= 3 and args.targets[0] == "discover":
+        from soctra.discovery import discover_topics, discovery_items_to_facts
+
+        source = args.targets[1]
+        query = " ".join(args.targets[2:])
+        try:
+            items = discover_topics(source, query)
+            facts = discovery_items_to_facts(items)
+            for fact in facts:
+                print(f"[{fact.fact_id}] {fact.claim} ({fact.source})")
+            return 0
+        except SoctraError as exc:
+            print(f"Discovery failed: {exc}", file=sys.stderr)
+            return 1
+
+    if len(args.targets) == 2 and args.targets[0] == "analyze-ref":
+        from soctra.ref_analysis import analyze_reference_video
+
+        try:
+            report = analyze_reference_video(Path(args.targets[1]), output_dir=args.output_dir)
+            print(
+                f"Reference analysis: {report.shot_count} shots, {report.total_duration}s total, "
+                f"avg {report.avg_shot_duration}s/shot, suggested mode: {report.suggested_mode}"
+            )
+            return 0
+        except SoctraError as exc:
+            print(f"Reference analysis failed: {exc}", file=sys.stderr)
             return 1
 
     overrides = {

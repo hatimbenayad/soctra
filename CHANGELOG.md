@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+- **Modular Per-Mode & Capability Agent Skills (`.agents/skills/`)**:
+  - Added direct slash-invocable skills: `/mode1` (Cardless Editorial Motion with `frontend-design` visual discipline), `/mode2` (Swiss Minimalist `style2`), `/mode3` (Blender 3D), `/mode4` (Apple Keynote + `/brag-slim` launch-video pacing), `/mode5` (Editorial Desk with subject-driven dynamic props), `/soctra-research`, and `/soctra-analyze-ref`.
+- **Multi-Source Zero-API Discovery (`soctra.discovery`)**:
+  - Added safe `shell=False` subprocess adapter for optional `Panniantong/Agent-Reach` (`discover_topics`, `parse_discovery_json`, `discovery_items_to_facts`) and CLI command `soctra discover <source> <query>` outputting `ResearchFact` items for `soctra.loops`.
+- **Reference Video Forensics & Offline `VIDEO.md` Parser (`soctra.ref_analysis`)**:
+  - Added pure-Python `parse_video_md` and safe `shell=False` wrapper `analyze_reference_video` for optional `JuneYaooo/rea-video` plus CLI command `soctra analyze-ref <video_or_VIDEO.md>`.
+
 ## 0.7.1 (2026-12-21)
 - **Mode 5 Subject-Driven Dynamic Props (`feat/mode5-dynamic-props`)**:
   - Replaced hardcoded topic motifs in Mode 5 templates with subject-driven props (`visual_kind`, `screen_kind`, `ink_markup`, and `desk_meta` with dynamic Lucide icons, 6 monitor screen kinds, configurable diagram nodes/toasts, optional progress/keycaps, and selectable hand-drawn red-ink markup).

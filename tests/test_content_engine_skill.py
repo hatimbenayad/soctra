@@ -37,3 +37,16 @@ def test_invalid_research_budget_raises_config_error(tmp_path: Path) -> None:
     toml_path.write_text("[research]\nmax_reels_per_session = 0\n", encoding="utf-8")
     with pytest.raises(ConfigError, match="max_reels_per_session"):
         load_config(config_path=toml_path)
+
+
+@pytest.mark.parametrize(
+    "skill_name",
+    ["mode1", "mode2", "mode3", "mode4", "mode5", "soctra-research", "soctra-analyze-ref"],
+)
+def test_modular_skills_exist_and_have_valid_frontmatter(skill_name: str) -> None:
+    path = Path(f".agents/skills/{skill_name}/SKILL.md")
+    assert path.is_file(), f"Missing skill file: {path}"
+    content = path.read_text(encoding="utf-8")
+    assert content.startswith("---\n")
+    assert f"name: {skill_name}" in content
+    assert "description:" in content

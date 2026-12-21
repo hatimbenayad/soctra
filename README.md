@@ -89,6 +89,12 @@ Supported video modes via `theme_mode` (or JSON plans via `soctra render-plan <p
 
 All core theme palettes and fonts live in [video/src/theme.ts](video/src/theme.ts) and their isolated `video/src/styles/*` modules.
 
+### Modular Agent Skills & CLI Helpers
+Invoke any visual mode or research/analysis stage directly in your coding agent via `.agents/skills/`:
+- `/mode1` (Cardless Editorial `paper`/`swiss`/`ember`), `/mode2` (`style2`), `/mode3` (Blender 3D), `/mode4` (Apple Keynote + launch-video pacing), `/mode5` (Editorial Desk graph-paper).
+- `/soctra-research` — zero-API multi-platform discovery (`soctra discover <reddit|x|youtube|github|web> <query>` via optional `agent-reach`) + budgeted Instagram Reels.
+- `/soctra-analyze-ref` — shot-by-shot reference video pacing forensics (`soctra analyze-ref <video_or_VIDEO.md>` via optional `rea-video` or offline `VIDEO.md` parsing).
+
 ---
 
 ## Configuration (`soctra.toml`)
