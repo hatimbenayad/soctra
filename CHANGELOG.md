@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.1 (2026-12-21)
+- **Mode 5 TikTok iOS & Android Safe-Zone Captions (`video/src/styles/mode5/`)**:
+  - Shifted `TopNarrativeCaptions` down and slightly inward (`topCommentY: 270`, `captionLeft: 100`, `captionRight: 120`, `stageTop: 500`) so top `// comment` headers and live narrative lines clear TikTok's top UI bars on both iPhone (Dynamic Island + Friends tab) and Android (Search bar) without altering the middle desk stage.
+- **Mode 3 Stylized 3D Video Workflow (`ahujasid/mcp-for-blender`)**:
+  - Updated Mode 3 Blender workflow (`.agents/skills/soctra-content-engine/SKILL.md`, `.agents/skills/mode3/SKILL.md`, `soctra/video_3d.py`, `DECISIONS.md` `D-031`) to drive local Blender Desktop 5.x via `ahujasid/mcp-for-blender` with `BLENDER_MCP_SAFE_MODE=1` and `BLENDER_MCP_DISABLE_TELEMETRY=1` for fast GPU-accelerated EEVEE 30 fps 3D animations, live viewport framing (`look`), and free local/CC0 assets.
+- **Flagship Documentation Rewrite (`README.md`, `pyproject.toml`)**:
+  - Rewrote `README.md` and package description to present Soctra as an end-to-end 100% free, local AI video & content engine covering all 5 vertical 9:16 production modes, open-loop scripting, Kokoro TTS, Wyzowl CC0 SFX ducking, modular slash skills, multi-source discovery, and reference video forensics.
+
 ## 0.8.0 (2026-12-21)
 - **Modular Per-Mode & Capability Agent Skills (`.agents/skills/`)**:
   - Added direct slash-invocable skills: `/mode1` (Cardless Editorial Motion with `frontend-design` visual discipline), `/mode2` (Swiss Minimalist `style2`), `/mode3` (Blender 3D), `/mode4` (Apple Keynote + `/brag-slim` launch-video pacing), `/mode5` (Editorial Desk with subject-driven dynamic props), `/soctra-research`, and `/soctra-analyze-ref`.
