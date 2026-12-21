@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.0 (2026-12-21)
 - **Modular Per-Mode & Capability Agent Skills (`.agents/skills/`)**:
   - Added direct slash-invocable skills: `/mode1` (Cardless Editorial Motion with `frontend-design` visual discipline), `/mode2` (Swiss Minimalist `style2`), `/mode3` (Blender 3D), `/mode4` (Apple Keynote + `/brag-slim` launch-video pacing), `/mode5` (Editorial Desk with subject-driven dynamic props), `/soctra-research`, and `/soctra-analyze-ref`.
 - **Multi-Source Zero-API Discovery (`soctra.discovery`)**:
