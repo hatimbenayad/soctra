@@ -14,7 +14,7 @@ Use this skill when asked to research trending topics and produce short vertical
 - **Transcripts**: Soctra (`soctra.transcribe`) to turn Reel links into timestamped transcripts.
 - **Voice**: Kokoro-82M (`soctra.voice`) to generate local CPU voiceovers with sentence and word-by-word timing.
 - **Video (2D)**: Remotion to build and render vertical 1080×1920 videos from React code.
-- **Video (3D)**: SafeBlenderMCP (`smcp`), only when explicitly asked for the 3D style. Use the `render` policy preset with `allow_write` pointing to `[blender].render_dir` (default `output/blender`), configure Blender at `1080×1920` (9:16) and `30 fps` matching Kokoro's duration, and pass the rendered clip/PNGs to `soctra.video_3d.render_blender_3d_video`.
+- **Video (3D)**: `ahujasid/mcp-for-blender` (`blender` MCP server connected to local Blender Desktop for GPU-accelerated EEVEE rendering, live viewport framing, and free Poly Haven / Poly Pizza CC0 assets), only when explicitly asked for the 3D style. Always run with `BLENDER_MCP_SAFE_MODE=1` and `BLENDER_MCP_DISABLE_TELEMETRY=1`, ignore paid/cloud generation tools (`render_cloud`, Meshy, Tripo, Hunyuan, WorldLabs), configure Blender at `1080×1920` (9:16) and `30 fps` matching Kokoro's duration, render into `[blender].render_dir` (default `output/blender`), and pass the rendered clip/PNGs to `soctra.video_3d.render_blender_3d_video`.
 
 ## Method & Privacy
 - Follow **AI-DLC + SDD**: for any new feature, write the spec in `/specs/` first and wait for user approval before writing code. Keep `DECISIONS.md` updated.

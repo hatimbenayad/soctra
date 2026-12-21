@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "soctra"
 version = "0.8.0"
-description = "Local, 100% free social media video link to timestamped transcript tool"
+description = "Local, 100% free AI content engine for transcribing, scripting, voicing, and rendering vertical short-form videos"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

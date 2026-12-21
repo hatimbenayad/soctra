@@ -10,7 +10,7 @@ from soctra.models import SoctraConfig, SoctraError, ToolMissingError, VoiceResu
 
 
 def blender_render_settings(config: SoctraConfig | None = None) -> dict[str, object]:
-    """Return portrait 9:16 render settings for SafeBlenderMCP (smcp)."""
+    """Return portrait 9:16 render settings for Blender MCP (`ahujasid/mcp-for-blender`)."""
     cfg = config or load_config()
     return {
         "width": cfg.blender.width,

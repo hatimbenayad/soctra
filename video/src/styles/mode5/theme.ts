@@ -32,9 +32,11 @@ export const DESK_COLORS = {
 export const DESK_LAYOUT = {
   left: THEME.safeBox.left,
   right: 112, // Keep clear of TikTok right-edge buttons while giving generous desk stage width
-  topCommentY: 116,
-  topCaptionY: 168,
-  stageTop: 428,
+  captionLeft: 100, // Nudged slightly right so top captions stay clear of TikTok top-left icons
+  captionRight: 120,
+  topCommentY: 270, // Clear of TikTok top bar on both iPhone (Dynamic Island + Friends) and Android (Search bar)
+  topCaptionY: 314,
+  stageTop: 500,
   stageBottom: 230,
 } as const;
 
