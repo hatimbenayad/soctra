@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "soctra"
-version = "0.8.1"
+version = "0.9.0"
 description = "Local, 100% free AI content engine for transcribing, scripting, voicing, and rendering vertical short-form videos"
 readme = "README.md"
 requires-python = ">=3.11"
