@@ -255,7 +255,7 @@ Soctra is built using **AI-DLC + Spec-Driven Development**: every module has an 
 - `video/` — Remotion React composition engine for Modes 1, 2, 4, and 5
 - `assets/` — Local CC0 sound effects (`assets/sfx/`) and license-checked visual library (`assets/library/`)
 - `.agents/skills/soctra-content-engine/SKILL.md` — Agent operating manual for end-to-end content production
-- `specs/` — Approved unit specifications (`01` through `32`)
+- `specs/` — Approved unit specifications (`01` through `33`)
 - `tests/` — Automated pytest suite (`pytest -v`)
 
 ---
