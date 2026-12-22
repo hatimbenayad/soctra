@@ -8,6 +8,7 @@ import { SceneFrame } from "./components/SceneFrame";
 import { WordCaptions } from "./components/WordCaptions";
 import { AppleKeynoteVideo } from "./styles/apple/AppleVideo";
 import { Mode5DeskVideo } from "./styles/mode5/Mode5Video";
+import { Mode6VisualVideo } from "./styles/mode6/Mode6Video";
 import { Style2Video } from "./styles/style2/Style2Video";
 import { getPalette, THEME } from "./theme";
 import type { ExplainerProps, SceneSpec } from "./types";
@@ -145,6 +146,9 @@ const Style1Video: React.FC<ExplainerProps> = ({
 };
 
 export const ExplainerVideo: React.FC<ExplainerProps> = (props) => {
+  if (props.themeMode === "mode6" || props.themeMode === "visual" || props.themeMode === "nanobanana") {
+    return <Mode6VisualVideo {...props} />;
+  }
   if (props.themeMode === "mode5" || props.themeMode === "desk") {
     return <Mode5DeskVideo {...props} />;
   }

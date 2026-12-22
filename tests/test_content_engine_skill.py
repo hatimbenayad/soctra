@@ -41,7 +41,7 @@ def test_invalid_research_budget_raises_config_error(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize(
     "skill_name",
-    ["mode1", "mode2", "mode3", "mode4", "mode5", "soctra-research", "soctra-analyze-ref"],
+    ["mode1", "mode2", "mode3", "mode4", "mode5", "mode6", "soctra-research", "soctra-analyze-ref"],
 )
 def test_modular_skills_exist_and_have_valid_frontmatter(skill_name: str) -> None:
     path = Path(f".agents/skills/{skill_name}/SKILL.md")

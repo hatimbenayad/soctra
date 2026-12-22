@@ -3,7 +3,7 @@
 **A 100% free, local-only AI content engine for researching, scripting, voicing, sound-designing, and rendering vertical (`9:16`, `1080×1920`) short-form videos — powered by open-source tools on your own machine.**
 
 - **Zero paid APIs, zero subscriptions, zero cloud servers.** Everything runs locally on your own computer and home connection.
-- **End-to-end production pipeline:** Transcribe social videos or inspect repos → structure fact-grounded open-loop scripts → synthesize local Kokoro-82M neural voiceovers with word timings → mix & duck CC0 sound effects → render across **5 distinct 2D & 3D video modes** → preview and approve before publishing.
+- **End-to-end production pipeline:** Transcribe social videos or inspect repos → structure fact-grounded open-loop scripts → synthesize local Kokoro-82M neural voiceovers with word timings → mix & duck CC0 sound effects → render across **6 distinct 2D, 3D & AI-visual video modes** → preview and approve before publishing.
 - **Agent-ready & modular:** Works as an autonomous AI agent workflow (`.agents/skills/soctra-content-engine/SKILL.md`), a clean importable Python library (`soctra.*`), and a CLI (`soctra`).
 
 ---
@@ -34,7 +34,7 @@
 
 ---
 
-## Five Video Production Modes (`1080×1920`)
+## Six Video Production Modes (`1080×1920`)
 
 Soctra keeps each visual style isolated so you can pick the right look for every video without touching the voice, SFX, or caption engines:
 
@@ -45,6 +45,7 @@ Soctra keeps each visual style isolated so you can pick the right look for every
 | **Mode 3** | `soctra.video_3d` + Blender 5.3 (`ahujasid/mcp-for-blender`) | **Stylized 3D Animated Videos** — toy-proportioned 3D characters, cozy room sets, live in-scene UI screens, multi-camera cuts, GPU EEVEE rendering, lip-sync & captions. | Viral 3D cartoon skits, character dialogues, visual storytelling. |
 | **Mode 4** | `apple` (`video/src/styles/apple/`) | **Apple Keynote / Product Reveal** — Obsidian Dark / Alabaster Light contrast, physics springs, 3D-tilted mockups, specular sweeps, animated callouts, subtle SFX, optional talking-head footage. | Product reveals, feature launches, sleek talking-head edits. |
 | **Mode 5** | `mode5` / `desk` (`video/src/styles/mode5/`) | **Dynamic Editorial Desk** — warm graph-paper canvas, top-anchored mixed `Inter` + crimson italic `Instrument Serif` captions, animated hand-drawn red-ink SVG markup, subject-driven monitor/terminal/diagram cutouts, marker & keyboard SFX, optional presenter avatar. | High-retention whiteboard breakdowns, architecture & repo deep dives. |
+| **Mode 6** | `mode6` / `visual` (`video/src/styles/mode6/`, `soctra.image_prep`) | **Nano Banana Visual Storyteller** — custom high-res artwork generated per scene via Nano Banana (`image-generator`), with automatic local zero-background transparent PNG cutouts (`rembg` + floodfill fallback), glowing studio backdrops, Ken Burns drift, and TikTok-safe captions. | Concept explainers, product spotlights, visually rich storytelling. |
 
 All theme palettes, typography, and isolated mode components live under [video/src/theme.ts](video/src/theme.ts) and `video/src/styles/`.
 
@@ -192,7 +193,7 @@ statuses = transcribe_batch(
 
 ### Modular Agent Skills & CLI Helpers
 Invoke any visual mode or research/analysis stage directly in your coding agent via `.agents/skills/`:
-- `/mode1` (Cardless Editorial `paper`/`swiss`/`ember`), `/mode2` (`style2`), `/mode3` (Blender 3D), `/mode4` (Apple Keynote + launch-video pacing), `/mode5` (Editorial Desk graph-paper).
+- `/mode1` (Cardless Editorial `paper`/`swiss`/`ember`), `/mode2` (`style2`), `/mode3` (Blender 3D), `/mode4` (Apple Keynote + launch-video pacing), `/mode5` (Editorial Desk graph-paper), `/mode6` (Nano Banana visual storytelling + transparent cutouts).
 - `/soctra-research` — zero-API multi-platform discovery (`soctra discover <reddit|x|youtube|github|web> <query>` via optional `agent-reach`) + budgeted Instagram Reels.
 - `/soctra-analyze-ref` — shot-by-shot reference video pacing forensics (`soctra analyze-ref <video_or_VIDEO.md>` via optional `rea-video` or offline `VIDEO.md` parsing).
 
