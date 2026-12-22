@@ -14,9 +14,25 @@ if TYPE_CHECKING:
     from soctra.video import SceneSpec
 
 HOOK_SCENE_TYPES = frozenset(
-    {"kinetic_text", "popup", "big_number", "stat", "split", "apple_hero", "apple_stat", "desk_strike_swap", "desk_repo_card"}
+    {
+        "kinetic_text",
+        "popup",
+        "big_number",
+        "stat",
+        "split",
+        "apple_hero",
+        "apple_stat",
+        "desk_strike_swap",
+        "desk_repo_card",
+        "visual_hero",
+        "visual_stat",
+        "visual_compare",
+    }
 )
 APPLE_SCENE_TYPES = frozenset({"apple_hero", "apple_callout", "apple_stat", "apple_compare", "apple_mockup", "apple_outro"})
+VISUAL_SCENE_TYPES = frozenset(
+    {"visual_hero", "visual_spotlight", "visual_stat", "visual_compare", "visual_gallery", "visual_cta"}
+)
 DESK_SCENE_TYPES = frozenset(
     {
         "desk_strike_swap",
@@ -45,8 +61,19 @@ def _scene_has_visual(scene: SceneSpec) -> bool:
         or getattr(scene, "mockup", None)
         or getattr(scene, "screenshot", None)
         or getattr(scene, "compare_left", None)
+        or getattr(scene, "image_path", None)
     ):
         return True
+    if scene.type in VISUAL_SCENE_TYPES:
+        return bool(
+            str(scene.title).strip()
+            or scene.body
+            or scene.steps
+            or scene.compare_left
+            or scene.before
+            or scene.number is not None
+            or getattr(scene, "image_path", None)
+        )
     if scene.type in DESK_SCENE_TYPES:
         return bool(
             str(scene.title).strip()
@@ -109,6 +136,15 @@ def _scene_beats(scene: SceneSpec) -> list[tuple[float, str]]:
             beats.append((cursor, kind))
             cursor += step
             tick_idx += 1
+    elif scene.type in VISUAL_SCENE_TYPES:
+        beats.append((scene.start + 0.14, "reveal" if scene.type in {"visual_hero", "visual_cta"} else "element_appear"))
+        if scene.type == "visual_stat":
+            beats.append((scene.start + min(0.28, dur * 0.22), "number_count"))
+        step = 1.25
+        cursor = scene.start + step
+        while cursor < scene.end - 0.35:
+            beats.append((cursor, "element_appear"))
+            cursor += step
     elif scene.type in APPLE_SCENE_TYPES:
         beats.append((scene.start + 0.12, "reveal" if scene.type in {"apple_hero", "apple_outro"} else "element_appear"))
         if scene.type == "apple_stat":

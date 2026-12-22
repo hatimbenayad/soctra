@@ -49,6 +49,13 @@ VALID_SCENE_TYPES = frozenset(
         "desk_key_card",
         "desk_fallback_diagram",
         "desk_social_cta",
+        # Mode 6 (Nano Banana Visual Storyteller) templates
+        "visual_hero",
+        "visual_spotlight",
+        "visual_stat",
+        "visual_compare",
+        "visual_gallery",
+        "visual_cta",
     }
 )
 MIN_DIAGRAM_STEPS = 2
@@ -107,6 +114,8 @@ class SceneSpec:
     screen_kind: str | None = None
     ink_markup: str | None = None
     desk_meta: dict[str, Any] = field(default_factory=dict)
+    image_path: str | Path | None = None
+    image_mode: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
@@ -201,6 +210,10 @@ class SceneSpec:
             payload["inkMarkup"] = self.ink_markup
         if self.desk_meta:
             payload["deskMeta"] = self.desk_meta
+        if self.image_path is not None:
+            payload["imagePath"] = str(self.image_path)
+        if self.image_mode is not None:
+            payload["imageMode"] = self.image_mode
         return payload
 
 
@@ -249,9 +262,23 @@ def render_video(
     for idx, scene in enumerate(scenes):
         _validate_scene(idx, scene)
 
-    if theme_mode not in {"swiss", "paper", "ember", "style2", "apple", "mode5", "desk", "dark", "light"}:
+    if theme_mode not in {
+        "swiss",
+        "paper",
+        "ember",
+        "style2",
+        "apple",
+        "mode5",
+        "desk",
+        "mode6",
+        "visual",
+        "nanobanana",
+        "dark",
+        "light",
+    }:
         raise SoctraError(
-            f"Unsupported theme_mode '{theme_mode}'. Must be 'paper', 'swiss', 'ember', 'style2', 'apple', or 'mode5'."
+            f"Unsupported theme_mode '{theme_mode}'. "
+            "Must be 'paper', 'swiss', 'ember', 'style2', 'apple', 'mode5', or 'mode6'."
         )
     if fps is not None and fps not in {30, 60}:
         raise SoctraError(f"Unsupported fps '{fps}'. Must be 30 or 60.")
@@ -310,6 +337,7 @@ def render_video(
     staged_video_path: Path | None = None
     staged_presenter_name: str | None = None
     staged_presenter_path: Path | None = None
+    staged_scene_images: list[Path] = []
     props_path = remotion_dir / f"staged_props_{run_id}.json"
     out_file = Path(output_path).resolve()
     out_file.parent.mkdir(parents=True, exist_ok=True)
@@ -361,12 +389,30 @@ def render_video(
             staged_audio_path = public_dir / staged_audio_name
             shutil.copy2(audio_src, staged_audio_path)
 
+        serialized_scenes: list[dict[str, Any]] = []
+        for idx, s in enumerate(scenes):
+            payload = s.to_dict()
+            if s.image_path is not None:
+                raw_img = str(s.image_path)
+                if raw_img.startswith(("http://", "https://", "data:")):
+                    payload["imagePath"] = raw_img
+                else:
+                    src_img = Path(raw_img)
+                    if not src_img.is_file():
+                        raise SoctraError(f"Scene {idx + 1} image file not found: {src_img}")
+                    staged_img_name = f"staged_img_{run_id}_{idx}{src_img.suffix}"
+                    staged_img_path = public_dir / staged_img_name
+                    shutil.copy2(src_img, staged_img_path)
+                    staged_scene_images.append(staged_img_path)
+                    payload["imagePath"] = staged_img_name
+            serialized_scenes.append(payload)
+
         props: dict[str, Any] = {
             "title": title,
             "audioFile": staged_audio_name,
             "totalDuration": total_duration,
             "themeMode": theme_mode,
-            "scenes": [s.to_dict() for s in scenes],
+            "scenes": serialized_scenes,
             "words": caption_words,
             "resolvedAssets": resolved_assets,
         }
@@ -400,4 +446,6 @@ def render_video(
             staged_video_path.unlink(missing_ok=True)
         if staged_presenter_path is not None:
             staged_presenter_path.unlink(missing_ok=True)
+        for img_path in staged_scene_images:
+            img_path.unlink(missing_ok=True)
         props_path.unlink(missing_ok=True)

@@ -3,6 +3,7 @@
 from soctra.api import TranscriptQueue, transcribe, transcribe_batch
 from soctra.captions import CaptionWord, classify_caption_keywords
 from soctra.config import load_config
+from soctra.image_prep import prepare_scene_image, remove_image_background
 from soctra.discovery import (
     SUPPORTED_DISCOVERY_SOURCES,
     DiscoveryItem,
@@ -88,7 +89,7 @@ from soctra.video_3d import (
 )
 from soctra.voice import synthesize_voice
 
-__version__ = "0.8.1"
+__version__ = "0.9.0"
 
 __all__ = [
     "__version__",
@@ -106,6 +107,7 @@ __all__ = [
     "NoSpeechError",
     "PipelineResult",
     "PipelineStatus",
+    "prepare_scene_image",
     "PrivateVideoError",
     "PublishPackage",
     "PublishPreview",
@@ -113,6 +115,7 @@ __all__ = [
     "ReelObservation",
     "RefShot",
     "RefVideoReport",
+    "remove_image_background",
     "ResearchBudget",
     "ResearchConfig",
     "ResearchSession",

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0 (2026-12-22)
+- **Mode 6 — Nano Banana Visual Storyteller (`theme_mode="mode6"` / `"visual"` / `"nanobanana"`)**:
+  - Added isolated Remotion visual engine in `video/src/styles/mode6/` (`theme.ts`, `VisualStage.tsx`, `VisualCaptions.tsx`, `scenes.tsx`, `Mode6Video.tsx`) with 6 scene templates (`visual_hero`, `visual_spotlight`, `visual_stat`, `visual_compare`, `visual_gallery`, `visual_cta`), 5 ambient studio accents (`electric`, `coral`, `emerald`, `gold`, `violet`), Ken Burns zoom + floating cutout physics, and TikTok iOS/Android safe-zone captions.
+  - Added local background-removal engine in `soctra/image_prep.py` (`remove_image_background`, `prepare_scene_image`) converting custom Nano Banana images into transparent RGBA cutouts via `rembg` neural matting + Pillow/NumPy floodfill fallback with automatic white-halo decontamination and enclosed-hole cleanup, cached by source SHA-256.
+  - Extended `ScriptScene`, `SceneSpec`, `render_video()`, and `soctra/motion_check.py` with per-scene `image_path` staging/cleanup, `image_mode`, and automatic `remove_background=True` preprocessing.
+  - Added `/mode6` modular agent skill (`.agents/skills/mode6/SKILL.md`), `specs/33-mode6-nano-banana.md`, `DECISIONS.md` (`D-032`), updated `README.md`, and unit tests (`tests/test_mode6_visual.py`).
+
 ## 0.8.1 (2026-12-21)
 - **Mode 5 TikTok iOS & Android Safe-Zone Captions (`video/src/styles/mode5/`)**:
   - Shifted `TopNarrativeCaptions` down and slightly inward (`topCommentY: 270`, `captionLeft: 100`, `captionRight: 120`, `stageTop: 500`) so top `// comment` headers and live narrative lines clear TikTok's top UI bars on both iPhone (Dynamic Island + Friends tab) and Android (Search bar) without altering the middle desk stage.

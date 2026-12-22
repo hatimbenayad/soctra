@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from soctra.config import load_config
+from soctra.image_prep import prepare_scene_image
 from soctra.loops import LoopBeat, ResearchFact, validate_loops
 from soctra.models import SoctraConfig, SoctraError, VoiceResult, WordTiming
 from soctra.motion_check import extract_interval_frames, verify_rendered_motion
@@ -64,6 +65,9 @@ class ScriptScene:
     screen_kind: str | None = None
     ink_markup: str | None = None
     desk_meta: dict[str, Any] = field(default_factory=dict)
+    image_path: Path | str | None = None
+    image_mode: str | None = None
+    remove_background: bool = False
 
 
 @dataclass
@@ -147,8 +151,18 @@ def build_video_from_script(
     )
 
     scene_specs: list[SceneSpec] = []
+    cutout_cache = cfg.cache_dir / "cutouts"
     for scene, seg in zip(scenes, voice_result.segments):
         reveal_time = _find_reveal_time(seg.words, scene.reveal_word, seg.start)
+        prepared_img = (
+            prepare_scene_image(
+                scene.image_path,
+                remove_background=scene.remove_background,
+                cache_dir=cutout_cache,
+            )
+            if scene.image_path is not None
+            else None
+        )
         scene_specs.append(
             SceneSpec(
                 type=scene.type,
@@ -198,6 +212,8 @@ def build_video_from_script(
                 screen_kind=scene.screen_kind,
                 ink_markup=scene.ink_markup,
                 desk_meta=scene.desk_meta,
+                image_path=prepared_img,
+                image_mode=scene.image_mode,
             )
         )
 
@@ -223,7 +239,7 @@ def build_video_from_script(
     if verify_motion:
         if theme_mode == "apple":
             verify_rendered_motion(check_frames, min_mean_abs_diff=0.15)
-        elif theme_mode in {"mode5", "desk"}:
+        elif theme_mode in {"mode5", "desk", "mode6", "visual", "nanobanana"}:
             verify_rendered_motion(check_frames, min_mean_abs_diff=0.25)
         else:
             verify_rendered_motion(check_frames)
