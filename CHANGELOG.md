@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.1 (2026-12-22)
+- **CI Packaging Fix (`bugfix/pillow-dependency`)**:
+  - Added explicit `Pillow>=10.0.0` and `numpy>=1.26.0` runtime dependencies in `pyproject.toml` so fresh `pip install -e ".[dev]"` environments include `PIL`.
+  - Lazy-loaded `PIL.Image` inside `soctra/image_prep.py` with a plain-language `ToolMissingError` guard so importing `soctra` never fails at module collection time.
+
 ## 0.9.0 (2026-12-22)
 - **Mode 6 — Nano Banana Visual Storyteller (`theme_mode="mode6"` / `"visual"` / `"nanobanana"`)**:
   - Added isolated Remotion visual engine in `video/src/styles/mode6/` (`theme.ts`, `VisualStage.tsx`, `VisualCaptions.tsx`, `scenes.tsx`, `Mode6Video.tsx`) with 6 scene templates (`visual_hero`, `visual_spotlight`, `visual_stat`, `visual_compare`, `visual_gallery`, `visual_cta`), 5 ambient studio accents (`electric`, `coral`, `emerald`, `gold`, `violet`), Ken Burns zoom + floating cutout physics, and TikTok iOS/Android safe-zone captions.
