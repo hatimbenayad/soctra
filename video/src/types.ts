@@ -28,7 +28,13 @@ export type SceneType =
   | "desk_torn_paper"
   | "desk_key_card"
   | "desk_fallback_diagram"
-  | "desk_social_cta";
+  | "desk_social_cta"
+  | "visual_hero"
+  | "visual_spotlight"
+  | "visual_stat"
+  | "visual_compare"
+  | "visual_gallery"
+  | "visual_cta";
 
 export interface WordTiming {
   word: string;
@@ -114,13 +120,15 @@ export interface SceneSpec {
   tiles?: TileItem[];
   quoteAuthor?: string;
   callouts?: CalloutItem[];
-  accentColor?: "blue" | "purple" | "amber" | "silver";
+  accentColor?: "blue" | "purple" | "amber" | "silver" | "electric" | "coral" | "emerald" | "gold" | "violet";
   talkingHeadMode?: "full" | "pip_top" | "pip_corner" | "hidden";
   transition?: "focus_fade" | "match_zoom" | "mask_wipe";
   visualKind?: "none" | "icon" | "screenshot" | "badge_grid" | "chart" | "orb";
   screenKind?: "app" | "code" | "inbox" | "chart" | "calendar" | "screenshot";
   inkMarkup?: "auto" | "strike" | "circle" | "underline" | "double_underline" | "cross_x" | "arrow" | "none";
   deskMeta?: Record<string, unknown>;
+  imagePath?: string;
+  imageMode?: "cutout" | "framed" | "full";
 }
 
 export type ExplainerProps = {
