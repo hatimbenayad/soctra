@@ -80,6 +80,46 @@ def _floodfill_remove_bg(img: Image.Image, tolerance: float = 38.0, feather: flo
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), mode="RGBA")
 
 
+def _clean_studio_cutout(rgba: Image.Image, src_rgb: np.ndarray) -> Image.Image:
+    """Suppress pale studio halo & clear enclosed pure-white holes when source corners are pure white."""
+    arr = np.asarray(rgba, dtype=np.float32)
+    h, w, _ = arr.shape
+    if h < 4 or w < 4:
+        return rgba
+
+    corners = np.array(
+        [src_rgb[0, 0], src_rgb[0, w - 1], src_rgb[h - 1, 0], src_rgb[h - 1, w - 1]],
+        dtype=np.float32,
+    )
+    bg_rgb = np.median(corners, axis=0)
+    # Only apply white-studio halo cleanup when corners are genuinely clean bright white
+    if float(np.min(bg_rgb)) < 238.0 or float(np.max(bg_rgb) - np.min(bg_rgb)) > 15.0:
+        return rgba
+
+    rgb = arr[:, :, :3]
+    alpha = arr[:, :, 3]
+    max_c = np.max(rgb, axis=2)
+    min_c = np.min(rgb, axis=2)
+    chroma = max_c - min_c
+    dist_white = np.linalg.norm(255.0 - rgb, axis=2)
+
+    # Clear enclosed near-white holes (e.g., padlock shackles, handle loops) without touching metallic specular highlights
+    hole = (dist_white < 20.0) & (chroma < 12.0) & (alpha < 252.0)
+    # Also suppress milky grey/white halos on semi-transparent fringe pixels
+    fringe = (alpha > 0.0) & (alpha < 215.0) & (chroma < 24.0) & (min_c > 175.0)
+    alpha = np.where(hole, 0.0, alpha)
+    alpha = np.where(fringe, alpha * np.clip((225.0 - min_c) / 60.0, 0.0, 1.0), alpha)
+
+    # Decontaminate white background bleed from remaining semi-transparent colored edges
+    a_norm = np.clip(alpha / 255.0, 0.0, 1.0)
+    semi = (a_norm > 0.05) & (a_norm < 0.96)
+    decontam = np.clip((rgb - 255.0 * (1.0 - a_norm[:, :, None])) / np.maximum(a_norm[:, :, None], 0.12), 0.0, 255.0)
+    out = arr.copy()
+    out[:, :, :3] = np.where(semi[:, :, None], decontam, rgb)
+    out[:, :, 3] = alpha
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), mode="RGBA")
+
+
 def remove_image_background(
     input_path: Path | str,
     output_path: Path | str | None = None,
@@ -116,19 +156,23 @@ def remove_image_background(
                 rgba.save(dest, format="PNG")
                 return dest
 
+            src_rgba = im.convert("RGBA")
+            src_rgb = np.asarray(src_rgba, dtype=np.float32)[:, :, :3]
+
             use_rembg = method in {"auto", "rembg"}
             if use_rembg:
                 try:
                     import rembg  # type: ignore[import-not-found]
 
-                    result = rembg.remove(im.convert("RGBA"))
-                    result.save(dest, format="PNG")
+                    result = rembg.remove(src_rgba)
+                    cleaned = _clean_studio_cutout(result, src_rgb)
+                    cleaned.save(dest, format="PNG")
                     return dest
                 except Exception:
                     if method == "rembg":
                         raise
 
-            cutout = _floodfill_remove_bg(im)
+            cutout = _clean_studio_cutout(_floodfill_remove_bg(src_rgba), src_rgb)
             cutout.save(dest, format="PNG")
             return dest
     except SoctraError:
