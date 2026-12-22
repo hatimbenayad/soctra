@@ -5,14 +5,25 @@ from __future__ import annotations
 import hashlib
 from collections import deque
 from pathlib import Path
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 import numpy as np
-from PIL import Image
 
-from soctra.models import SoctraError
+from soctra.models import SoctraError, ToolMissingError
+
+if TYPE_CHECKING:
+    from PIL import Image as PILImage
 
 BgRemovalMethod = Literal["auto", "rembg", "floodfill"]
+
+
+def _load_pil_image():
+    try:
+        from PIL import Image
+
+        return Image
+    except ImportError as exc:  # pragma: no cover - defensive guard
+        raise ToolMissingError("Pillow is required for Mode 6 image preparation. Install with: pip install Pillow") from exc
 
 
 def _sha256_file(path: Path) -> str:
@@ -23,8 +34,9 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()[:16]
 
 
-def _floodfill_remove_bg(img: Image.Image, tolerance: float = 38.0, feather: float = 16.0) -> Image.Image:
+def _floodfill_remove_bg(img: "PILImage.Image", tolerance: float = 38.0, feather: float = 16.0) -> "PILImage.Image":
     """Remove a uniform outer background cleanly via border-connected color floodfill + soft edge alpha."""
+    Image = _load_pil_image()
     rgba = img.convert("RGBA")
     arr = np.asarray(rgba, dtype=np.float32)
     h, w, _ = arr.shape
@@ -80,8 +92,9 @@ def _floodfill_remove_bg(img: Image.Image, tolerance: float = 38.0, feather: flo
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), mode="RGBA")
 
 
-def _clean_studio_cutout(rgba: Image.Image, src_rgb: np.ndarray) -> Image.Image:
+def _clean_studio_cutout(rgba: "PILImage.Image", src_rgb: np.ndarray) -> "PILImage.Image":
     """Suppress pale studio halo & clear enclosed pure-white holes when source corners are pure white."""
+    Image = _load_pil_image()
     arr = np.asarray(rgba, dtype=np.float32)
     h, w, _ = arr.shape
     if h < 4 or w < 4:
@@ -145,6 +158,7 @@ def remove_image_background(
         return dest
 
     try:
+        Image = _load_pil_image()
         with Image.open(src) as im:
             im.load()
             has_existing_alpha = (
