@@ -16,8 +16,13 @@ Transcribe social videos → write fact-grounded open-loop scripts → voice loc
 
 ---
 
-> [!TIP]
-> **Demo video coming right here:** Once you render the Soctra showcase clip, drag and drop the `.mp4` directly into this README on GitHub to embed a native inline player.
+<p align="center">
+  <a href="https://github.com/hatimbenayad/soctra/releases/download/v0.9.1/soctra_launch_mode5_github.mp4">
+    <img src="assets/demo/soctra_demo_preview.gif" width="300" alt="Soctra Mode 5 Meta-Demo — rendered 100% locally with zero paid APIs" />
+  </a>
+  <br />
+  <sub><strong>Meta-Demo (Mode 5):</strong> This 32s vertical reel rendered 100% locally with zero paid APIs — Kokoro TTS, Wyzowl CC0 SFX, and Remotion.<br /><a href="https://github.com/hatimbenayad/soctra/releases/download/v0.9.1/soctra_launch_mode5_github.mp4">Watch full 1080×1920 MP4 with audio (6.92 MB)</a> · Local copy: <code>assets/demo/soctra_launch_mode5.mp4</code></sub>
+</p>
 
 ---
 
