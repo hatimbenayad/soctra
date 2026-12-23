@@ -220,7 +220,20 @@ statuses = transcribe_batch(
 )
 ```
 
-### 5. Modular Agent Skills
+### 5. Safe Multi-Platform Publishing (Draft-First)
+Stage or upload rendered 9:16 videos to **TikTok, Instagram Reels, X, and Reddit** with built-in idempotency (`.soctra_cache/publish_ledger.jsonl`), daily rate caps, randomized jitter, OS Keyring / env-var secret isolation, and fail-closed approval gates:
+```powershell
+# Preflight dry-run across platforms (zero side effects)
+soctra publish output/demo/final.mp4 --to tiktok,instagram,x,reddit `
+  --caption "100% local AI video engine" --hashtags "opensource,python" `
+  --title "Show off your local AI video pipeline" --subreddit LocalLLaMA --dry-run
+
+# Default draft/staging mode (uploads to TikTok Inbox or stages locally)
+soctra publish output/demo/final.mp4 --to tiktok,x,reddit --caption "..." --title "..." --subreddit LocalLLaMA --draft
+```
+Secrets are never stored in `soctra.toml` — use OS Keyring (`pip install soctra[publish]`) or `SOCTRA_<PLATFORM>_<KEY>` environment variables (e.g. `SOCTRA_TIKTOK_ACCESS_TOKEN`).
+
+### 6. Modular Agent Skills
 Invoke any visual mode or research/analysis stage directly in your coding agent via `.agents/skills/`:
 - `/mode1` (`paper`/`swiss`/`ember`), `/mode2` (`style2`), `/mode3` (Blender 3D), `/mode4` (Apple Keynote + launch-video pacing), `/mode5` (Editorial Desk graph-paper), `/mode6` (Visual Storyteller + transparent cutouts).
 - `/soctra-research` — zero-API multi-platform discovery (`soctra discover <reddit|x|youtube|github|web> <query>`) + budgeted Instagram Reels.
@@ -273,6 +286,16 @@ width = 1080
 height = 1920
 fps = 30
 render_dir = "output/blender"
+
+[publish]
+draft_only = true         # fail-closed: never auto-publish live without approval
+max_posts_per_day = 2     # per-platform UTC daily cap
+min_jitter_sec = 45       # randomized delay between multi-platform targets
+max_jitter_sec = 120
+tiktok_driver = "api_draft"     # api_draft | browser_stage
+ig_driver = "graph_dev"         # graph_dev | browser_stage
+x_driver = "browser_stage"      # browser_stage | api_v2
+reddit_driver = "browser_stage" # browser_stage | praw
 ```
 
 </details>
@@ -287,7 +310,7 @@ Built with **AI-DLC + Spec-Driven Development** — every module has an approved
 - `video/` — Remotion React composition engine for Modes 1, 2, 4, 5, and 6
 - `assets/` — Local CC0 sound effects (`assets/sfx/`) and license-checked visual library (`assets/library/`)
 - `.agents/skills/soctra-content-engine/SKILL.md` — End-to-end agent operating manual
-- `specs/` — Approved unit specifications (`01` through `33`)
+- `specs/` — Approved unit specifications (`01` through `34`)
 - `tests/` — Automated pytest suite (`pytest -v`)
 
 ---

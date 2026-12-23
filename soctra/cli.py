@@ -32,9 +32,83 @@ def _build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _build_publish_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="soctra publish",
+        description="Safely publish or stage a rendered 9:16 video to TikTok, Instagram, X, and Reddit.",
+    )
+    parser.add_argument("video", type=Path, help="Path to rendered .mp4 video.")
+    parser.add_argument(
+        "--to",
+        required=True,
+        help="Comma-separated target platforms: tiktok,instagram,x,reddit",
+    )
+    parser.add_argument("--caption", default="", help="Post caption / description text.")
+    parser.add_argument("--hashtags", default="", help="Optional comma-separated hashtags.")
+    parser.add_argument("--title", default=None, help="Post title (required for Reddit).")
+    parser.add_argument("--subreddit", default=None, help="Target subreddit name (required for Reddit).")
+    parser.add_argument("--flair-id", default=None, help="Optional Reddit post flair ID.")
+    parser.add_argument("--media-url", default=None, help="Public HTTPS video URL (for Instagram graph_dev).")
+    parser.add_argument("--config", type=Path, default=None, help="Path to soctra.toml config file.")
+    parser.add_argument("--dry-run", action="store_true", help="Run preflight checks only (zero side effects).")
+    mode_group = parser.add_mutually_exclusive_group()
+    mode_group.add_argument("--draft", action="store_true", help="Upload to drafts/inbox or stage locally (default).")
+    mode_group.add_argument("--live", action="store_true", help="Publish live (requires --yes confirmation).")
+    parser.add_argument("--yes", action="store_true", help="Explicit human approval required for --live.")
+    return parser
+
+
+def _run_publish_command(publish_argv: Sequence[str]) -> int:
+    from soctra.publishers import PublishMetadata, publish_all
+
+    parser = _build_publish_parser()
+    args = parser.parse_args(publish_argv)
+
+    targets = [t.strip() for t in args.to.split(",") if t.strip()]
+    hashtags = [h.strip() for h in args.hashtags.split(",") if h.strip()]
+    metadata = PublishMetadata(
+        caption=args.caption,
+        hashtags=hashtags,
+        title=args.title,
+        subreddit=args.subreddit,
+        flair_id=args.flair_id,
+        media_url=args.media_url,
+    )
+
+    try:
+        cfg = load_config(config_path=args.config)
+        if args.live and args.yes:
+            # Explicit human CLI confirmation (--live --yes) overrides default draft_only for this run.
+            cfg.publish.draft_only = False
+        receipts = publish_all(
+            args.video,
+            metadata,
+            targets,
+            config=cfg.publish,
+            dry_run=bool(args.dry_run),
+            live=bool(args.live),
+            approved=bool(args.yes),
+        )
+    except SoctraError as exc:
+        print(f"Publish failed: {exc}", file=sys.stderr)
+        return 1
+
+    had_failure = False
+    for r in receipts:
+        if r.status in {"failed", "blocked"}:
+            had_failure = True
+        url_part = f" ({r.url})" if r.url else ""
+        print(f"[{r.platform}:{r.driver}] {r.status.upper()} - {r.message}{url_part}")
+    return 1 if had_failure else 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
+    if raw_argv and raw_argv[0] == "publish":
+        return _run_publish_command(raw_argv[1:])
+
     parser = _build_parser()
-    args = parser.parse_args(argv)
+    args = parser.parse_args(raw_argv)
 
     if len(args.targets) == 1 and args.targets[0] == "update-ytdlp":
         ok, message = update_ytdlp()
