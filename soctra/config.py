@@ -8,6 +8,7 @@ from soctra.models import (
     VALID_MODEL_SIZES,
     AssetsConfig,
     AudioConfig,
+    AvatarConfig,
     BlenderConfig,
     ConfigError,
     LoopsConfig,
@@ -127,6 +128,17 @@ def load_config(
                     pv = Path(pv)
                 setattr(cfg.publish, pk, pv)
             continue
+        if key == "avatar":
+            if not isinstance(value, dict):
+                raise ConfigError("Config section [avatar] must be a table.")
+            valid_avatar = set(AvatarConfig.__dataclass_fields__.keys())
+            for avk, avv in value.items():
+                if avk not in valid_avatar:
+                    raise ConfigError(f"Unknown option '{avk}' in [avatar].")
+                if avk == "image" and avv is not None:
+                    avv = Path(avv)
+                setattr(cfg.avatar, avk, avv)
+            continue
         if key in _PATH_FIELDS and value is not None:
             value = Path(value)
         setattr(cfg, key, value)
@@ -205,3 +217,10 @@ def _validate_config(cfg: SoctraConfig) -> None:
         raise ConfigError("Invalid [publish].x_driver: must be 'browser_stage' or 'api_v2'.")
     if cfg.publish.reddit_driver not in {"browser_stage", "praw"}:
         raise ConfigError("Invalid [publish].reddit_driver: must be 'browser_stage' or 'praw'.")
+
+    if not isinstance(cfg.avatar.enabled, bool):
+        raise ConfigError("Invalid [avatar].enabled: must be true or false.")
+    if not isinstance(cfg.avatar.cols, int) or cfg.avatar.cols < 1:
+        raise ConfigError("Invalid [avatar].cols: must be an integer >= 1.")
+    if not isinstance(cfg.avatar.rows, int) or cfg.avatar.rows < 1:
+        raise ConfigError("Invalid [avatar].rows: must be an integer >= 1.")

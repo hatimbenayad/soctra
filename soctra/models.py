@@ -141,6 +141,16 @@ class PublishConfig:
 
 
 @dataclass
+class AvatarConfig:
+    """Optional reusable corner avatar / lip-sync sprite sheet settings."""
+
+    enabled: bool = False
+    image: Path | None = None
+    cols: int = 1
+    rows: int = 1
+
+
+@dataclass
 class SoctraConfig:
     """Runtime configuration for Soctra."""
 
@@ -162,6 +172,7 @@ class SoctraConfig:
     assets: AssetsConfig = field(default_factory=AssetsConfig)
     loops: LoopsConfig = field(default_factory=LoopsConfig)
     publish: PublishConfig = field(default_factory=PublishConfig)
+    avatar: AvatarConfig = field(default_factory=AvatarConfig)
 
 
 @dataclass(frozen=True)

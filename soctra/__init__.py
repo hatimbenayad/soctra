@@ -1,6 +1,7 @@
 """Soctra: Local, 100% free social media video link to timestamped transcript."""
 
 from soctra.api import TranscriptQueue, transcribe, transcribe_batch
+from soctra.avatar import AvatarAsset, load_avatar_meta, prepare_avatar_sheet
 from soctra.captions import CaptionWord, classify_caption_keywords
 from soctra.config import load_config
 from soctra.image_prep import prepare_scene_image, remove_image_background
@@ -13,6 +14,7 @@ from soctra.discovery import (
 )
 from soctra.models import (
     AudioConfig,
+    AvatarConfig,
     BlenderConfig,
     ConfigError,
     CookiesRequiredError,
@@ -113,6 +115,8 @@ __all__ = [
     "__version__",
     "ApprovalRequiredError",
     "AudioConfig",
+    "AvatarAsset",
+    "AvatarConfig",
     "BasePublisher",
     "BlenderConfig",
     "BudgetExceededError",
@@ -183,6 +187,7 @@ __all__ = [
     "extract_interval_frames",
     "generate_word_highlight_ass",
     "get_publisher",
+    "load_avatar_meta",
     "load_config",
     "load_sfx_catalogue",
     "measure_audio_lufs",
@@ -190,6 +195,7 @@ __all__ = [
     "parse_discovery_json",
     "parse_video_md",
     "plan_sound_cues",
+    "prepare_avatar_sheet",
     "prepare_tiktok_publish",
     "publish_all",
     "rank_observations",

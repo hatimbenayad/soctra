@@ -62,3 +62,10 @@ series_teaser = false
 pause_ms = 250
 max_open_gap = 2
 max_retries = 3
+
+[avatar]
+# Optional reusable corner avatar sticker (automatically skipped if file is absent)
+enabled = true
+image = "myface.png"
+cols = 5
+rows = 4

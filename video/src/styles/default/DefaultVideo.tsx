@@ -112,6 +112,8 @@ const TactileSceneWrapper: React.FC<{ children: React.ReactNode }> = ({ children
 export const DefaultTactileVideo: React.FC<ExplainerProps> = ({
   audioFile,
   presenterImage,
+  avatarCols,
+  avatarRows,
   scenes,
   words,
 }) => {
@@ -134,6 +136,9 @@ export const DefaultTactileVideo: React.FC<ExplainerProps> = ({
       sceneCount={scenes.length}
       activeIndex={activeIndex}
       presenterImage={presenterImage}
+      avatarCols={avatarCols}
+      avatarRows={avatarRows}
+      words={words}
     >
       {audioFile ? <Audio src={staticFile(audioFile)} /> : null}
 
