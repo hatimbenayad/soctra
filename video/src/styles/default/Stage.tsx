@@ -1,5 +1,7 @@
 import React from "react";
-import { Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { useCurrentFrame, useVideoConfig } from "remotion";
+import type { WordTiming } from "../../types";
+import { AvatarSticker } from "./AvatarSticker";
 import { DEFAULT_COLORS, DEFAULT_LAYOUT } from "./theme";
 
 export const TactileStage: React.FC<{
@@ -7,8 +9,20 @@ export const TactileStage: React.FC<{
   sceneCount: number;
   activeIndex: number;
   presenterImage?: string;
+  avatarCols?: number;
+  avatarRows?: number;
+  words?: WordTiming[];
   children: React.ReactNode;
-}> = ({ dark = false, sceneCount, activeIndex, presenterImage, children }) => {
+}> = ({
+  dark = false,
+  sceneCount,
+  activeIndex,
+  presenterImage,
+  avatarCols,
+  avatarRows,
+  words,
+  children,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -19,8 +33,6 @@ export const TactileStage: React.FC<{
   // Very subtle ambient drift so no background frame is ever completely static
   const driftX = Math.sin(frame / (fps * 2.4)) * 22;
   const driftY = Math.cos(frame / (fps * 3.1)) * 18;
-  const stickerSway = Math.sin(frame / (fps * 1.1)) * 2.2;
-  const stickerBob = Math.cos(frame / (fps * 0.9)) * 4;
 
   const totalBars = Math.max(1, sceneCount);
 
@@ -102,43 +114,15 @@ export const TactileStage: React.FC<{
 
       {children}
 
-      {/* Optional user corner avatar sticker (only rendered when presenterImage is provided) */}
+      {/* Optional lip-synced corner avatar sticker (only rendered when presenterImage is provided) */}
       {presenterImage ? (
-        <div
-          style={{
-            position: "absolute",
-            left: 56,
-            bottom: 350,
-            zIndex: 40,
-            transform: `translateY(${stickerBob}px) rotate(${stickerSway}deg)`,
-          }}
-        >
-          <div
-            style={{
-              width: 148,
-              height: 148,
-              borderRadius: "50%",
-              backgroundColor: "#FFFFFF",
-              padding: 7,
-              boxShadow: DEFAULT_COLORS.shadowSticker,
-              border: `2px solid ${dark ? "rgba(255,255,255,0.2)" : "rgba(15,23,42,0.08)"}`,
-              overflow: "hidden",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <Img
-              src={staticFile(presenterImage)}
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                borderRadius: "50%",
-              }}
-            />
-          </div>
-        </div>
+        <AvatarSticker
+          presenterImage={presenterImage}
+          cols={avatarCols}
+          rows={avatarRows}
+          words={words}
+          activeSceneIndex={activeIndex}
+        />
       ) : null}
     </div>
   );

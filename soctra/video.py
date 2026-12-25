@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from soctra.assets import resolve_scene_illustrations
+from soctra.avatar import load_avatar_meta
 from soctra.captions import classify_caption_keywords
 from soctra.config import load_config
 from soctra.models import AudioConfig, SoctraConfig, SoctraError, ToolMissingError, VoiceResult, WordTiming
@@ -370,6 +371,9 @@ def render_video(
             staged_presenter_name = f"staged_pres_{run_id}{src_pres.suffix}"
             staged_presenter_path = public_dir / staged_presenter_name
             shutil.copy2(src_pres, staged_presenter_path)
+            avatar_cols, avatar_rows = load_avatar_meta(src_pres)
+        else:
+            avatar_cols, avatar_rows = (1, 1)
 
         if audio_cfg.sfx_enabled and sound_events:
             catalogue = load_sfx_catalogue(audio_cfg.sfx_dir)
@@ -434,6 +438,9 @@ def render_video(
             props["sourceVideo"] = staged_video_name
         if staged_presenter_name is not None:
             props["presenterImage"] = staged_presenter_name
+            if avatar_cols > 1 or avatar_rows > 1:
+                props["avatarCols"] = avatar_cols
+                props["avatarRows"] = avatar_rows
         if apple_accent is not None:
             props["appleAccent"] = apple_accent
         props_path.write_text(json.dumps(props, indent=2, ensure_ascii=False), encoding="utf-8")

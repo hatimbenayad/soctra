@@ -149,6 +149,8 @@ export type ExplainerProps = {
   fps?: number;
   sourceVideo?: string;
   presenterImage?: string;
+  avatarCols?: number;
+  avatarRows?: number;
   appleAccent?: "blue" | "purple" | "amber" | "silver";
   scenes: SceneSpec[];
   words: WordTiming[];

@@ -6,6 +6,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable
 
+from soctra.avatar import prepare_avatar_sheet
 from soctra.config import load_config
 from soctra.image_prep import prepare_scene_image
 from soctra.loops import LoopBeat, ResearchFact, validate_loops
@@ -134,6 +135,18 @@ def build_video_from_script(
             raise SoctraError(f"Scene {idx + 1} has empty narration.")
 
     cfg = config or load_config()
+    if presenter_image is None and cfg.avatar.enabled and cfg.avatar.image is not None:
+        av_src = Path(cfg.avatar.image)
+        if av_src.is_file():
+            if cfg.avatar.cols > 1 or cfg.avatar.rows > 1:
+                presenter_image = prepare_avatar_sheet(
+                    av_src,
+                    output_dir=cfg.cache_dir / "avatars",
+                    cols=cfg.avatar.cols,
+                    rows=cfg.avatar.rows,
+                ).sheet_path
+            else:
+                presenter_image = av_src
     # Mode 5 (Editorial Desk) uses a slightly snappier voice pace (1.07x) unless user already customized speed.
     if theme_mode in {"mode5", "desk"} and abs(cfg.voice.speed - 1.0) < 1e-6:
         cfg = replace(cfg, voice=replace(cfg.voice, speed=1.07))
