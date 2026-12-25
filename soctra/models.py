@@ -125,6 +125,22 @@ class LoopsConfig:
 
 
 @dataclass
+class PublishConfig:
+    """Non-secret multi-platform publishing defaults and safety guardrails."""
+
+    draft_only: bool = True
+    max_posts_per_day: int = 2
+    min_jitter_sec: int = 45
+    max_jitter_sec: int = 120
+    ledger_path: Path = field(default_factory=lambda: Path(".soctra_cache/publish_ledger.jsonl"))
+    browser_profile_dir: Path = field(default_factory=lambda: Path(".soctra_cache/browser_profile"))
+    tiktok_driver: str = "api_draft"
+    ig_driver: str = "graph_dev"
+    x_driver: str = "browser_stage"
+    reddit_driver: str = "browser_stage"
+
+
+@dataclass
 class SoctraConfig:
     """Runtime configuration for Soctra."""
 
@@ -145,6 +161,7 @@ class SoctraConfig:
     audio: AudioConfig = field(default_factory=AudioConfig)
     assets: AssetsConfig = field(default_factory=AssetsConfig)
     loops: LoopsConfig = field(default_factory=LoopsConfig)
+    publish: PublishConfig = field(default_factory=PublishConfig)
 
 
 @dataclass(frozen=True)
