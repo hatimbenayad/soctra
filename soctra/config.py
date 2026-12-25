@@ -11,6 +11,7 @@ from soctra.models import (
     BlenderConfig,
     ConfigError,
     LoopsConfig,
+    PublishConfig,
     ResearchConfig,
     SoctraConfig,
     VoiceConfig,
@@ -115,6 +116,17 @@ def load_config(
                     raise ConfigError(f"Unknown option '{lk}' in [loops].")
                 setattr(cfg.loops, lk, lv)
             continue
+        if key == "publish":
+            if not isinstance(value, dict):
+                raise ConfigError("Config section [publish] must be a table.")
+            valid_publish = set(PublishConfig.__dataclass_fields__.keys())
+            for pk, pv in value.items():
+                if pk not in valid_publish:
+                    raise ConfigError(f"Unknown option '{pk}' in [publish].")
+                if pk in {"ledger_path", "browser_profile_dir"} and pv is not None:
+                    pv = Path(pv)
+                setattr(cfg.publish, pk, pv)
+            continue
         if key in _PATH_FIELDS and value is not None:
             value = Path(value)
         setattr(cfg, key, value)
@@ -176,3 +188,20 @@ def _validate_config(cfg: SoctraConfig) -> None:
         raise ConfigError("Invalid [loops].pause_ms: must be an integer between 0 and 1000.")
     if not isinstance(cfg.loops.max_open_gap, int) or not (1 <= cfg.loops.max_open_gap <= 2):
         raise ConfigError("Invalid [loops].max_open_gap: must be 1 or 2.")
+
+    if not isinstance(cfg.publish.draft_only, bool):
+        raise ConfigError("Invalid [publish].draft_only: must be true or false.")
+    if not isinstance(cfg.publish.max_posts_per_day, int) or cfg.publish.max_posts_per_day <= 0:
+        raise ConfigError("Invalid [publish].max_posts_per_day: must be a positive integer.")
+    if not isinstance(cfg.publish.min_jitter_sec, int) or cfg.publish.min_jitter_sec < 0:
+        raise ConfigError("Invalid [publish].min_jitter_sec: must be a non-negative integer.")
+    if not isinstance(cfg.publish.max_jitter_sec, int) or cfg.publish.max_jitter_sec < cfg.publish.min_jitter_sec:
+        raise ConfigError("Invalid [publish].max_jitter_sec: must be >= min_jitter_sec.")
+    if cfg.publish.tiktok_driver not in {"api_draft", "browser_stage"}:
+        raise ConfigError("Invalid [publish].tiktok_driver: must be 'api_draft' or 'browser_stage'.")
+    if cfg.publish.ig_driver not in {"graph_dev", "browser_stage"}:
+        raise ConfigError("Invalid [publish].ig_driver: must be 'graph_dev' or 'browser_stage'.")
+    if cfg.publish.x_driver not in {"browser_stage", "api_v2"}:
+        raise ConfigError("Invalid [publish].x_driver: must be 'browser_stage' or 'api_v2'.")
+    if cfg.publish.reddit_driver not in {"browser_stage", "praw"}:
+        raise ConfigError("Invalid [publish].reddit_driver: must be 'browser_stage' or 'praw'.")

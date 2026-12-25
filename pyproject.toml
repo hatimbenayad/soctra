@@ -13,6 +13,7 @@ dependencies = [
     "faster-whisper>=1.0.0",
     "numpy>=1.26.0",
     "Pillow>=10.0.0",
+    "httpx>=0.27.0",
 ]
 
 [project.optional-dependencies]
@@ -21,6 +22,10 @@ dev = [
 ]
 voice = [
     "kokoro-onnx>=0.6.1",
+]
+publish = [
+    "keyring>=25.0.0",
+    "praw>=7.7.0",
 ]
 
 [project.scripts]
