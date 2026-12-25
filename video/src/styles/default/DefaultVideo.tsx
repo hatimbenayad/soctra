@@ -1,0 +1,169 @@
+import React from "react";
+import { Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import type { ExplainerProps, WordTiming } from "../../types";
+import { HeaderText } from "./HeaderText";
+import { DefaultSceneRenderer } from "./scenes";
+import { TactileStage } from "./Stage";
+import { DEFAULT_COLORS, DEFAULT_FONTS, DEFAULT_LAYOUT, tactileSpring } from "./theme";
+
+const CLAMP = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
+
+const TactileCaptions: React.FC<{ words: WordTiming[]; dark?: boolean }> = ({ words, dark = false }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (!words.length) return null;
+
+  const now = frame / fps;
+  const chunkSize = 4;
+  let activeIdx = -1;
+  for (let i = 0; i < words.length; i++) {
+    if (now >= words[i].start && now <= words[i].end + 0.12) {
+      activeIdx = i;
+      break;
+    }
+    if (now >= words[i].start) {
+      activeIdx = i;
+    }
+  }
+  if (activeIdx < 0) return null;
+
+  const chunkStart = Math.floor(activeIdx / chunkSize) * chunkSize;
+  const chunk = words.slice(chunkStart, chunkStart + chunkSize);
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 92,
+        right: 92,
+        bottom: DEFAULT_LAYOUT.captionBottom,
+        display: "flex",
+        justifyContent: "center",
+        zIndex: 35,
+        pointerEvents: "none",
+      }}
+    >
+      <div
+        style={{
+          display: "inline-flex",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          gap: "8px 14px",
+          padding: "14px 28px",
+          borderRadius: 20,
+          backgroundColor: dark ? "rgba(15, 23, 42, 0.86)" : "rgba(255, 255, 255, 0.90)",
+          border: `1.5px solid ${dark ? DEFAULT_COLORS.borderDark : DEFAULT_COLORS.borderLight}`,
+          boxShadow: DEFAULT_COLORS.shadowSoft,
+        }}
+      >
+        {chunk.map((w, idx) => {
+          const isCurrent = chunkStart + idx === activeIdx;
+          const isKey = Boolean(w.is_keyword);
+          const color = isCurrent
+            ? dark
+              ? DEFAULT_COLORS.navyOnDark
+              : DEFAULT_COLORS.navy
+            : dark
+              ? "#F8FAFC"
+              : DEFAULT_COLORS.inkLight;
+          return (
+            <span
+              key={`${chunkStart + idx}-${w.word}`}
+              style={{
+                fontFamily: DEFAULT_FONTS.sans,
+                fontSize: 40,
+                fontWeight: isCurrent || isKey ? 800 : 600,
+                color,
+                transform: isCurrent ? "scale(1.06)" : "scale(1)",
+                display: "inline-block",
+              }}
+            >
+              {w.word}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+const TactileSceneWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  const enter = tactileSpring(frame, fps, 0, 190, 24);
+  const exitStart = Math.max(8, durationInFrames - 6);
+  const exitOpacity = interpolate(frame, [exitStart, durationInFrames], [1, 0], CLAMP);
+  const gentlePush = interpolate(frame, [0, Math.max(1, durationInFrames)], [0.985, 1.035], CLAMP);
+
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        opacity: interpolate(enter, [0, 0.3], [0, 1], CLAMP) * exitOpacity,
+        transform: `translateY(${interpolate(enter, [0, 1], [16, 0], CLAMP)}px) scale(${gentlePush})`,
+      }}
+    >
+      {children}
+    </div>
+  );
+};
+
+export const DefaultTactileVideo: React.FC<ExplainerProps> = ({
+  audioFile,
+  presenterImage,
+  scenes,
+  words,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const now = frame / fps;
+
+  let activeIndex = 0;
+  for (let i = 0; i < scenes.length; i++) {
+    if (now >= scenes[i].start) {
+      activeIndex = i;
+    }
+  }
+  const activeScene = scenes[activeIndex] || scenes[0];
+  const isDarkFlip = Boolean(activeScene?.invert);
+
+  return (
+    <TactileStage
+      dark={isDarkFlip}
+      sceneCount={scenes.length}
+      activeIndex={activeIndex}
+      presenterImage={presenterImage}
+    >
+      {audioFile ? <Audio src={staticFile(audioFile)} /> : null}
+
+      {scenes.map((scene, idx) => {
+        const baseFrom = Math.max(0, Math.round(scene.start * fps));
+        const baseDur = Math.max(1, Math.round((scene.end - scene.start) * fps));
+        const overlap = idx < scenes.length - 1 ? 4 : 0;
+        const dark = Boolean(scene.invert);
+        return (
+          <Sequence key={idx} from={baseFrom} durationInFrames={baseDur + overlap}>
+            <HeaderText line1={scene.title} line2={scene.sublabel} dark={dark} />
+            <div
+              style={{
+                position: "absolute",
+                top: DEFAULT_LAYOUT.stageTop,
+                bottom: DEFAULT_LAYOUT.stageBottom,
+                left: DEFAULT_LAYOUT.left,
+                right: DEFAULT_LAYOUT.right,
+                zIndex: 10,
+              }}
+            >
+              <TactileSceneWrapper>
+                <DefaultSceneRenderer scene={scene} />
+              </TactileSceneWrapper>
+            </div>
+          </Sequence>
+        );
+      })}
+
+      <TactileCaptions words={words} dark={isDarkFlip} />
+    </TactileStage>
+  );
+};

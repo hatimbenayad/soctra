@@ -6,6 +6,7 @@ import { loadFont as loadJetBrainsMono } from "@remotion/google-fonts/JetBrainsM
 import { loadFont as loadSora } from "@remotion/google-fonts/Sora";
 
 export type ThemeMode =
+  | "default"
   | "swiss"
   | "paper"
   | "ember"

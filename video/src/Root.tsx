@@ -8,7 +8,7 @@ const defaultProps: ExplainerProps = {
   title: "Soctra Explainer",
   audioFile: "",
   totalDuration: 5,
-  themeMode: "dark",
+  themeMode: "default",
   scenes: [
     {
       type: "panel",

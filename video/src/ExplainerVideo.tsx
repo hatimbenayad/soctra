@@ -7,6 +7,7 @@ import { KineticTextScene } from "./components/KineticTextScene";
 import { SceneFrame } from "./components/SceneFrame";
 import { WordCaptions } from "./components/WordCaptions";
 import { AppleKeynoteVideo } from "./styles/apple/AppleVideo";
+import { DefaultTactileVideo } from "./styles/default/DefaultVideo";
 import { Mode5DeskVideo } from "./styles/mode5/Mode5Video";
 import { Mode6VisualVideo } from "./styles/mode6/Mode6Video";
 import { Style2Video } from "./styles/style2/Style2Video";
@@ -146,6 +147,9 @@ const Style1Video: React.FC<ExplainerProps> = ({
 };
 
 export const ExplainerVideo: React.FC<ExplainerProps> = (props) => {
+  if (props.themeMode === "default") {
+    return <DefaultTactileVideo {...props} />;
+  }
   if (props.themeMode === "mode6" || props.themeMode === "visual" || props.themeMode === "nanobanana") {
     return <Mode6VisualVideo {...props} />;
   }

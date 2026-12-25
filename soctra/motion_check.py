@@ -27,6 +27,26 @@ HOOK_SCENE_TYPES = frozenset(
         "visual_hero",
         "visual_stat",
         "visual_compare",
+        "default_phone_scroll",
+        "default_window_click",
+        "default_cartridge",
+        "default_grid_scan",
+        "default_profile_stack",
+        "default_message_compose",
+    }
+)
+DEFAULT_SCENE_TYPES = frozenset(
+    {
+        "default_phone_scroll",
+        "default_window_click",
+        "default_cartridge",
+        "default_command_palette",
+        "default_url_extract",
+        "default_grid_scan",
+        "default_profile_stack",
+        "default_message_compose",
+        "default_copy_send",
+        "default_cta_tiles",
     }
 )
 APPLE_SCENE_TYPES = frozenset({"apple_hero", "apple_callout", "apple_stat", "apple_compare", "apple_mockup", "apple_outro"})
@@ -64,6 +84,17 @@ def _scene_has_visual(scene: SceneSpec) -> bool:
         or getattr(scene, "image_path", None)
     ):
         return True
+    if scene.type in DEFAULT_SCENE_TYPES:
+        return bool(
+            str(scene.title).strip()
+            or scene.body
+            or scene.steps
+            or scene.before
+            or scene.after
+            or scene.command
+            or getattr(scene, "callouts", None)
+            or scene.badge
+        )
     if scene.type in VISUAL_SCENE_TYPES:
         return bool(
             str(scene.title).strip()
@@ -133,6 +164,28 @@ def _scene_beats(scene: SceneSpec) -> list[tuple[float, str]]:
                 kind = "keystroke" if tick_idx % 2 == 0 else "number_count"
             else:
                 kind = "element_appear" if tick_idx % 2 == 0 else "reveal"
+            beats.append((cursor, kind))
+            cursor += step
+            tick_idx += 1
+    elif scene.type in DEFAULT_SCENE_TYPES:
+        beats.append(
+            (
+                scene.start + 0.14,
+                "reveal" if scene.type in {"default_phone_scroll", "default_cta_tiles"} else "element_appear",
+            )
+        )
+        if scene.type == "default_cartridge":
+            beats.append((scene.start + min(1.1, dur * 0.4), "number_count"))
+        step = 1.15
+        cursor = scene.start + step
+        tick_idx = 0
+        while cursor < scene.end - 0.35:
+            if scene.type in {"default_command_palette", "default_message_compose"}:
+                kind = "keystroke" if tick_idx % 2 == 0 else "element_appear"
+            elif scene.type in {"default_window_click", "default_copy_send", "default_cta_tiles"}:
+                kind = "keyword_pop" if tick_idx % 2 == 0 else "reveal"
+            else:
+                kind = "element_appear"
             beats.append((cursor, kind))
             cursor += step
             tick_idx += 1
