@@ -45,13 +45,14 @@ Unlike cloud SaaS tools that charge monthly subscriptions for metered voiceovers
   <sub><strong>Mode 5 Launch Demo (32 s, 1080×1920):</strong> Generated locally with Kokoro-82M voiceover, Wyzowl CC0 SFX, animated red-ink markup, and Remotion.<br /><a href="https://github.com/hatimbenayad/soctra/releases/download/v0.9.1/soctra_launch_mode5_github.mp4">Watch full 1080×1920 MP4 with audio (6.92 MB)</a> · Local file: <a href="assets/demo/soctra_launch_mode5.mp4"><code>assets/demo/soctra_launch_mode5.mp4</code></a></sub>
 </p>
 
-### All Six Production Modes
+### All Production Modes
 
 Every mode is isolated so you can switch visual direction per video without changing the voiceover, sound-design, or caption pipeline:
 
 | Mode | `theme_mode` / Engine | Visual Aesthetic & Capabilities | Best For |
 |---|---|---|---|
-| **Mode 1** | `paper` *(default)*, `swiss`, `ember`<br />(`video/src/`) | **Cardless Editorial Motion** — oversized typography, 4-layer living stage (spotlight, parallax ghost type, grain, vignette), SVG reveals, safe-zone keyword captions. | Developer explainers, repo spotlights, fast hooks. |
+| **Default** | `default` *(default)*<br />(`video/src/styles/default/`) | **Minimalist Tactile Motion** — crisp white (`#FAFAF9`), black (`#111318`), and deep dark-blue (`#1E3A8A`) square-grid aesthetic with selective dark-navy flips, blur-to-sharp mixed `Inter` + italic `Instrument Serif` headers, 10 interactive UI animations (phone scroll, window clicks, cartridge dock, slash command, 2×2 scan, live pencil, `Copy → Copied`, keycap tiles), and an optional corner avatar sticker (`presenter_image` — omit if you don't want one). | Clean, high-retention product & tech explainers, repo showcases. |
+| **Mode 1** | `paper`, `swiss`, `ember`<br />(`video/src/`) | **Cardless Editorial Motion** — oversized typography, 4-layer living stage (spotlight, parallax ghost type, grain, vignette), SVG reveals, safe-zone keyword captions. | Developer explainers, repo spotlights, fast hooks. |
 | **Mode 2** | `style2`<br />(`video/src/styles/style2/`) | **Swiss Minimalist Editorial** — off-white canvas, mixed-weight typography, coral starbursts, thin grids, floating browser and smartphone mockups. | Design-led tech breakdowns, tool launches. |
 | **Mode 3** | `soctra.video_3d` + local Blender 5.x<br />(`ahujasid/mcp-for-blender`) | **Stylized 3D Animated Videos** — low-poly toy-proportioned characters, 3D room sets, multi-camera cuts, GPU EEVEE rendering, ASS word-highlighted captions via `ffmpeg`. | 3D cartoon skits, character dialogues, visual storytelling. |
 | **Mode 4** | `apple`<br />(`video/src/styles/apple/`, `soctra/apple_plan.py`) | **Apple Keynote / Product Reveal** — Obsidian Dark / Alabaster Light contrast, physics springs, 3D-tilted mockups, specular sweeps, animated callouts, optional talking-head footage. | Product reveals, feature launches, sleek vertical edits. |

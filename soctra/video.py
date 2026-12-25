@@ -56,6 +56,17 @@ VALID_SCENE_TYPES = frozenset(
         "visual_compare",
         "visual_gallery",
         "visual_cta",
+        # Default (Minimalist Tactile Motion) templates
+        "default_phone_scroll",
+        "default_window_click",
+        "default_cartridge",
+        "default_command_palette",
+        "default_url_extract",
+        "default_grid_scan",
+        "default_profile_stack",
+        "default_message_compose",
+        "default_copy_send",
+        "default_cta_tiles",
     }
 )
 MIN_DIAGRAM_STEPS = 2
@@ -245,7 +256,7 @@ def render_video(
     voice_result: VoiceResult,
     output_path: Path,
     title: str = "Soctra",
-    theme_mode: str = "paper",
+    theme_mode: str = "default",
     video_dir: Path | None = None,
     config: SoctraConfig | None = None,
     enforce_motion_rules: bool = True,
@@ -263,6 +274,7 @@ def render_video(
         _validate_scene(idx, scene)
 
     if theme_mode not in {
+        "default",
         "swiss",
         "paper",
         "ember",
@@ -278,7 +290,7 @@ def render_video(
     }:
         raise SoctraError(
             f"Unsupported theme_mode '{theme_mode}'. "
-            "Must be 'paper', 'swiss', 'ember', 'style2', 'apple', 'mode5', or 'mode6'."
+            "Must be 'default', 'paper', 'swiss', 'ember', 'style2', 'apple', 'mode5', or 'mode6'."
         )
     if fps is not None and fps not in {30, 60}:
         raise SoctraError(f"Unsupported fps '{fps}'. Must be 30 or 60.")

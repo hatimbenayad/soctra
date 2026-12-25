@@ -34,7 +34,17 @@ export type SceneType =
   | "visual_stat"
   | "visual_compare"
   | "visual_gallery"
-  | "visual_cta";
+  | "visual_cta"
+  | "default_phone_scroll"
+  | "default_window_click"
+  | "default_cartridge"
+  | "default_command_palette"
+  | "default_url_extract"
+  | "default_grid_scan"
+  | "default_profile_stack"
+  | "default_message_compose"
+  | "default_copy_send"
+  | "default_cta_tiles";
 
 export interface WordTiming {
   word: string;
