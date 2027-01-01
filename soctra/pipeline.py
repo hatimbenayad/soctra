@@ -6,7 +6,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable
 
-from soctra.avatar import prepare_avatar_sheet
+from soctra.avatar import prepare_avatar_pack, prepare_avatar_sheet
 from soctra.config import load_config
 from soctra.image_prep import prepare_scene_image
 from soctra.loops import LoopBeat, ResearchFact, validate_loops
@@ -69,6 +69,14 @@ class ScriptScene:
     image_path: Path | str | None = None
     image_mode: str | None = None
     remove_background: bool = False
+    avatar_pose: str | None = None
+    avatar_scale: float | None = None
+    media_path: str | Path | None = None
+    stamp_text: str | None = None
+    highlight_lines: list[int] = field(default_factory=list)
+    insert_lines: list[dict[str, Any]] = field(default_factory=list)
+    code_annotations: list[dict[str, Any]] = field(default_factory=list)
+    part_badge: str | None = None
 
 
 @dataclass
@@ -126,6 +134,8 @@ def build_video_from_script(
     source_video: Path | None = None,
     apple_accent: str | None = None,
     presenter_image: Path | None = None,
+    avatar_bodies_image: Path | None = None,
+    avatar_emotions_image: Path | None = None,
 ) -> PipelineResult:
     """Run voice -> scene timing -> Remotion render + SFX -> 0.5s motion check, pausing for approval."""
     if not scenes:
@@ -135,7 +145,21 @@ def build_video_from_script(
             raise SoctraError(f"Scene {idx + 1} has empty narration.")
 
     cfg = config or load_config()
-    if presenter_image is None and cfg.avatar.enabled and cfg.avatar.image is not None:
+    creator_mode = theme_mode in {"mode7", "creator"}
+    if creator_mode and cfg.avatar.enabled:
+        pack = prepare_avatar_pack(
+            cfg.avatar,
+            output_dir=cfg.cache_dir / "avatars",
+            sticker_border_px=0,
+            keep_all_components=True,
+        )
+        if presenter_image is None and pack.head is not None:
+            presenter_image = pack.head.sheet_path
+        if avatar_bodies_image is None and pack.bodies is not None:
+            avatar_bodies_image = pack.bodies.sheet_path
+        if avatar_emotions_image is None and pack.emotions is not None:
+            avatar_emotions_image = pack.emotions.sheet_path
+    elif presenter_image is None and cfg.avatar.enabled and cfg.avatar.image is not None:
         av_src = Path(cfg.avatar.image)
         if av_src.is_file():
             if cfg.avatar.cols > 1 or cfg.avatar.rows > 1:
@@ -227,6 +251,14 @@ def build_video_from_script(
                 desk_meta=scene.desk_meta,
                 image_path=prepared_img,
                 image_mode=scene.image_mode,
+                avatar_pose=scene.avatar_pose,
+                avatar_scale=scene.avatar_scale,
+                media_path=scene.media_path,
+                stamp_text=scene.stamp_text,
+                highlight_lines=scene.highlight_lines,
+                insert_lines=scene.insert_lines,
+                code_annotations=scene.code_annotations,
+                part_badge=scene.part_badge,
             )
         )
 
@@ -245,6 +277,8 @@ def build_video_from_script(
         source_video=source_video,
         apple_accent=apple_accent,
         presenter_image=presenter_image,
+        avatar_bodies_image=avatar_bodies_image,
+        avatar_emotions_image=avatar_emotions_image,
     )
 
     _emit(on_progress, "extracting_frames", 0.85, "Extracting 0.5s check frames and verifying motion")
@@ -252,7 +286,7 @@ def build_video_from_script(
     if verify_motion:
         if theme_mode == "apple":
             verify_rendered_motion(check_frames, min_mean_abs_diff=0.15)
-        elif theme_mode in {"mode5", "desk", "mode6", "visual", "nanobanana"}:
+        elif theme_mode in {"mode5", "desk", "mode6", "visual", "nanobanana", "mode7", "creator"}:
             verify_rendered_motion(check_frames, min_mean_abs_diff=0.25)
         else:
             verify_rendered_motion(check_frames)
