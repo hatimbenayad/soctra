@@ -15,7 +15,6 @@ from soctra.discovery import (
 from soctra.models import (
     AudioConfig,
     AvatarConfig,
-    BlenderConfig,
     ConfigError,
     CookiesRequiredError,
     JobStatus,
@@ -103,11 +102,6 @@ from soctra.sfx import (
     plan_sound_cues,
 )
 from soctra.video import SceneSpec, render_video
-from soctra.video_3d import (
-    blender_render_settings,
-    generate_word_highlight_ass,
-    render_blender_3d_video,
-)
 from soctra.voice import synthesize_voice
 from soctra.voice_studio.jobs import VoiceStudioManager
 from soctra.voice_studio.models import (
@@ -134,7 +128,6 @@ __all__ = [
     "AvatarAsset",
     "AvatarConfig",
     "BasePublisher",
-    "BlenderConfig",
     "BudgetExceededError",
     "CaptionWord",
     "ConfigError",
@@ -193,7 +186,6 @@ __all__ = [
     "WordTiming",
     "analyze_reference_video",
     "authorize_tiktok_publish",
-    "blender_render_settings",
     "build_video_from_script",
     "build_video_from_recording",
     "check_page_safety",
@@ -202,7 +194,6 @@ __all__ = [
     "discover_topics",
     "discovery_items_to_facts",
     "extract_interval_frames",
-    "generate_word_highlight_ass",
     "get_publisher",
     "load_avatar_meta",
     "load_config",
@@ -216,7 +207,6 @@ __all__ = [
     "prepare_tiktok_publish",
     "publish_all",
     "rank_observations",
-    "render_blender_3d_video",
     "render_video",
     "run_pipeline_background",
     "save_research_report",

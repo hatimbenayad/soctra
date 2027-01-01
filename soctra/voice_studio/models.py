@@ -137,13 +137,11 @@ BACKGROUND_GRADIENT_PRESETS: list[dict[str, Any]] = [
 ]
 
 SOCTRA_MODES_CATALOG: list[dict[str, str]] = [
-    {"id": "default", "label": "Default", "description": "Minimalist tactile motion for clear product storytelling."},
-    {"id": "mode1", "label": "Mode 1", "description": "Cardless editorial motion with paper, swiss, and ember palettes."},
-    {"id": "mode2", "label": "Mode 2", "description": "Swiss minimalist editorial with coral accents and floating mockups."},
-    {"id": "mode3", "label": "Mode 3", "description": "Stylized 3D product explainers rendered through Blender."},
-    {"id": "mode4", "label": "Mode 4", "description": "Apple-keynote style product reveals with dark contrast and spring motion."},
-    {"id": "mode5", "label": "Mode 5", "description": "Editorial desk scenes with graph paper, red ink, and tactile props."},
-    {"id": "mode6", "label": "Mode 6", "description": "Visual storyteller mode with Nano Banana imagery and clean overlays."},
+    {"id": "default", "label": "Default", "description": "Minimalist tactile motion with optional corner avatar sticker."},
+    {"id": "mode2", "label": "Mode 2 — Swiss Editorial", "description": "Swiss minimalist editorial with coral starbursts and floating mockups."},
+    {"id": "mode5", "label": "Mode 5 — Editorial Desk", "description": "Editorial desk scenes with graph paper, red ink, and tactile props."},
+    {"id": "mode6", "label": "Mode 6 — Visual Storyteller", "description": "Visual storyteller mode with custom artwork cutouts and studio backdrops."},
+    {"id": "mode7", "label": "Mode 7 — Creator", "description": "Hybrid waist-up animated presenter + light graph paper & dark IDE code walkthrough."},
     {"id": "mode8", "label": "Mode 8 — Voice Studio", "description": "Transform your own voice recordings into professionally captioned short-form videos."},
 ]
 

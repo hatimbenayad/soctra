@@ -20,17 +20,12 @@ export const Mode5SceneRenderer: React.FC<{ scene: SceneSpec }> = ({ scene }) =>
     case "kinetic_text":
       return <DeskStrikeSwapScene scene={scene} />;
     case "desk_repo_card":
-    case "list":
-    case "table":
       return <DeskRepoCardScene scene={scene} />;
     case "desk_monitor":
-    case "panel":
       return <DeskMonitorScene scene={scene} />;
     case "desk_terminal_install":
-    case "terminal":
       return <DeskTerminalInstallScene scene={scene} />;
     case "desk_torn_paper":
-    case "code":
       return <DeskTornPaperScene scene={scene} />;
     case "desk_key_card":
     case "big_number":
@@ -41,8 +36,6 @@ export const Mode5SceneRenderer: React.FC<{ scene: SceneSpec }> = ({ scene }) =>
     case "diagram":
       return <DeskFallbackDiagramScene scene={scene} />;
     case "desk_social_cta":
-    case "popup":
-    case "quote":
       return <DeskSocialCtaScene scene={scene} />;
     default:
       return <DeskStrikeSwapScene scene={scene} />;

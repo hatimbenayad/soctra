@@ -580,8 +580,6 @@ def _align_script_scenes_to_voice(
                 compare_right=list(scene.compare_right),
                 callouts=[dict(c) for c in scene.callouts],
                 accent_color=scene.accent_color,
-                talking_head_mode=scene.talking_head_mode,
-                transition=scene.transition,
                 visual_kind=scene.visual_kind,
                 screen_kind=scene.screen_kind,
                 ink_markup=scene.ink_markup,

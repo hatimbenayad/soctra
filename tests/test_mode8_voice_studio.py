@@ -185,9 +185,14 @@ class TestModels:
             assert p["font_size"] >= 30
         assert len(BACKGROUND_GRADIENT_PRESETS) == 5
         labels = [m["label"] for m in SOCTRA_MODES_CATALOG]
-        assert "Default" in labels
-        for i in range(1, 7):
-            assert f"Mode {i}" in labels
+        assert labels == [
+            "Default",
+            "Mode 2 — Swiss Editorial",
+            "Mode 5 — Editorial Desk",
+            "Mode 6 — Visual Storyteller",
+            "Mode 7 — Creator",
+            "Mode 8 — Voice Studio",
+        ]
         m8 = [m for m in SOCTRA_MODES_CATALOG if m["id"] == "mode8"][0]
         assert m8["description"] == "Transform your own voice recordings into professionally captioned short-form videos."
 
@@ -216,7 +221,7 @@ class TestModels:
         assert "voice_studio_caption" in VALID_SCENE_TYPES
 
         # existing motion rules still enforced for default mode
-        bad_scenes = [SceneSpec(type="quote", title="Not a hook", start=0.0, end=2.0)]
+        bad_scenes = [SceneSpec(type="diagram", title="Not a hook", start=0.0, end=2.0, steps=["A", "B"])]
         with pytest.raises(MotionRuleError):
             validate_motion_rules(bad_scenes, 5.0, motion_profile="default")
 

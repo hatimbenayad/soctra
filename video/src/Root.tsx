@@ -11,7 +11,7 @@ const defaultProps: ExplainerProps = {
   themeMode: "default",
   scenes: [
     {
-      type: "panel",
+      type: "default_phone_scroll",
       title: "Soctra Video Template",
       body: ["Minimal 2D panels", "Synced word-by-word captions"],
       start: 0,

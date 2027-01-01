@@ -43,7 +43,7 @@ def test_render_video_missing_node_raises_tool_missing(
 ) -> None:
     monkeypatch.setattr("shutil.which", lambda name: None)
     vr = _fake_voice_result(tmp_path)
-    scenes = [SceneSpec(type="panel", title="Hi", start=0.0, end=3.0, icon="zap")]
+    scenes = [SceneSpec(type="kinetic_text", title="Hi", start=0.0, end=3.0, icon="zap")]
     with pytest.raises(ToolMissingError, match="Node.js"):
         render_video(scenes, vr, tmp_path / "out.mp4")
 
@@ -55,7 +55,7 @@ def test_render_video_missing_node_modules_raises_tool_missing(
     vr = _fake_voice_result(tmp_path)
     video_dir = tmp_path / "video"
     video_dir.mkdir()
-    scenes = [SceneSpec(type="panel", title="Hi", start=0.0, end=3.0, icon="zap")]
+    scenes = [SceneSpec(type="kinetic_text", title="Hi", start=0.0, end=3.0, icon="zap")]
     with pytest.raises(ToolMissingError, match="npm install"):
         render_video(scenes, vr, tmp_path / "out.mp4", video_dir=video_dir)
 
@@ -85,7 +85,7 @@ def test_render_video_invokes_remotion_and_cleans_staged_files(
 
     scenes = [
         SceneSpec(type="kinetic_text", title="Intro", start=0.0, end=1.5, icon="zap", body=["Point 1"]),
-        SceneSpec(type="code", title="Snippet", start=1.5, end=3.0, code="print('hi')", language="py"),
+        SceneSpec(type="diagram", title="Pipeline", start=1.5, end=3.0, steps=["Voice", "Render"]),
     ]
     cfg = SoctraConfig(audio=AudioConfig(sfx_enabled=False))
     res = render_video(scenes, vr, out_mp4, title="Demo", video_dir=video_dir, config=cfg)
@@ -103,7 +103,7 @@ def _render_with_capture(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     scenes: list[SceneSpec],
-    theme_mode: str = "paper",
+    theme_mode: str = "default",
 ) -> dict:
     monkeypatch.setattr("shutil.which", lambda name: f"/usr/bin/{name}")
     vr = _fake_voice_result(tmp_path)

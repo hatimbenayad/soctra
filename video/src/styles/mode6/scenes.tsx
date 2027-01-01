@@ -522,7 +522,6 @@ export const Mode6SceneRenderer: React.FC<{ scene: SceneSpec; accent: VisualAcce
   switch (scene.type) {
     case "visual_hero":
     case "kinetic_text":
-    case "quote":
       return <VisualHeroScene scene={scene} accent={accent} />;
     case "visual_stat":
     case "big_number":
@@ -533,18 +532,10 @@ export const Mode6SceneRenderer: React.FC<{ scene: SceneSpec; accent: VisualAcce
       return <VisualCompareScene scene={scene} accent={accent} />;
     case "visual_gallery":
     case "diagram":
-    case "code":
-    case "terminal":
-    case "table":
       return <VisualGalleryScene scene={scene} accent={accent} />;
     case "visual_cta":
-    case "popup":
       return <VisualCtaScene scene={scene} accent={accent} />;
     case "visual_spotlight":
-    case "list":
-    case "panel":
-    case "icon_grid":
-    case "chart":
     default:
       return <VisualSpotlightScene scene={scene} accent={accent} />;
   }

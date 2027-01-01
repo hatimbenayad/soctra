@@ -16,12 +16,9 @@ if TYPE_CHECKING:
 HOOK_SCENE_TYPES = frozenset(
     {
         "kinetic_text",
-        "popup",
         "big_number",
         "stat",
         "split",
-        "apple_hero",
-        "apple_stat",
         "desk_strike_swap",
         "desk_repo_card",
         "visual_hero",
@@ -66,7 +63,6 @@ DEFAULT_SCENE_TYPES = frozenset(
         "default_cta_tiles",
     }
 )
-APPLE_SCENE_TYPES = frozenset({"apple_hero", "apple_callout", "apple_stat", "apple_compare", "apple_mockup", "apple_outro"})
 VISUAL_SCENE_TYPES = frozenset(
     {"visual_hero", "visual_spotlight", "visual_stat", "visual_compare", "visual_gallery", "visual_cta"}
 )
@@ -153,23 +149,9 @@ def _scene_has_visual(scene: SceneSpec) -> bool:
             or scene.insert_lines
             or scene.code_annotations
         )
-    if scene.type in APPLE_SCENE_TYPES:
-        return bool(
-            str(scene.title).strip()
-            or scene.body
-            or getattr(scene, "callouts", None)
-            or scene.steps
-            or scene.number is not None
-            or scene.stats
-            or scene.compare_left
-            or scene.before
-            or scene.code
-            or scene.command
-            or scene.screenshot
-        )
-    if scene.type in {"kinetic_text", "popup", "list", "panel", "quote"}:
+    if scene.type == "kinetic_text":
         return bool(str(scene.title).strip() or scene.body)
-    if scene.type in {"diagram", "chart", "icon_grid", "code", "terminal", "split", "table", "big_number", "stat"}:
+    if scene.type in {"diagram", "split", "big_number", "stat"}:
         return bool(
             scene.steps
             or scene.stats
@@ -257,15 +239,7 @@ def _scene_beats(scene: SceneSpec) -> list[tuple[float, str]]:
         while cursor < scene.end - 0.35:
             beats.append((cursor, "element_appear"))
             cursor += step
-    elif scene.type in APPLE_SCENE_TYPES:
-        beats.append((scene.start + 0.12, "reveal" if scene.type in {"apple_hero", "apple_outro"} else "element_appear"))
-        if scene.type == "apple_stat":
-            beats.append((scene.start + min(0.25, dur * 0.2), "number_count"))
-        if dur > 1.8:
-            beats.append((scene.start + dur * 0.48, "element_appear"))
-        if dur > 3.2:
-            beats.append((scene.start + dur * 0.76, "element_appear"))
-    elif scene.type in {"kinetic_text", "popup"}:
+    elif scene.type == "kinetic_text":
         words = scene.title.split()
         word_window = dur * 0.42
         for i in range(1, len(words), 2):
@@ -290,28 +264,9 @@ def _scene_beats(scene: SceneSpec) -> list[tuple[float, str]]:
         for i in range(n):
             t = scene.start + 0.25 + i * (dur * 0.72 / n)
             beats.append((t, "element_appear"))
-    elif scene.type in {"list", "panel"}:
-        n = max(1, len(scene.body))
-        for i in range(n):
-            beats.append((scene.start + 0.3 + i * (dur * 0.65 / n), "element_appear"))
-    elif scene.type == "table":
-        n = max(1, len(scene.rows))
-        for i in range(n):
-            beats.append((scene.start + 0.35 + i * (dur * 0.6 / n), "element_appear"))
-    elif scene.type in {"code", "terminal"}:
-        lines = (scene.code or scene.command or "").splitlines()
-        n = max(1, len(lines))
-        for i in range(min(4, n)):
-            beats.append((scene.start + 0.35 + i * (dur * 0.55 / min(4, n)), "keystroke"))
-    elif scene.type in {"icon_grid", "chart"}:
-        n = max(1, len(scene.tiles) or len(scene.bars))
-        for i in range(n):
-            kind = "number_count" if scene.type == "chart" else "element_appear"
-            beats.append((scene.start + 0.28 + i * (dur * 0.62 / n), kind))
-    elif scene.type in {"split", "quote"}:
+    elif scene.type == "split":
         beats.append((scene.start + 0.25, "element_appear"))
-        if scene.type == "split":
-            beats.append((scene.start + dur * 0.28, "element_appear"))
+        beats.append((scene.start + dur * 0.28, "element_appear"))
         beats.append((scene.start + dur * 0.45, "reveal"))
         items = getattr(scene, "compare_right", None) or scene.after or scene.body
         for j in range(len(items)):
@@ -396,8 +351,7 @@ def validate_motion_rules(
         checkpoints = sorted({scene.start, *[b[0] for b in beats], scene.end})
         max_gap = max(b - a for a, b in zip(checkpoints, checkpoints[1:]))
         # Note: continuous camera push-in runs on every scene, and checkpoints check discrete beats
-        max_allowed_gap = 2.6 if motion_profile == "apple" else 1.85
-        if dur > 2.2 and max_gap > max_allowed_gap:
+        if dur > 2.2 and max_gap > 1.85:
             raise MotionRuleError(
                 f"Rule 1 (Motion every 1-1.5s): Scene {idx + 1} ('{scene.title}') has a {max_gap:.2f}s "
                 "gap without a new visual beat."

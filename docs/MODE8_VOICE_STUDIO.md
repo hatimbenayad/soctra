@@ -52,7 +52,7 @@ soctra voice-studio recording.mp3 \
 
 ## 1B. AI-Directed Multi-Scene Videos from Your Own Voice (`build_video_from_recording`)
 
-Mode 8 doesn't limit you to a single static background — it also acts as the **audio front-end for all Soctra visual modes** (`default`, `paper`/`swiss`/`ember`, `style2`, `apple`, `mode5`/`desk`, `mode6`/`visual`, `mode7`/`creator`):
+Mode 8 doesn't limit you to a single static background — it also acts as the **audio front-end for all Soctra visual modes** (`default`, `style2`, `mode5`/`desk`, `mode6`/`visual`, `mode7`/`creator`):
 
 1. **Analyze your recording into word/segment JSON**:
    ```bash
@@ -96,10 +96,10 @@ Mode 8 doesn't limit you to a single static background — it also acts as the *
        caption="My voice + AI-directed Mode 7 visuals",
        output_dir=Path("output/reel"),
        voice_result=voice,
-       theme_mode="mode7",  # or "default", "mode5", "mode6", "apple", "style2", "paper", ...
+       theme_mode="mode7",  # or "default", "mode5", "mode6", "style2", ...
    )
    ```
-4. **RTL across all modes**: When spoken words include Arabic/Darija script, Mode 1–7 caption components automatically switch to right-to-left inline BiDi (`Cairo` font, `dir="rtl"`, `unicode-bidi: normal`) so mixed Arabic + English renders accurately without reversing English phrases.
+4. **RTL across all modes**: When spoken words include Arabic/Darija script, all visual mode caption components automatically switch to right-to-left inline BiDi (`Cairo` font, `dir="rtl"`, `unicode-bidi: normal`) so mixed Arabic + English renders accurately without reversing English phrases.
 
 ---
 
