@@ -50,6 +50,59 @@ soctra voice-studio recording.mp3 \
 
 ---
 
+## 1B. AI-Directed Multi-Scene Videos from Your Own Voice (`build_video_from_recording`)
+
+Mode 8 doesn't limit you to a single static background — it also acts as the **audio front-end for all Soctra visual modes** (`default`, `paper`/`swiss`/`ember`, `style2`, `apple`, `mode5`/`desk`, `mode6`/`visual`, `mode7`/`creator`):
+
+1. **Analyze your recording into word/segment JSON**:
+   ```bash
+   soctra voice-analyze recording.mp3 --language ar-MA --model small --out output/recording.timing.json
+   ```
+   Or via Python: `voice_result_from_recording(Path("recording.mp3"), language="ar-MA", ...)` (also supports `edited_segments=...` if you fixed Darija/dialect wording first, and `load_voice_result(Path(...))` to reload saved timing JSON).
+2. **Design multi-scene visuals (`ScriptScene` or timestamped `SceneSpec`)** matching what you spoke — your AI agent reads the transcript + timestamps and builds diagrams, code blocks, red-ink callouts, cutouts, or a Mode 7 presenter avatar with `avatar_pose`.
+3. **Render in any Soctra mode without Kokoro TTS**:
+   ```python
+   from pathlib import Path
+   from soctra import ScriptScene, build_video_from_recording, voice_result_from_recording
+
+   voice = voice_result_from_recording(
+       Path("my_voice.mp3"),
+       language="en",
+       model_size="small",
+       output_dir=Path("output/reel"),
+       stem="my_reel",
+   )
+   scenes = [
+       ScriptScene(
+           type="creator_meme_hook",
+           title="Stop leaking keys",
+           narration="Hello everyone today we stop shipping raw API keys",
+           avatar_pose="shocked",
+           stamp_text="STOP",
+       ),
+       ScriptScene(
+           type="creator_code_walkthrough",
+           title="Use environment variables",
+           narration="Always load secrets from your environment file",
+           code="import os\nkey = os.environ['API_KEY']",
+           language="config.py",
+           highlight_lines=[2],
+           avatar_pose="pointing_one",
+       ),
+   ]
+   result = build_video_from_recording(
+       title="Stop leaking keys",
+       scenes=scenes,
+       caption="My voice + AI-directed Mode 7 visuals",
+       output_dir=Path("output/reel"),
+       voice_result=voice,
+       theme_mode="mode7",  # or "default", "mode5", "mode6", "apple", "style2", "paper", ...
+   )
+   ```
+4. **RTL across all modes**: When spoken words include Arabic/Darija script, Mode 1–7 caption components automatically switch to right-to-left inline BiDi (`Cairo` font, `dir="rtl"`, `unicode-bidi: normal`) so mixed Arabic + English renders accurately without reversing English phrases.
+
+---
+
 ## 2. Dependencies & Installation
 
 Soctra's base install already includes `faster-whisper`, `numpy`, and `Pillow`. Mode 8 uses **only** those plus Python stdlib (and optional `whisperx`).

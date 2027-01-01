@@ -48,6 +48,7 @@ from soctra.pipeline import (
     PipelineStatus,
     ScriptScene,
     build_video_from_script,
+    build_video_from_recording,
     run_pipeline_background,
 )
 from soctra.publish import (
@@ -121,6 +122,7 @@ from soctra.voice_studio.models import (
 )
 from soctra.voice_studio.render import render_voice_studio_video
 from soctra.voice_studio.transcribe_align import transcribe_and_align
+from soctra.voice_studio.bridge import align_scenes_to_voice, load_voice_result, voice_result_from_recording
 from soctra.studio_server import run_studio_server
 
 __version__ = "0.9.1"
@@ -193,6 +195,7 @@ __all__ = [
     "authorize_tiktok_publish",
     "blender_render_settings",
     "build_video_from_script",
+    "build_video_from_recording",
     "check_page_safety",
     "classify_caption_keywords",
     "collect_reel_observation",
@@ -234,4 +237,7 @@ __all__ = [
     "transcribe_and_align",
     "render_voice_studio_video",
     "run_studio_server",
+    "voice_result_from_recording",
+    "load_voice_result",
+    "align_scenes_to_voice",
 ]

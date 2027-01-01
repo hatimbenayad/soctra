@@ -1,5 +1,6 @@
 import React from "react";
 import { Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { CAIRO_FONT_FAMILY, hasRtlWords, isRtlText } from "../../utils/rtl";
 import type { ExplainerProps, WordTiming } from "../../types";
 import { HeaderText } from "./HeaderText";
 import { DefaultSceneRenderer } from "./scenes";
@@ -29,6 +30,69 @@ const TactileCaptions: React.FC<{ words: WordTiming[]; dark?: boolean }> = ({ wo
 
   const chunkStart = Math.floor(activeIdx / chunkSize) * chunkSize;
   const chunk = words.slice(chunkStart, chunkStart + chunkSize);
+  const rtl = hasRtlWords(chunk);
+
+  if (rtl) {
+    return (
+      <div
+        style={{
+          position: "absolute",
+          left: 92,
+          right: 92,
+          bottom: DEFAULT_LAYOUT.captionBottom,
+          display: "flex",
+          justifyContent: "center",
+          zIndex: 35,
+          pointerEvents: "none",
+        }}
+      >
+        <div
+          dir="rtl"
+          style={{
+            display: "block",
+            direction: "rtl",
+            unicodeBidi: "normal",
+            textAlign: "center",
+            lineHeight: 1.3,
+            padding: "14px 28px",
+            borderRadius: 20,
+            backgroundColor: dark ? "rgba(15, 23, 42, 0.86)" : "rgba(255, 255, 255, 0.90)",
+            border: `1.5px solid ${dark ? DEFAULT_COLORS.borderDark : DEFAULT_COLORS.borderLight}`,
+            boxShadow: DEFAULT_COLORS.shadowSoft,
+            maxWidth: "100%",
+          }}
+        >
+          {chunk.map((w, idx) => {
+            const isCurrent = chunkStart + idx === activeIdx;
+            const isKey = Boolean(w.is_keyword);
+            const color = isCurrent
+              ? dark
+                ? DEFAULT_COLORS.navyOnDark
+                : DEFAULT_COLORS.navy
+              : dark
+                ? "#F8FAFC"
+                : DEFAULT_COLORS.inkLight;
+            return (
+              <React.Fragment key={`${chunkStart + idx}-${w.word}`}>
+                {idx > 0 ? " " : null}
+                <span
+                  style={{
+                    fontFamily: isRtlText(w.word) ? CAIRO_FONT_FAMILY : DEFAULT_FONTS.sans,
+                    fontSize: isCurrent ? 43 : 40,
+                    fontWeight: isCurrent || isKey ? 800 : 600,
+                    color,
+                    display: "inline",
+                  }}
+                >
+                  {w.word}
+                </span>
+              </React.Fragment>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

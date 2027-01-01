@@ -4,7 +4,7 @@ import re
 import threading
 from dataclasses import dataclass, field, replace
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Sequence
 
 from soctra.avatar import prepare_avatar_pack, prepare_avatar_sheet
 from soctra.config import load_config
@@ -118,6 +118,104 @@ def _emit(
     return status
 
 
+def _resolve_avatar_media(
+    cfg: SoctraConfig,
+    *,
+    theme_mode: str,
+    presenter_image: Path | None,
+    avatar_bodies_image: Path | None,
+    avatar_emotions_image: Path | None,
+) -> tuple[Path | None, Path | None, Path | None]:
+    """Prepare avatar sprite sheets once per render run without mutating disabled defaults."""
+    if theme_mode in {"mode7", "creator"} and cfg.avatar.enabled:
+        pack = prepare_avatar_pack(
+            cfg.avatar,
+            output_dir=cfg.cache_dir / "avatars",
+            sticker_border_px=0,
+            keep_all_components=True,
+        )
+        if presenter_image is None and pack.head is not None:
+            presenter_image = pack.head.sheet_path
+        if avatar_bodies_image is None and pack.bodies is not None:
+            avatar_bodies_image = pack.bodies.sheet_path
+        if avatar_emotions_image is None and pack.emotions is not None:
+            avatar_emotions_image = pack.emotions.sheet_path
+    elif presenter_image is None and cfg.avatar.enabled and cfg.avatar.image is not None:
+        av_src = Path(cfg.avatar.image)
+        if av_src.is_file():
+            if cfg.avatar.cols > 1 or cfg.avatar.rows > 1:
+                presenter_image = prepare_avatar_sheet(
+                    av_src,
+                    output_dir=cfg.cache_dir / "avatars",
+                    cols=cfg.avatar.cols,
+                    rows=cfg.avatar.rows,
+                ).sheet_path
+            else:
+                presenter_image = av_src
+    return presenter_image, avatar_bodies_image, avatar_emotions_image
+
+
+def _render_and_verify(
+    *,
+    title: str,
+    scene_specs: list[SceneSpec],
+    voice_result: VoiceResult,
+    caption: str,
+    out_dir: Path,
+    stem: str,
+    theme_mode: str,
+    cfg: SoctraConfig,
+    on_progress: PipelineCallback | None,
+    verify_motion: bool,
+    illustration_family: str | None,
+    allow_mixed_families: bool,
+    fps: int | None,
+    source_video: Path | None,
+    apple_accent: str | None,
+    presenter_image: Path | None,
+    avatar_bodies_image: Path | None,
+    avatar_emotions_image: Path | None,
+) -> PipelineResult:
+    _emit(on_progress, "rendering_video", 0.55, "Rendering 1080x1920 Remotion video with SFX")
+    video_path = render_video(
+        scene_specs,
+        voice_result,
+        out_dir / f"{stem}.mp4",
+        title=title,
+        theme_mode=theme_mode,
+        config=cfg,
+        enforce_motion_rules=verify_motion,
+        illustration_family=illustration_family,
+        allow_mixed_families=allow_mixed_families,
+        fps=fps,
+        source_video=source_video,
+        apple_accent=apple_accent,
+        presenter_image=presenter_image,
+        avatar_bodies_image=avatar_bodies_image,
+        avatar_emotions_image=avatar_emotions_image,
+    )
+
+    _emit(on_progress, "extracting_frames", 0.85, "Extracting 0.5s check frames and verifying motion")
+    check_frames = extract_interval_frames(video_path, out_dir / f"{stem}_frames", interval_sec=0.5)
+    if verify_motion:
+        if theme_mode == "apple":
+            verify_rendered_motion(check_frames, min_mean_abs_diff=0.15)
+        elif theme_mode in {"mode5", "desk", "mode6", "visual", "nanobanana", "mode7", "creator"}:
+            verify_rendered_motion(check_frames, min_mean_abs_diff=0.25)
+        else:
+            verify_rendered_motion(check_frames)
+
+    result = PipelineResult(
+        video_path=video_path,
+        voice_result=voice_result,
+        check_frames=check_frames,
+        caption=caption,
+        approved=False,
+    )
+    _emit(on_progress, "awaiting_approval", 1.0, "Ready for human review and approval", result=result)
+    return result
+
+
 def build_video_from_script(
     title: str,
     scenes: list[ScriptScene],
@@ -145,32 +243,13 @@ def build_video_from_script(
             raise SoctraError(f"Scene {idx + 1} has empty narration.")
 
     cfg = config or load_config()
-    creator_mode = theme_mode in {"mode7", "creator"}
-    if creator_mode and cfg.avatar.enabled:
-        pack = prepare_avatar_pack(
-            cfg.avatar,
-            output_dir=cfg.cache_dir / "avatars",
-            sticker_border_px=0,
-            keep_all_components=True,
-        )
-        if presenter_image is None and pack.head is not None:
-            presenter_image = pack.head.sheet_path
-        if avatar_bodies_image is None and pack.bodies is not None:
-            avatar_bodies_image = pack.bodies.sheet_path
-        if avatar_emotions_image is None and pack.emotions is not None:
-            avatar_emotions_image = pack.emotions.sheet_path
-    elif presenter_image is None and cfg.avatar.enabled and cfg.avatar.image is not None:
-        av_src = Path(cfg.avatar.image)
-        if av_src.is_file():
-            if cfg.avatar.cols > 1 or cfg.avatar.rows > 1:
-                presenter_image = prepare_avatar_sheet(
-                    av_src,
-                    output_dir=cfg.cache_dir / "avatars",
-                    cols=cfg.avatar.cols,
-                    rows=cfg.avatar.rows,
-                ).sheet_path
-            else:
-                presenter_image = av_src
+    presenter_image, avatar_bodies_image, avatar_emotions_image = _resolve_avatar_media(
+        cfg,
+        theme_mode=theme_mode,
+        presenter_image=presenter_image,
+        avatar_bodies_image=avatar_bodies_image,
+        avatar_emotions_image=avatar_emotions_image,
+    )
     # Mode 5 (Editorial Desk) uses a slightly snappier voice pace (1.07x) unless user already customized speed.
     if theme_mode in {"mode5", "desk"} and abs(cfg.voice.speed - 1.0) < 1e-6:
         cfg = replace(cfg, voice=replace(cfg.voice, speed=1.07))
@@ -262,15 +341,17 @@ def build_video_from_script(
             )
         )
 
-    _emit(on_progress, "rendering_video", 0.55, "Rendering 1080x1920 Remotion video with SFX")
-    video_path = render_video(
-        scene_specs,
-        voice_result,
-        out_dir / f"{stem}.mp4",
+    return _render_and_verify(
         title=title,
+        scene_specs=scene_specs,
+        voice_result=voice_result,
+        caption=caption,
+        out_dir=out_dir,
+        stem=stem,
         theme_mode=theme_mode,
-        config=cfg,
-        enforce_motion_rules=verify_motion,
+        cfg=cfg,
+        on_progress=on_progress,
+        verify_motion=verify_motion,
         illustration_family=illustration_family,
         allow_mixed_families=allow_mixed_families,
         fps=fps,
@@ -281,25 +362,94 @@ def build_video_from_script(
         avatar_emotions_image=avatar_emotions_image,
     )
 
-    _emit(on_progress, "extracting_frames", 0.85, "Extracting 0.5s check frames and verifying motion")
-    check_frames = extract_interval_frames(video_path, out_dir / f"{stem}_frames", interval_sec=0.5)
-    if verify_motion:
-        if theme_mode == "apple":
-            verify_rendered_motion(check_frames, min_mean_abs_diff=0.15)
-        elif theme_mode in {"mode5", "desk", "mode6", "visual", "nanobanana", "mode7", "creator"}:
-            verify_rendered_motion(check_frames, min_mean_abs_diff=0.25)
-        else:
-            verify_rendered_motion(check_frames)
 
-    result = PipelineResult(
-        video_path=video_path,
-        voice_result=voice_result,
-        check_frames=check_frames,
-        caption=caption,
-        approved=False,
+def build_video_from_recording(
+    title: str,
+    scenes: Sequence[SceneSpec | ScriptScene],
+    caption: str,
+    output_dir: Path,
+    audio_path: Path | None = None,
+    *,
+    voice_result: VoiceResult | None = None,
+    stem: str = "short",
+    theme_mode: str = "default",
+    language: str | None = "auto",
+    model_size: str | None = None,
+    vad_filter: bool | None = None,
+    use_whisperx: bool = True,
+    edited_segments: list[Any] | None = None,
+    config: SoctraConfig | None = None,
+    on_progress: PipelineCallback | None = None,
+    verify_motion: bool = True,
+    illustration_family: str | None = None,
+    allow_mixed_families: bool = False,
+    fps: int | None = None,
+    source_video: Path | None = None,
+    apple_accent: str | None = None,
+    presenter_image: Path | None = None,
+    avatar_bodies_image: Path | None = None,
+    avatar_emotions_image: Path | None = None,
+) -> PipelineResult:
+    """Build a multi-scene 1080x1920 Remotion video in any mode synced to the user's real voice."""
+    if not scenes:
+        raise SoctraError("Cannot build video from an empty scene list.")
+    if voice_result is None and audio_path is None:
+        raise SoctraError("Provide either 'audio_path' or pre-analyzed 'voice_result'.")
+
+    # Local import avoids circular dependency with bridge.py importing ScriptScene.
+    from soctra.voice_studio.bridge import align_scenes_to_voice, voice_result_from_recording
+
+    cfg = config or load_config()
+    presenter_image, avatar_bodies_image, avatar_emotions_image = _resolve_avatar_media(
+        cfg,
+        theme_mode=theme_mode,
+        presenter_image=presenter_image,
+        avatar_bodies_image=avatar_bodies_image,
+        avatar_emotions_image=avatar_emotions_image,
     )
-    _emit(on_progress, "awaiting_approval", 1.0, "Ready for human review and approval", result=result)
-    return result
+    out_dir = Path(output_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    if voice_result is None:
+        assert audio_path is not None
+        _emit(on_progress, "analyzing_voice", 0.2, "Transcribing and aligning your voice recording")
+        voice_result = voice_result_from_recording(
+            audio_path,
+            language=language,
+            model_size=model_size,
+            vad_filter=vad_filter,
+            use_whisperx=use_whisperx,
+            output_dir=out_dir,
+            stem=stem,
+            config=cfg,
+            edited_segments=edited_segments,
+        )
+
+    scene_specs = align_scenes_to_voice(
+        scenes,
+        voice_result,
+        cutout_cache=cfg.cache_dir / "cutouts",
+    )
+    return _render_and_verify(
+        title=title,
+        scene_specs=scene_specs,
+        voice_result=voice_result,
+        caption=caption,
+        out_dir=out_dir,
+        stem=stem,
+        theme_mode=theme_mode,
+        cfg=cfg,
+        on_progress=on_progress,
+        verify_motion=verify_motion,
+        illustration_family=illustration_family,
+        allow_mixed_families=allow_mixed_families,
+        fps=fps,
+        source_video=source_video,
+        apple_accent=apple_accent,
+        presenter_image=presenter_image,
+        avatar_bodies_image=avatar_bodies_image,
+        avatar_emotions_image=avatar_emotions_image,
+    )
 
 
 def _find_reveal_time(words: list[WordTiming], reveal_word: str | None, seg_start: float) -> float | None:

@@ -1,5 +1,6 @@
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { CAIRO_FONT_FAMILY, hasRtlWords, isRtlText } from "../../utils/rtl";
 import type { WordTiming } from "../../types";
 import { loadVisualFonts, visualSpring, VISUAL_THEME, type VisualAccentTokens } from "./theme";
 
@@ -37,6 +38,67 @@ export const VisualCaptions: React.FC<{
   const chunkStart = chunkIdx * WORDS_PER_CHUNK;
   const visible = words.slice(chunkStart, chunkStart + WORDS_PER_CHUNK);
   const theme = VISUAL_THEME[inverted ? "light" : "dark"];
+  const rtl = hasRtlWords(visible);
+
+  if (rtl) {
+    return (
+      <div
+        style={{
+          position: "absolute",
+          left: VISUAL_THEME.safeBox.left,
+          right: VISUAL_THEME.safeBox.right,
+          bottom: 275,
+          zIndex: 30,
+          pointerEvents: "none",
+          display: "flex",
+          justifyContent: "flex-end",
+        }}
+      >
+        <div
+          dir="rtl"
+          style={{
+            background: inverted ? "rgba(255,255,255,0.88)" : "rgba(8, 10, 18, 0.78)",
+            border: `1.5px solid ${theme.surfaceBorder}`,
+            borderRadius: 18,
+            padding: "12px 22px",
+            boxShadow: "0 20px 50px rgba(0, 0, 0, 0.42)",
+            display: "block",
+            direction: "rtl",
+            unicodeBidi: "normal",
+            textAlign: "right",
+            lineHeight: 1.28,
+            maxWidth: "100%",
+          }}
+        >
+          {visible.map((w, idx) => {
+            const globalIdx = chunkStart + idx;
+            const spoken = now >= w.start;
+            const isKeyword = w.is_keyword === true;
+            const rtlWord = isRtlText(w.word);
+            return (
+              <React.Fragment key={globalIdx}>
+                {idx > 0 ? " " : null}
+                <span
+                  style={{
+                    display: "inline",
+                    fontFamily: rtlWord ? CAIRO_FONT_FAMILY : isKeyword ? fonts.serif : fonts.sans,
+                    fontStyle: rtlWord ? "normal" : isKeyword ? "italic" : "normal",
+                    fontSize: isKeyword ? 46 : 40,
+                    fontWeight: rtlWord ? (isKeyword ? 800 : 700) : isKeyword ? 400 : 800,
+                    letterSpacing: rtlWord ? "0em" : isKeyword ? "-0.01em" : "-0.025em",
+                    color: isKeyword && spoken ? accent.primary : spoken ? theme.text : theme.textMuted,
+                    opacity: spoken ? 1 : 0.48,
+                  }}
+                >
+                  {w.word}
+                </span>
+              </React.Fragment>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

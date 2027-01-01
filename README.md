@@ -273,7 +273,10 @@ Transform your own voice recordings into professionally captioned short-form vid
 soctra studio
 # Optional flags: --host 127.0.0.1 --port 8765 --no-browser --config soctra.toml
 
-# Or run a one-shot CLI render from your own audio file:
+# Analyze your recording into JSON timestamps so your AI agent can build multi-scene Default/Mode 1-7 videos:
+soctra voice-analyze recording.mp3 --language auto --model small --out output/recording.timing.json
+
+# Or run a one-shot captions-only Voice Studio render from your own audio file:
 soctra voice-studio recording.mp3 \
   --language auto \
   --model small \
@@ -287,6 +290,7 @@ soctra voice-studio recording.mp3 \
 - **Local transcription**: `faster-whisper` + Silero VAD with native word timestamps. Optional `whisperx` forced alignment via `pip install "soctra[align]"` — automatically falls back to `faster-whisper` word timestamps if unavailable.
 - **Interactive Studio UI**: Upload dropzone, canvas waveform with seek & segment highlights, discrete stage stepper (no fake percentages), segment/word editor (Split, Merge, Re-align), 6 presets (`Classic`, `Bold TikTok`, `Word Highlight`, `Karaoke`, `Minimal Pro`, `Large Centered`), full style controls, backgrounds (`Solid`, `Gradient`, `Image`, `Video`, `Soctra Themes`), live 9:16 preview with safe-zone overlay, and FFmpeg or Remotion MP4 export.
 - **Arabic & RTL**: Auto-detects RTL scripts/languages with Cairo/Noto Sans Arabic fonts and proper bidi handling. Moroccan Darija uses Whisper `ar` model code (transcribed verbatim in spoken dialect, never translated).
+- **AI-Directed Multi-Scene Bridge (`build_video_from_recording`)**: Give your AI agent a voice recording + subject — it runs `soctra voice-analyze` / `voice_result_from_recording` to inspect your real spoken timestamps, authors multi-scene storyboards across **any** Soctra mode (`default`, `mode1`–`mode7` including Mode 7 presenter lip-sync & speech-ducked SFX), and renders 9:16 video using **your exact voice** with RTL-safe Arabic/Darija captions.
 - **Full guide**: [`docs/MODE8_VOICE_STUDIO.md`](docs/MODE8_VOICE_STUDIO.md) · Agent skill: `.agents/skills/mode8/SKILL.md`.
 
 ### 7. Modular Agent Skills

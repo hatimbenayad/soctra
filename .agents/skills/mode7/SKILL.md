@@ -35,3 +35,10 @@ Never repeat the same template back to back. All visuals stay in the top band (`
 2. Author `ScriptScene` objects with varied `creator_*` types, explicit `avatar_pose`, `highlight_lines`, `insert_lines`, and `code_annotations` for code scenes.
 3. Render with `soctra.pipeline.build_video_from_script(..., theme_mode="mode7", verify_motion=True)` — avatar sheets and local `media_path` assets are staged and cleaned up automatically; motion QA uses a 0.25 mean-abs-diff threshold.
 4. Inspect extracted 0.5s check frames for safe-band clearance, caption readability, and presenter alignment, then show the finished video and caption to the user. **Never post without explicit human approval.**
+
+## Using the User's Own Voice Recording (No Kokoro TTS)
+When the user supplies their own audio file + subject instead of asking for AI speech synthesis:
+1. Analyze their recording first with `soctra voice-analyze path/to/voice.mp3 --language auto` (or `ar-MA` / `en` / `es`) or `voice_result_from_recording(...)` to get exact word & segment timestamps.
+2. Storyboard matching `ScriptScene`s (or explicit `SceneSpec`s) with `creator_*` templates and `avatar_pose` choices aligned to what they said.
+3. Call `soctra.pipeline.build_video_from_recording(..., voice_result=voice, theme_mode="mode7", verify_motion=True)` — the presenter head still lip-syncs to the user's real spoken words, CC0 SFX still mix cleanly underneath, and Kokoro TTS is **never** called.
+
