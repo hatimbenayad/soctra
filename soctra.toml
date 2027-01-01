@@ -69,3 +69,11 @@ enabled = true
 image = "myface.png"
 cols = 5
 rows = 4
+# Mode 7 (creator) hybrid waist-up presenter sheets (automatically skipped if absent)
+bodies_image = "assets/avatars/myface_bodies.png"
+bodies_cols = 2
+bodies_rows = 2
+emotions_image = "assets/avatars/myface_emotions.png"
+emotions_cols = 3
+emotions_rows = 2
+sticker_border_px = 12

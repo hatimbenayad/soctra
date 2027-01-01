@@ -57,6 +57,14 @@ VALID_SCENE_TYPES = frozenset(
         "visual_compare",
         "visual_gallery",
         "visual_cta",
+        # Mode 7 (Creator / Hybrid Waist-Up Presenter) templates
+        "creator_meme_hook",
+        "creator_title_bumper",
+        "creator_ui_zoom",
+        "creator_code_walkthrough",
+        "creator_file_tree",
+        "creator_split_reaction",
+        "creator_outro_cta",
         # Default (Minimalist Tactile Motion) templates
         "default_phone_scroll",
         "default_window_click",
@@ -130,6 +138,14 @@ class SceneSpec:
     desk_meta: dict[str, Any] = field(default_factory=dict)
     image_path: str | Path | None = None
     image_mode: str | None = None
+    avatar_pose: str | None = None
+    avatar_scale: float | None = None
+    media_path: str | Path | None = None
+    stamp_text: str | None = None
+    highlight_lines: list[int] = field(default_factory=list)
+    insert_lines: list[dict[str, Any]] = field(default_factory=list)
+    code_annotations: list[dict[str, Any]] = field(default_factory=list)
+    part_badge: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
@@ -228,6 +244,22 @@ class SceneSpec:
             payload["imagePath"] = str(self.image_path)
         if self.image_mode is not None:
             payload["imageMode"] = self.image_mode
+        if self.avatar_pose is not None:
+            payload["avatarPose"] = self.avatar_pose
+        if self.avatar_scale is not None:
+            payload["avatarScale"] = self.avatar_scale
+        if self.media_path is not None:
+            payload["mediaPath"] = str(self.media_path)
+        if self.stamp_text is not None:
+            payload["stampText"] = self.stamp_text
+        if self.highlight_lines:
+            payload["highlightLines"] = self.highlight_lines
+        if self.insert_lines:
+            payload["insertLines"] = self.insert_lines
+        if self.code_annotations:
+            payload["codeAnnotations"] = self.code_annotations
+        if self.part_badge is not None:
+            payload["partBadge"] = self.part_badge
         return payload
 
 
@@ -270,6 +302,8 @@ def render_video(
     apple_accent: str | None = None,
     presenter_image: Path | None = None,
     voice_studio_config: dict[str, Any] | None = None,
+    avatar_bodies_image: Path | None = None,
+    avatar_emotions_image: Path | None = None,
 ) -> Path:
     """Render a 1080x1920 Remotion video synced to Kokoro voice, keyword captions, and SFX."""
     if not scenes:
@@ -289,6 +323,8 @@ def render_video(
         "mode6",
         "visual",
         "nanobanana",
+        "mode7",
+        "creator",
         "mode8",
         "voice_studio",
         "dark",
@@ -296,7 +332,7 @@ def render_video(
     }:
         raise SoctraError(
             f"Unsupported theme_mode '{theme_mode}'. "
-            "Must be 'default', 'paper', 'swiss', 'ember', 'style2', 'apple', 'mode5', 'mode6', or 'mode8'."
+            "Must be 'default', 'paper', 'swiss', 'ember', 'style2', 'apple', 'mode5', 'mode6', 'mode7', or 'mode8'."
         )
     if fps is not None and fps not in {30, 60}:
         raise SoctraError(f"Unsupported fps '{fps}'. Must be 30 or 60.")
@@ -329,6 +365,7 @@ def render_video(
     caption_words = [cw.to_dict() for cw in classify_caption_keywords(word_objs, forced_keywords=forced_kws or None)]
     total_duration = float(timing_data.get("total_duration", voice_result.total_duration))
 
+    creator_mode = theme_mode in {"mode7", "creator"}
     motion_profile = "apple" if theme_mode == "apple" else ("voice_studio" if theme_mode in {"mode8", "voice_studio"} else "default")
     sound_events = (
         validate_motion_rules(scenes, total_duration, motion_profile=motion_profile)
@@ -355,6 +392,10 @@ def render_video(
     staged_video_path: Path | None = None
     staged_presenter_name: str | None = None
     staged_presenter_path: Path | None = None
+    staged_bodies_name: str | None = None
+    staged_bodies_path: Path | None = None
+    staged_emotions_name: str | None = None
+    staged_emotions_path: Path | None = None
     staged_scene_images: list[Path] = []
     props_path = remotion_dir / f"staged_props_{run_id}.json"
     out_file = Path(output_path).resolve()
@@ -380,6 +421,28 @@ def render_video(
         else:
             avatar_cols, avatar_rows = (1, 1)
 
+        if avatar_bodies_image is not None:
+            src_bodies = Path(avatar_bodies_image)
+            if not src_bodies.is_file():
+                raise SoctraError(f"Avatar bodies image not found: {src_bodies}")
+            staged_bodies_name = f"staged_bodies_{run_id}{src_bodies.suffix}"
+            staged_bodies_path = public_dir / staged_bodies_name
+            shutil.copy2(src_bodies, staged_bodies_path)
+            bodies_cols, bodies_rows = load_avatar_meta(src_bodies)
+        else:
+            bodies_cols, bodies_rows = (1, 1)
+
+        if avatar_emotions_image is not None:
+            src_emotions = Path(avatar_emotions_image)
+            if not src_emotions.is_file():
+                raise SoctraError(f"Avatar emotions image not found: {src_emotions}")
+            staged_emotions_name = f"staged_emotions_{run_id}{src_emotions.suffix}"
+            staged_emotions_path = public_dir / staged_emotions_name
+            shutil.copy2(src_emotions, staged_emotions_path)
+            emotions_cols, emotions_rows = load_avatar_meta(src_emotions)
+        else:
+            emotions_cols, emotions_rows = (1, 1)
+
         if audio_cfg.sfx_enabled and sound_events:
             catalogue = load_sfx_catalogue(audio_cfg.sfx_dir)
             voice_lufs = measure_audio_lufs(audio_src)
@@ -389,6 +452,10 @@ def render_video(
                 eff_density = "low"
             elif theme_mode in {"mode5", "desk"}:
                 sfx_profile = "desk"
+                eff_rel_db = audio_cfg.sfx_relative_db
+                eff_density = audio_cfg.sfx_density
+            elif creator_mode:
+                sfx_profile = "creator"
                 eff_rel_db = audio_cfg.sfx_relative_db
                 eff_density = audio_cfg.sfx_density
             else:
@@ -426,6 +493,19 @@ def render_video(
                     shutil.copy2(src_img, staged_img_path)
                     staged_scene_images.append(staged_img_path)
                     payload["imagePath"] = staged_img_name
+            if s.media_path is not None:
+                raw_media = str(s.media_path)
+                if raw_media.startswith(("http://", "https://", "data:")):
+                    payload["mediaPath"] = raw_media
+                else:
+                    src_media = Path(raw_media)
+                    if not src_media.is_file():
+                        raise SoctraError(f"Scene {idx + 1} media file not found: {src_media}")
+                    staged_media_name = f"staged_media_{run_id}_{idx}{src_media.suffix}"
+                    staged_media_path = public_dir / staged_media_name
+                    shutil.copy2(src_media, staged_media_path)
+                    staged_scene_images.append(staged_media_path)
+                    payload["mediaPath"] = staged_media_name
             serialized_scenes.append(payload)
 
         props: dict[str, Any] = {
@@ -446,6 +526,16 @@ def render_video(
             if avatar_cols > 1 or avatar_rows > 1:
                 props["avatarCols"] = avatar_cols
                 props["avatarRows"] = avatar_rows
+        if staged_bodies_name is not None:
+            props["avatarBodiesImage"] = staged_bodies_name
+            if bodies_cols > 1 or bodies_rows > 1:
+                props["avatarBodiesCols"] = bodies_cols
+                props["avatarBodiesRows"] = bodies_rows
+        if staged_emotions_name is not None:
+            props["avatarEmotionsImage"] = staged_emotions_name
+            if emotions_cols > 1 or emotions_rows > 1:
+                props["avatarEmotionsCols"] = emotions_cols
+                props["avatarEmotionsRows"] = emotions_rows
         if apple_accent is not None:
             props["appleAccent"] = apple_accent
         if voice_studio_config is not None:
@@ -472,6 +562,10 @@ def render_video(
             staged_video_path.unlink(missing_ok=True)
         if staged_presenter_path is not None:
             staged_presenter_path.unlink(missing_ok=True)
+        if staged_bodies_path is not None:
+            staged_bodies_path.unlink(missing_ok=True)
+        if staged_emotions_path is not None:
+            staged_emotions_path.unlink(missing_ok=True)
         for img_path in staged_scene_images:
             img_path.unlink(missing_ok=True)
         props_path.unlink(missing_ok=True)

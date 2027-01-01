@@ -148,6 +148,13 @@ class AvatarConfig:
     image: Path | None = None
     cols: int = 1
     rows: int = 1
+    bodies_image: Path | None = None
+    bodies_cols: int = 2
+    bodies_rows: int = 2
+    emotions_image: Path | None = None
+    emotions_cols: int = 3
+    emotions_rows: int = 2
+    sticker_border_px: int = 12
 
 
 @dataclass

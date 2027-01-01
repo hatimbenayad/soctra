@@ -17,6 +17,8 @@ export type ThemeMode =
   | "mode6"
   | "visual"
   | "nanobanana"
+  | "mode7"
+  | "creator"
   | "mode8"
   | "voice_studio"
   | "dark"

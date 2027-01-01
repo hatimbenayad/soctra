@@ -34,6 +34,22 @@ HOOK_SCENE_TYPES = frozenset(
         "default_profile_stack",
         "default_message_compose",
         "voice_studio_caption",
+        # Mode 7 (Creator) hooks
+        "creator_meme_hook",
+        "creator_title_bumper",
+        "creator_ui_zoom",
+        "creator_code_walkthrough",
+    }
+)
+CREATOR_SCENE_TYPES = frozenset(
+    {
+        "creator_meme_hook",
+        "creator_title_bumper",
+        "creator_ui_zoom",
+        "creator_code_walkthrough",
+        "creator_file_tree",
+        "creator_split_reaction",
+        "creator_outro_cta",
     }
 )
 DEFAULT_SCENE_TYPES = frozenset(
@@ -120,6 +136,23 @@ def _scene_has_visual(scene: SceneSpec) -> bool:
             or scene.screenshot
             or scene.number is not None
         )
+    if scene.type in CREATOR_SCENE_TYPES:
+        return bool(
+            str(scene.title).strip()
+            or scene.body
+            or scene.steps
+            or scene.code
+            or scene.badge
+            or scene.sublabel
+            or scene.screenshot
+            or scene.media_path
+            or scene.image_path
+            or scene.stamp_text
+            or scene.part_badge
+            or scene.highlight_lines
+            or scene.insert_lines
+            or scene.code_annotations
+        )
     if scene.type in APPLE_SCENE_TYPES:
         return bool(
             str(scene.title).strip()
@@ -157,7 +190,30 @@ def _scene_beats(scene: SceneSpec) -> list[tuple[float, str]]:
     dur = max(0.1, scene.end - scene.start)
     beats: list[tuple[float, str]] = []
 
-    if scene.type in DESK_SCENE_TYPES:
+    if scene.type in CREATOR_SCENE_TYPES:
+        beats.append((scene.start + 0.12, "reveal"))
+        if getattr(scene, "stamp_text", None):
+            beats.append((scene.start + min(0.85, dur * 0.35), "stamp_impact"))
+        for ann in getattr(scene, "code_annotations", None) or []:
+            delay = float(ann.get("delaySec", 0.0)) if isinstance(ann, dict) else 0.0
+            t = scene.start + 0.35 + max(0.0, delay)
+            if t < scene.end - 0.1:
+                beats.append((t, "sketch_draw"))
+        for ins in getattr(scene, "insert_lines", None) or []:
+            delay = float(ins.get("delaySec", 0.0)) if isinstance(ins, dict) else 0.0
+            t = scene.start + 0.3 + max(0.0, delay)
+            if t < scene.end - 0.1:
+                beats.append((t, "element_appear"))
+        if scene.type == "creator_code_walkthrough":
+            beats.append((scene.start + 0.42, "keystroke"))
+        cursor = scene.start + 1.2
+        tick_idx = 0
+        while cursor < scene.end - 0.35:
+            kind = "keystroke" if scene.type == "creator_code_walkthrough" and tick_idx % 3 == 0 else "element_appear"
+            beats.append((cursor, kind))
+            cursor += 1.2
+            tick_idx += 1
+    elif scene.type in DESK_SCENE_TYPES:
         beats.append((scene.start + 0.14, "reveal"))
         step = 1.25
         cursor = scene.start + step
