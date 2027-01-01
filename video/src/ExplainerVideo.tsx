@@ -10,6 +10,7 @@ import { AppleKeynoteVideo } from "./styles/apple/AppleVideo";
 import { DefaultTactileVideo } from "./styles/default/DefaultVideo";
 import { Mode5DeskVideo } from "./styles/mode5/Mode5Video";
 import { Mode6VisualVideo } from "./styles/mode6/Mode6Video";
+import { Mode7CreatorVideo } from "./styles/mode7/Mode7Video";
 import { Style2Video } from "./styles/style2/Style2Video";
 import { getPalette, THEME } from "./theme";
 import type { ExplainerProps, SceneSpec } from "./types";
@@ -147,6 +148,9 @@ const Style1Video: React.FC<ExplainerProps> = ({
 };
 
 export const ExplainerVideo: React.FC<ExplainerProps> = (props) => {
+  if (props.themeMode === "mode7" || props.themeMode === "creator") {
+    return <Mode7CreatorVideo {...props} />;
+  }
   if (props.themeMode === "default") {
     return <DefaultTactileVideo {...props} />;
   }

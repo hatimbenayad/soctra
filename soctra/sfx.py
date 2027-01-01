@@ -174,6 +174,71 @@ _DESK_EVENT_VARIANT_POOLS: dict[str, tuple[str, ...]] = {
     ),
 }
 
+_CREATOR_EVENT_VARIANT_POOLS: dict[str, tuple[str, ...]] = {
+    "transition": (
+        "whoosh-fast-medium",
+        "whoosh-fast-soft",
+        "swish-medium",
+        "zip-in-medium",
+    ),
+    "element_appear": (
+        "pop-small-in",
+        "pop-medium-in",
+        "click-tap-soft",
+        "writing-pen-tick",
+    ),
+    "number_count": (
+        "data-countup-short",
+        "data-number-land",
+        "tone-ding-mid",
+    ),
+    "warning": (
+        "notification-alert-soft",
+        "notification-error-soft",
+    ),
+    "reveal": (
+        "whoosh-fast-medium",
+        "impact-light-soft",
+        "pop-medium-in",
+        "shimmer-short-soft",
+    ),
+    "keyword_pop": (
+        "click-tap-soft",
+        "pop-small-in",
+        "tone-ding-mid",
+    ),
+    "keystroke": (
+        "keyboard-letter-soft",
+        "keyboard-letter-medium",
+        "keyboard-typing-steady-short",
+        "keyboard-typing-quick-short",
+    ),
+    "stamp_impact": (
+        "impact-light-firm",
+        "impact-light-soft",
+        "pop-large-in",
+    ),
+    "sketch_draw": (
+        "writing-marker-draw",
+        "writing-pen-draw",
+        "writing-pen-tick",
+    ),
+    "end_sting": (
+        "sting-minimal-short",
+        "sting-airy-short",
+        "shimmer-short-bright",
+    ),
+    "loop_open": (
+        "riser-1s-soft",
+        "writing-pen-tick",
+    ),
+    "loop_reveal": (
+        "pop-medium-in",
+        "impact-light-firm",
+        "pop-large-in",
+    ),
+}
+
 _MICRO_EVENTS = frozenset({"element_appear", "keyword_pop", "keystroke"})
 _DENSITY_MIN_GAP_SEC = {"low": 0.90, "medium": 0.45, "high": 0.20}
 
@@ -348,6 +413,8 @@ def plan_sound_cues(
         pools = _APPLE_EVENT_VARIANT_POOLS
     elif profile == "desk":
         pools = _DESK_EVENT_VARIANT_POOLS
+    elif profile == "creator":
+        pools = _CREATOR_EVENT_VARIANT_POOLS
     else:
         pools = _EVENT_VARIANT_POOLS
 

@@ -17,6 +17,8 @@ export type ThemeMode =
   | "mode6"
   | "visual"
   | "nanobanana"
+  | "mode7"
+  | "creator"
   | "dark"
   | "light";
 export type CanonicalTheme = "swiss" | "paper" | "ember";

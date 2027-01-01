@@ -135,7 +135,7 @@ def load_config(
             for avk, avv in value.items():
                 if avk not in valid_avatar:
                     raise ConfigError(f"Unknown option '{avk}' in [avatar].")
-                if avk == "image" and avv is not None:
+                if avk in {"image", "bodies_image", "emotions_image"} and avv is not None:
                     avv = Path(avv)
                 setattr(cfg.avatar, avk, avv)
             continue
@@ -224,3 +224,10 @@ def _validate_config(cfg: SoctraConfig) -> None:
         raise ConfigError("Invalid [avatar].cols: must be an integer >= 1.")
     if not isinstance(cfg.avatar.rows, int) or cfg.avatar.rows < 1:
         raise ConfigError("Invalid [avatar].rows: must be an integer >= 1.")
+    for field_name in ("bodies_cols", "bodies_rows", "emotions_cols", "emotions_rows"):
+        val = getattr(cfg.avatar, field_name)
+        if isinstance(val, bool) or not isinstance(val, int) or val < 1:
+            raise ConfigError(f"Invalid [avatar].{field_name}: must be an integer >= 1.")
+    border_val = cfg.avatar.sticker_border_px
+    if isinstance(border_val, bool) or not isinstance(border_val, int) or border_val < 0:
+        raise ConfigError("Invalid [avatar].sticker_border_px: must be an integer >= 0.")

@@ -44,7 +44,42 @@ export type SceneType =
   | "default_profile_stack"
   | "default_message_compose"
   | "default_copy_send"
-  | "default_cta_tiles";
+  | "default_cta_tiles"
+  | "creator_meme_hook"
+  | "creator_title_bumper"
+  | "creator_ui_zoom"
+  | "creator_code_walkthrough"
+  | "creator_file_tree"
+  | "creator_split_reaction"
+  | "creator_outro_cta";
+
+export type AvatarPose =
+  | "neutral"
+  | "pointing_both"
+  | "shrug"
+  | "crossed_arms"
+  | "thinking"
+  | "facepalm"
+  | "shocked"
+  | "sad"
+  | "pointing_one"
+  | "smirk"
+  | "hidden";
+
+export interface CreatorInsertLine {
+  afterLine: number;
+  text: string;
+  delaySec?: number;
+}
+
+export interface CreatorCodeAnnotation {
+  kind: "arrow" | "box" | "oval";
+  line: number;
+  endLine?: number;
+  label?: string;
+  side?: "top" | "bottom" | "left" | "right";
+  delaySec?: number;
+}
 
 export interface WordTiming {
   word: string;
@@ -139,6 +174,14 @@ export interface SceneSpec {
   deskMeta?: Record<string, unknown>;
   imagePath?: string;
   imageMode?: "cutout" | "framed" | "full";
+  avatarPose?: AvatarPose;
+  avatarScale?: number;
+  mediaPath?: string;
+  stampText?: string;
+  highlightLines?: number[];
+  insertLines?: CreatorInsertLine[];
+  codeAnnotations?: CreatorCodeAnnotation[];
+  partBadge?: string;
 }
 
 export type ExplainerProps = {
@@ -151,6 +194,12 @@ export type ExplainerProps = {
   presenterImage?: string;
   avatarCols?: number;
   avatarRows?: number;
+  avatarBodiesImage?: string;
+  avatarBodiesCols?: number;
+  avatarBodiesRows?: number;
+  avatarEmotionsImage?: string;
+  avatarEmotionsCols?: number;
+  avatarEmotionsRows?: number;
   appleAccent?: "blue" | "purple" | "amber" | "silver";
   scenes: SceneSpec[];
   words: WordTiming[];
