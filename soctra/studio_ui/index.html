@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soctra Studio — Mode 8: Voice Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-mark">S</span>
+        <span class="brand-name">Soctra</span>
+        <span class="brand-serif">Studio</span>
+      </div>
+      <div class="mode-selector-wrap">
+        <button id="mode-selector-btn" class="mode-selector-btn" type="button" aria-expanded="false">
+          <span class="mode-dot"></span>
+          <span id="active-mode-label">Mode 8 — Voice Studio</span>
+          <span class="chevron">▾</span>
+        </button>
+        <div id="mode-drawer" class="mode-drawer hidden" role="menu">
+          <div class="mode-drawer-header">
+            <div class="eyebrow">Production Modes</div>
+            <p>Mode 8 turns your own voice recording into a captioned vertical video. Other modes run from the Soctra pipeline.</p>
+          </div>
+          <div id="mode-list" class="mode-list"></div>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div id="runtime-pill-top" class="runtime-pill" title="Local runtime capabilities">Checking runtime…</div>
+      <span class="local-badge">100% Local</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT: STEP CONTROLS -->
+    <div class="controls-col">
+      <div class="intro-block">
+        <div class="eyebrow">Mode 8 · Audio-to-Video</div>
+        <h1>Your voice. <em>Perfectly captioned.</em></h1>
+        <p class="intro-sub">Upload a voice recording, transcribe locally with faster-whisper, fine-tune every word and style, and export a 1080×1920 MP4. Your original voice is never re-synthesized.</p>
+      </div>
+
+      <div id="error-banner" class="error-banner hidden" role="alert">
+        <span id="error-text"></span>
+        <button id="error-close" class="banner-close" type="button">×</button>
+      </div>
+      <div id="warning-banner" class="warning-banner hidden" role="status"></div>
+
+      <!-- 1. Upload Audio -->
+      <section class="card" id="section-upload">
+        <div class="card-head">
+          <div class="step-num">01</div>
+          <div>
+            <h2>Upload Audio</h2>
+            <p class="muted">MP3, WAV, M4A, AAC, or FLAC · up to 200 MB</p>
+          </div>
+        </div>
+
+        <div id="dropzone" class="dropzone" tabindex="0">
+          <div class="dz-icon">⇪</div>
+          <div class="dz-title">Drop your voice recording here</div>
+          <div class="dz-sub">or <span class="link-text">browse files</span> from your computer</div>
+          <input id="audio-file-input" type="file" accept=".mp3,.wav,.m4a,.aac,.flac,audio/*" hidden />
+        </div>
+
+        <div id="audio-meta-panel" class="audio-meta-panel hidden">
+          <div class="chip-row" id="audio-chips"></div>
+
+          <div class="player-bar">
+            <button id="play-pause-btn" class="play-btn" type="button" title="Play / Pause">▶</button>
+            <span id="current-time-label" class="mono time-label">0:00.00</span>
+            <input id="seek-bar" class="seek-bar" type="range" min="0" max="1000" step="1" value="0" />
+            <span id="duration-label" class="mono time-label">0:00.00</span>
+            <button id="skip-back-btn" class="ghost-btn small" type="button" title="Back 5s">−5s</button>
+            <button id="skip-fwd-btn" class="ghost-btn small" type="button" title="Forward 5s">+5s</button>
+          </div>
+
+          <div class="waveform-wrap">
+            <canvas id="waveform-canvas" width="900" height="140"></canvas>
+            <div class="waveform-legend">
+              <span><i class="legend-swatch region"></i> Caption segment</span>
+              <span><i class="legend-swatch active"></i> Playing segment</span>
+              <span>Click waveform to seek</span>
+            </div>
+          </div>
+          <audio id="audio-element" preload="auto"></audio>
+        </div>
+
+        <div id="projects-row" class="recent-projects hidden">
+          <label class="field-label" for="recent-projects-select">Recent projects</label>
+          <select id="recent-projects-select" class="input"></select>
+        </div>
+      </section>
+
+      <!-- 2. Configure & Generate -->
+      <section class="card" id="section-generate">
+        <div class="card-head">
+          <div class="step-num">02</div>
+          <div>
+            <h2>Configure &amp; Generate</h2>
+            <p class="muted">Local transcription + word-level alignment. Original wording preserved verbatim.</p>
+          </div>
+        </div>
+
+        <div class="form-grid two-col">
+          <div>
+            <label class="field-label" for="language-select">Spoken language</label>
+            <select id="language-select" class="input">
+              <option value="auto">Auto-detect</option>
+              <option value="en">English (en)</option>
+              <option value="es">Spanish (es)</option>
+              <option value="ar">Arabic (ar)</option>
+              <option value="ar-MA">Moroccan Darija (ar-MA)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="model-select">Whisper model</label>
+            <select id="model-select" class="input">
+              <option value="tiny">tiny — fastest, lightest</option>
+              <option value="base">base — fast drafts</option>
+              <option value="small" selected>small — balanced (recommended CPU)</option>
+              <option value="medium">medium — higher accuracy</option>
+              <option value="large-v3">large-v3 — best accuracy</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <label class="checkbox-label">
+            <input id="vad-checkbox" type="checkbox" checked />
+            <span>Silero VAD filter (skip non-speech silence)</span>
+          </label>
+          <label class="checkbox-label" id="whisperx-label" title="WhisperX forced alignment when installed">
+            <input id="whisperx-checkbox" type="checkbox" checked />
+            <span>Use WhisperX alignment (falls back automatically)</span>
+          </label>
+        </div>
+
+        <div class="runtime-info-row">
+          <div id="runtime-pill" class="runtime-pill neutral">Runtime: checking…</div>
+          <div id="model-cache-hint" class="muted small-text"></div>
+        </div>
+
+        <button id="generate-btn" class="primary-btn full" type="button" disabled>Generate Captions</button>
+
+        <div class="stepper" id="transcribe-stepper">
+          <div class="step-item" data-stage="loading_audio"><span class="step-dot"></span><span>Loading audio</span></div>
+          <div class="step-connector"></div>
+          <div class="step-item" data-stage="transcribing"><span class="step-dot"></span><span>Transcribing speech</span></div>
+          <div class="step-connector"></div>
+          <div class="step-item" data-stage="aligning_words"><span class="step-dot"></span><span>Aligning words</span></div>
+          <div class="step-connector"></div>
+          <div class="step-item" data-stage="preparing_captions"><span class="step-dot"></span><span>Preparing captions</span></div>
+          <div class="step-connector"></div>
+          <div class="step-item" data-stage="ready"><span class="step-dot"></span><span>Ready for editing</span></div>
+        </div>
+        <div id="transcribe-status-msg" class="stage-msg">Upload a voice recording to begin.</div>
+      </section>
+
+      <!-- 3. Caption Editor -->
+      <section class="card disabled-section" id="section-captions">
+        <div class="card-head">
+          <div class="step-num">03</div>
+          <div class="flex-grow">
+            <h2>Caption Editor</h2>
+            <p class="muted" id="caption-meta-line">Segments and word timings update live in the preview.</p>
+          </div>
+          <button id="realign-btn" class="secondary-btn" type="button" disabled>Re-align</button>
+        </div>
+
+        <div class="editor-toolbar">
+          <label class="field-label inline" for="bulk-max-words">Max words per caption</label>
+          <select id="bulk-max-words" class="input compact">
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5" selected>5</option>
+            <option value="6">6</option>
+            <option value="8">8</option>
+          </select>
+          <button id="regroup-btn" class="secondary-btn small" type="button">Regroup</button>
+          <span class="muted small-text" id="save-status">All changes saved locally</span>
+        </div>
+
+        <div id="segments-list" class="segments-list">
+          <div class="empty-state">No captions yet. Click <strong>Generate Captions</strong> above.</div>
+        </div>
+      </section>
+
+      <!-- 4. Caption Style -->
+      <section class="card" id="section-style">
+        <div class="card-head">
+          <div class="step-num">04</div>
+          <div>
+            <h2>Caption Style</h2>
+            <p class="muted">6 studio presets + full manual control. Arabic &amp; RTL supported.</p>
+          </div>
+        </div>
+
+        <label class="field-label">Presets</label>
+        <div class="preset-grid" id="preset-grid">
+          <button class="preset-btn" data-preset="classic" type="button"><span class="preset-name">Classic</span><span class="preset-desc">Clean boxed subs</span></button>
+          <button class="preset-btn active" data-preset="bold_tiktok" type="button"><span class="preset-name">Bold TikTok</span><span class="preset-desc">Heavy + gold pop</span></button>
+          <button class="preset-btn" data-preset="word_highlight" type="button"><span class="preset-name">Word Highlight</span><span class="preset-desc">Blue active word</span></button>
+          <button class="preset-btn" data-preset="karaoke" type="button"><span class="preset-name">Karaoke</span><span class="preset-desc">Sweep highlight</span></button>
+          <button class="preset-btn" data-preset="minimal_pro" type="button"><span class="preset-name">Minimal Pro</span><span class="preset-desc">Editorial serif</span></button>
+          <button class="preset-btn" data-preset="large_centered" type="button"><span class="preset-name">Large Centered</span><span class="preset-desc">Big 3-word pop</span></button>
+        </div>
+
+        <div class="form-grid three-col mt16">
+          <div class="span-2">
+            <label class="field-label" for="font-family-select">Font</label>
+            <select id="font-family-select" class="input">
+              <option value="Inter">Inter</option>
+              <option value="Cairo">Cairo (Arabic)</option>
+              <option value="Noto Sans Arabic">Noto Sans Arabic</option>
+              <option value="Space Grotesk">Space Grotesk</option>
+              <option value="Instrument Serif">Instrument Serif</option>
+              <option value="JetBrains Mono">JetBrains Mono</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="font-weight-select">Weight</label>
+            <select id="font-weight-select" class="input">
+              <option value="400">Regular (400)</option>
+              <option value="500">Medium (500)</option>
+              <option value="600">Semibold (600)</option>
+              <option value="700">Bold (700)</option>
+              <option value="800">ExtraBold (800)</option>
+              <option value="900">Black (900)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid three-col">
+          <div>
+            <label class="field-label" for="font-size-input">Size <span id="font-size-val" class="mono"></span></label>
+            <input id="font-size-input" type="range" min="28" max="110" step="1" value="62" class="range-input" />
+          </div>
+          <div>
+            <label class="field-label" for="outline-width-input">Outline <span id="outline-width-val" class="mono"></span></label>
+            <input id="outline-width-input" type="range" min="0" max="10" step="1" value="4" class="range-input" />
+          </div>
+          <div>
+            <label class="field-label" for="shadow-depth-input">Shadow <span id="shadow-depth-val" class="mono"></span></label>
+            <input id="shadow-depth-input" type="range" min="0" max="8" step="1" value="2" class="range-input" />
+          </div>
+        </div>
+
+        <div class="form-grid four-col">
+          <div>
+            <label class="field-label" for="text-color-input">Text</label>
+            <input id="text-color-input" type="color" value="#FFFFFF" class="color-input" />
+          </div>
+          <div>
+            <label class="field-label" for="highlight-color-input">Highlight</label>
+            <input id="highlight-color-input" type="color" value="#FACC15" class="color-input" />
+          </div>
+          <div>
+            <label class="field-label" for="outline-color-input">Outline</label>
+            <input id="outline-color-input" type="color" value="#111318" class="color-input" />
+          </div>
+          <div>
+            <label class="field-label" for="position-select">Position</label>
+            <select id="position-select" class="input">
+              <option value="top">Top</option>
+              <option value="center">Center</option>
+              <option value="bottom" selected>Bottom</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid three-col">
+          <div>
+            <label class="field-label" for="animation-select">Animation</label>
+            <select id="animation-select" class="input">
+              <option value="highlight">Highlight (active word)</option>
+              <option value="karaoke">Karaoke sweep</option>
+              <option value="pop">Pop</option>
+              <option value="bounce">Bounce</option>
+              <option value="fade">Fade</option>
+              <option value="none">None</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="direction-select">Direction</label>
+            <select id="direction-select" class="input">
+              <option value="auto">Auto</option>
+              <option value="ltr">LTR (Left-to-Right)</option>
+              <option value="rtl">RTL (Right-to-Left)</option>
+            </select>
+          </div>
+          <div>
+            <label class="checkbox-label box-align-end">
+              <input id="bg-enabled-checkbox" type="checkbox" />
+              <span>Background box</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="bg-box-controls" class="bg-box-controls hidden">
+          <div class="form-grid three-col">
+            <div>
+              <label class="field-label" for="bg-color-input">Box color</label>
+              <input id="bg-color-input" type="color" value="#111318" class="color-input" />
+            </div>
+            <div class="span-2">
+              <label class="field-label" for="bg-opacity-input">Box opacity <span id="bg-opacity-val" class="mono"></span></label>
+              <input id="bg-opacity-input" type="range" min="0.1" max="1" step="0.05" value="0.72" class="range-input" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Video Background -->
+      <section class="card" id="section-background">
+        <div class="card-head">
+          <div class="step-num">05</div>
+          <div>
+            <h2>Video Background</h2>
+            <p class="muted">Preview updates instantly.</p>
+          </div>
+        </div>
+
+        <div class="tabs" id="bg-tabs">
+          <button class="tab-btn" data-bgtab="solid" type="button">Solid</button>
+          <button class="tab-btn active" data-bgtab="gradient" type="button">Gradient</button>
+          <button class="tab-btn" data-bgtab="image" type="button">Image</button>
+          <button class="tab-btn" data-bgtab="video" type="button">Video</button>
+          <button class="tab-btn" data-bgtab="soctra_theme" type="button">Soctra Themes</button>
+        </div>
+
+        <div class="tab-panel hidden" data-bgpane="solid">
+          <label class="field-label" for="solid-color-input">Solid color</label>
+          <input id="solid-color-input" type="color" value="#0F172A" class="color-input" />
+        </div>
+
+        <div class="tab-panel" data-bgpane="gradient">
+          <div id="gradient-presets" class="gradient-presets"></div>
+          <div class="form-grid three-col mt12">
+            <div>
+              <label class="field-label" for="grad-from-input">From</label>
+              <input id="grad-from-input" type="color" value="#0F172A" class="color-input" />
+            </div>
+            <div>
+              <label class="field-label" for="grad-to-input">To</label>
+              <input id="grad-to-input" type="color" value="#1E3A8A" class="color-input" />
+            </div>
+            <div>
+              <label class="field-label" for="grad-angle-input">Angle <span id="grad-angle-val" class="mono">160°</span></label>
+              <input id="grad-angle-input" type="range" min="0" max="360" step="5" value="160" class="range-input" />
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel hidden" data-bgpane="image">
+          <label class="upload-tile">
+            <span>Upload background image (PNG, JPG, WebP)</span>
+            <input id="bg-image-input" type="file" accept=".png,.jpg,.jpeg,.webp" />
+          </label>
+          <div id="bg-image-status" class="muted small-text mt8"></div>
+        </div>
+
+        <div class="tab-panel hidden" data-bgpane="video">
+          <label class="upload-tile">
+            <span>Upload background video (MP4, WebM, MOV) — muted in video</span>
+            <input id="bg-video-input" type="file" accept=".mp4,.webm,.mov" />
+          </label>
+          <div id="bg-video-status" class="muted small-text mt8"></div>
+        </div>
+
+        <div class="tab-panel hidden" data-bgpane="soctra_theme">
+          <div class="theme-grid" id="theme-grid">
+            <button class="theme-card-btn active" data-theme="paper_grid" type="button"><span class="theme-preview theme-paper"></span><span>Paper Grid</span></button>
+            <button class="theme-card-btn" data-theme="dark_navy_grid" type="button"><span class="theme-preview theme-navy"></span><span>Dark Navy Grid</span></button>
+            <button class="theme-card-btn" data-theme="dark_ide" type="button"><span class="theme-preview theme-ide"></span><span>Dark IDE</span></button>
+            <button class="theme-card-btn" data-theme="editorial_desk" type="button"><span class="theme-preview theme-desk"></span><span>Editorial Desk</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Export -->
+      <section class="card disabled-section" id="section-export">
+        <div class="card-head">
+          <div class="step-num">06</div>
+          <div>
+            <h2>Export MP4</h2>
+            <p class="muted">1080×1920 H.264 + AAC · Original voice audio muxed cleanly.</p>
+          </div>
+        </div>
+
+        <div class="form-grid two-col">
+          <div>
+            <label class="field-label" for="engine-select">Render engine</label>
+            <select id="engine-select" class="input">
+              <option value="ffmpeg">Fast FFmpeg (recommended)</option>
+              <option value="remotion">Remotion Studio (Mode 8)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="fps-select">Frame rate</label>
+            <select id="fps-select" class="input">
+              <option value="30" selected>30 fps</option>
+              <option value="60">60 fps</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="export-btn" class="primary-btn full" type="button" disabled>Export 9:16 MP4</button>
+
+        <div class="stepper export-stepper" id="export-stepper">
+          <div class="step-item" data-stage="preparing_render"><span class="step-dot"></span><span>Preparing render</span></div>
+          <div class="step-connector"></div>
+          <div class="step-item" data-stage="rendering_video"><span class="step-dot"></span><span>Rendering video</span></div>
+          <div class="step-connector"></div>
+          <div class="step-item" data-stage="encoding_mp4"><span class="step-dot"></span><span>Encoding MP4</span></div>
+          <div class="step-connector"></div>
+          <div class="step-item" data-stage="done"><span class="step-dot"></span><span>Done</span></div>
+        </div>
+        <div id="export-status-msg" class="stage-msg">Ready to export once captions are generated.</div>
+
+        <div id="export-result" class="export-result hidden">
+          <video id="exported-video" class="exported-video" controls playsinline></video>
+          <a id="download-mp4-btn" class="primary-btn full mt12" download="soctra_voice_studio.mp4">Download MP4</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT: STICKY 9:16 PREVIEW -->
+    <aside class="preview-col">
+      <div class="preview-sticky">
+        <div class="preview-head">
+          <div>
+            <div class="eyebrow">Live Preview</div>
+            <div class="preview-title">9:16 Vertical <span class="mono dims">1080 × 1920</span></div>
+          </div>
+          <button id="safe-zone-btn" class="secondary-btn small" type="button">Safe zones</button>
+        </div>
+
+        <div class="phone-frame-wrap">
+          <div id="preview-stage" class="preview-stage">
+            <div id="preview-bg-layer" class="preview-bg-layer"></div>
+            <video id="preview-bg-video" class="preview-bg-video hidden" muted loop playsinline></video>
+
+            <div id="safe-zone-overlay" class="safe-zone-overlay hidden">
+              <div class="safe-box"></div>
+              <span class="safe-label top">Safe margin (top)</span>
+              <span class="safe-label bottom">Safe margin (bottom)</span>
+            </div>
+
+            <div id="preview-caption-box" class="preview-caption-box" dir="ltr">
+              <div id="preview-caption-text" class="preview-caption-text">Upload audio &amp; generate captions</div>
+            </div>
+
+            <div class="preview-watermark" id="preview-rtl-pill">LTR</div>
+          </div>
+        </div>
+
+        <div class="preview-controls">
+          <button id="preview-play-btn" class="primary-btn" type="button" disabled>Play Recording</button>
+          <div class="preview-time mono"><span id="preview-time-cur">0.00</span>s / <span id="preview-time-dur">0.00</span>s</div>
+        </div>
+        <div class="preview-note">Live preview uses your original audio. Segment highlights follow playback in real time.</div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

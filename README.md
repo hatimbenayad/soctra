@@ -58,6 +58,7 @@ Every mode is isolated so you can switch visual direction per video without chan
 | **Mode 4** | `apple`<br />(`video/src/styles/apple/`, `soctra/apple_plan.py`) | **Apple Keynote / Product Reveal** — Obsidian Dark / Alabaster Light contrast, physics springs, 3D-tilted mockups, specular sweeps, animated callouts, optional talking-head footage. | Product reveals, feature launches, sleek vertical edits. |
 | **Mode 5** | `mode5` / `desk`<br />(`video/src/styles/mode5/`) | **Dynamic Editorial Desk** — warm ivory graph-paper canvas, top-anchored `Inter` + crimson italic `Instrument Serif` captions, animated red-ink SVG markup, subject-driven monitor/terminal/diagram cutouts, marker & keyboard SFX, optional presenter avatar. *(Shown in demo above.)* | Whiteboard breakdowns, architecture & repo deep dives. |
 | **Mode 6** | `mode6` / `visual` / `nanobanana`<br />(`video/src/styles/mode6/`, `soctra/image_prep.py`) | **Visual Storyteller & Cutouts** — renders custom high-resolution artwork per scene with automatic local transparent PNG cutout removal (`rembg` with Pillow/NumPy floodfill fallback), studio backdrops, and Ken Burns motion. Accepts any local PNG/JPG images or optional Nano Banana AI artwork. | Concept explainers, product spotlights, illustration-led stories. |
+| **Mode 8 — Voice Studio** | `mode8` / `voice_studio`<br />(`soctra/voice_studio/`, `soctra/studio_ui/`, `video/src/styles/mode8/`) | **Audio-to-Video Voice Studio** — upload your own voice recording (MP3, WAV, M4A, AAC, FLAC), transcribe locally with `faster-whisper` + Silero VAD (optional `whisperx` forced alignment with automatic fallback), edit segments/words interactively, choose 6 caption presets, style backgrounds, and preview live in 9:16 with Arabic/RTL support. **Your original voice is never re-synthesized.** | Podcasters, creators with recorded voice memos/voiceovers, multilingual & Arabic/Darija short-form videos. |
 
 Theme palettes and isolated style modules live under [`video/src/theme.ts`](video/src/theme.ts) and [`video/src/styles/`](video/src/styles/).
 
@@ -263,9 +264,35 @@ soctra publish output/demo/final.mp4 --to tiktok,x,reddit --caption "..." --titl
 ```
 Secrets are never stored in `soctra.toml` — use OS Keyring (`pip install -e ".[publish]"`) or `SOCTRA_<PLATFORM>_<KEY>` environment variables (e.g. `SOCTRA_TIKTOK_ACCESS_TOKEN`).
 
-### 6. Modular Agent Skills
+### 6. Mode 8 — Voice Studio (Your Own Voice Recording → Captioned 9:16 Video)
+
+Transform your own voice recordings into professionally captioned short-form videos — no TTS, no synthetic voice, and no Kokoro voiceover replacement.
+
+```bash
+# Launch the local Soctra Studio web UI (binds to 127.0.0.1:8765)
+soctra studio
+# Optional flags: --host 127.0.0.1 --port 8765 --no-browser --config soctra.toml
+
+# Or run a one-shot CLI render from your own audio file:
+soctra voice-studio recording.mp3 \
+  --language auto \
+  --model small \
+  --preset bold_tiktok \
+  --bg-type gradient \
+  --engine ffmpeg \
+  --output output/voice_studio.mp4
+```
+
+- **Supported audio**: `.mp3`, `.wav`, `.m4a`, `.aac`, `.flac` (up to 200 MB upload).
+- **Local transcription**: `faster-whisper` + Silero VAD with native word timestamps. Optional `whisperx` forced alignment via `pip install "soctra[align]"` — automatically falls back to `faster-whisper` word timestamps if unavailable.
+- **Interactive Studio UI**: Upload dropzone, canvas waveform with seek & segment highlights, discrete stage stepper (no fake percentages), segment/word editor (Split, Merge, Re-align), 6 presets (`Classic`, `Bold TikTok`, `Word Highlight`, `Karaoke`, `Minimal Pro`, `Large Centered`), full style controls, backgrounds (`Solid`, `Gradient`, `Image`, `Video`, `Soctra Themes`), live 9:16 preview with safe-zone overlay, and FFmpeg or Remotion MP4 export.
+- **Arabic & RTL**: Auto-detects RTL scripts/languages with Cairo/Noto Sans Arabic fonts and proper bidi handling. Moroccan Darija uses Whisper `ar` model code (transcribed verbatim in spoken dialect, never translated).
+- **Full guide**: [`docs/MODE8_VOICE_STUDIO.md`](docs/MODE8_VOICE_STUDIO.md) · Agent skill: `.agents/skills/mode8/SKILL.md`.
+
+### 7. Modular Agent Skills
 Invoke any visual mode or research/analysis stage directly in your coding agent via `.agents/skills/`:
 - `/mode1` (`paper`/`swiss`/`ember`), `/mode2` (`style2`), `/mode3` (Blender 3D), `/mode4` (Apple Keynote + launch-video pacing), `/mode5` (Editorial Desk graph-paper), `/mode6` (Visual Storyteller + transparent cutouts).
+- `/mode8` — Voice Studio (audio-to-video from your own voice recording with local transcription & live Studio UI).
 - `/soctra-research` — multi-platform discovery (`soctra discover <reddit|x|youtube|github|web> <query>`) + budgeted Instagram Reels.
 - `/soctra-analyze-ref` — shot-by-shot reference video pacing forensics (`soctra analyze-ref <video_or_VIDEO.md>`).
 
