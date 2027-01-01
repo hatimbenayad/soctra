@@ -1,5 +1,6 @@
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { CAIRO_FONT_FAMILY, hasRtlWords, isRtlText } from "../../utils/rtl";
 import type { WordTiming } from "../../types";
 import { CREATOR_CLAMP, MODE7_COLORS, MODE7_FONTS, MODE7_LAYOUT } from "./theme";
 
@@ -55,6 +56,68 @@ export const BorderlessCaptions: React.FC<{
     : "0 0 7px rgba(255,255,255,0.98), 0 2px 10px rgba(15,23,42,0.45), 0 0 2px rgba(255,255,255,1)";
   const baseColor = dark ? MODE7_COLORS.white : MODE7_COLORS.ink;
   const activeColor = dark ? "#DBEAFE" : MODE7_COLORS.blueBrush;
+  const rtl = hasRtlWords(window);
+
+  if (rtl) {
+    return (
+      <div
+        style={{
+          position: "absolute",
+          top: MODE7_LAYOUT.subtitleBand.top,
+          left: MODE7_LAYOUT.subtitleBand.left,
+          width: MODE7_LAYOUT.subtitleBand.width,
+          height: MODE7_LAYOUT.subtitleBand.height,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 6,
+          overflow: "hidden",
+          opacity,
+          zIndex: 35,
+          pointerEvents: "none",
+        }}
+      >
+        {lines
+          .filter((line) => line.length > 0)
+          .map((line, li) => (
+            <div
+              key={li}
+              dir="rtl"
+              style={{
+                maxWidth: "100%",
+                display: "block",
+                direction: "rtl",
+                unicodeBidi: "normal",
+                fontFamily: CAIRO_FONT_FAMILY,
+                fontWeight: 800,
+                fontSize: 42,
+                lineHeight: 1.2,
+                textAlign: "center",
+                textShadow,
+                color: baseColor,
+              }}
+            >
+              {line.map((w, wi) => (
+                <React.Fragment key={`${li}-${w.start}-${w.word}`}>
+                  {wi > 0 ? " " : null}
+                  <span
+                    style={{
+                      display: "inline",
+                      fontFamily: isRtlText(w.word) ? CAIRO_FONT_FAMILY : MODE7_FONTS.sans,
+                      color: w.start <= now && now <= w.end + 0.06 ? activeColor : baseColor,
+                      opacity: w.start <= now ? 1 : 0.8,
+                    }}
+                  >
+                    {w.word}
+                  </span>
+                </React.Fragment>
+              ))}
+            </div>
+          ))}
+      </div>
+    );
+  }
 
   return (
     <div

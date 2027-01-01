@@ -227,6 +227,84 @@ def _run_voice_studio_command(argv: Sequence[str]) -> int:
         return 1
 
 
+def _build_voice_analyze_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="soctra voice-analyze",
+        description="Transcribe and align a voice recording to JSON word/segment timestamps for AI storyboarding.",
+    )
+    parser.add_argument("audio_path", type=Path, help="Path to your voice recording (MP3, WAV, M4A, AAC, FLAC).")
+    parser.add_argument("--language", default="auto", help="Language code or 'auto' (auto, en, es, ar, ar-MA, ...).")
+    parser.add_argument("--model", dest="model_size", default=None, help="Whisper model size (defaults to config).")
+    parser.add_argument("--no-vad", action="store_true", help="Disable Silero VAD filtering.")
+    parser.add_argument(
+        "--no-use-whisperx",
+        action="store_true",
+        help="Skip WhisperX alignment and use faster-whisper native word timestamps directly.",
+    )
+    parser.add_argument(
+        "--out",
+        dest="out",
+        type=Path,
+        default=None,
+        help="Optional timing JSON destination path (default: <output_dir>/voice_studio/<stem>.timing.json).",
+    )
+    parser.add_argument("--config", type=Path, default=None, help="Path to soctra.toml config file.")
+    return parser
+
+
+def _run_voice_analyze_command(argv: Sequence[str]) -> int:
+    import json as _json
+
+    from soctra.voice_studio.bridge import voice_result_from_recording
+
+    parser = _build_voice_analyze_parser()
+    args = parser.parse_args(list(argv))
+    try:
+        cfg = load_config(config_path=args.config)
+        out_path = args.out
+        output_dir = out_path.parent if out_path is not None else (cfg.output_dir / "voice_studio")
+        stem = out_path.stem if out_path is not None else args.audio_path.stem
+        vr = voice_result_from_recording(
+            args.audio_path,
+            language=args.language,
+            model_size=args.model_size,
+            vad_filter=(not args.no_vad),
+            use_whisperx=(not args.no_use_whisperx),
+            output_dir=output_dir,
+            stem=stem,
+            config=cfg,
+        )
+        timing_path = Path(vr.timing_json_path)
+        if out_path is not None and timing_path.resolve() != out_path.resolve():
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(timing_path.read_text(encoding="utf-8"), encoding="utf-8")
+            timing_path = out_path
+        data = _json.loads(timing_path.read_text(encoding="utf-8"))
+        payload = {
+            "audio_path": str(vr.audio_path),
+            "timing_json_path": str(timing_path),
+            "total_duration": float(vr.total_duration),
+            "language": data.get("language") or vr.language,
+            "rtl": bool(data.get("rtl", False)),
+            "alignment_engine": data.get("alignment_engine"),
+            "alignment_warning": data.get("alignment_warning"),
+            "segments": data.get("segments", []),
+            "words": data.get("words", []),
+        }
+        rendered = _json.dumps(payload, ensure_ascii=False, indent=2)
+        try:
+            print(rendered)
+        except UnicodeEncodeError:
+            print(_json.dumps(payload, ensure_ascii=True, indent=2))
+        return 0
+    except SoctraError as exc:
+        print(f"Voice analyze failed: {exc}", file=sys.stderr)
+        return 1
+    except Exception as exc:
+        print(f"Voice analyze error: {exc}", file=sys.stderr)
+        return 1
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     raw_argv = list(sys.argv[1:] if argv is None else argv)
     if raw_argv and raw_argv[0] == "publish":
@@ -235,6 +313,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_studio_command(raw_argv[1:])
     if raw_argv and raw_argv[0] == "voice-studio":
         return _run_voice_studio_command(raw_argv[1:])
+    if raw_argv and raw_argv[0] == "voice-analyze":
+        return _run_voice_analyze_command(raw_argv[1:])
 
     parser = _build_parser()
     args = parser.parse_args(raw_argv)

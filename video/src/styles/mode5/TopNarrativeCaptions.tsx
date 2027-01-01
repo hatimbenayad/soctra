@@ -1,5 +1,6 @@
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { CAIRO_FONT_FAMILY, hasRtlWords, isRtlText } from "../../utils/rtl";
 import type { WordTiming } from "../../types";
 import { DESK_COLORS, DESK_LAYOUT, deskSpring, loadDeskFonts } from "./theme";
 
@@ -37,12 +38,84 @@ export const TopNarrativeCaptions: React.FC<{
   const chunkIdx = Math.floor(activeIdx / WORDS_PER_GROUP);
   const chunkStart = chunkIdx * WORDS_PER_GROUP;
   const visible = words.slice(chunkStart, chunkStart + WORDS_PER_GROUP);
+  const rtl = hasRtlWords(visible);
 
   const commentText = comment
     ? comment.trim().startsWith("//")
       ? comment.trim()
       : `// ${comment.trim().toLowerCase()}`
     : "// breakdown";
+
+  if (rtl) {
+    return (
+      <div
+        style={{
+          position: "absolute",
+          left: DESK_LAYOUT.captionLeft,
+          right: DESK_LAYOUT.captionRight,
+          top: DESK_LAYOUT.topCommentY,
+          display: "flex",
+          flexDirection: "column",
+          gap: 14,
+          zIndex: 20,
+          pointerEvents: "none",
+        }}
+      >
+        <div
+          dir={isRtlText(commentText) ? "rtl" : "ltr"}
+          style={{
+            fontFamily: isRtlText(commentText) ? CAIRO_FONT_FAMILY : fonts.mono,
+            fontSize: 24,
+            fontWeight: 500,
+            color: DESK_COLORS.muted,
+            letterSpacing: isRtlText(commentText) ? "0em" : "0.02em",
+            textAlign: "right",
+          }}
+        >
+          {commentText}
+        </div>
+        {visible.length > 0 ? (
+          <div
+            dir="rtl"
+            style={{
+              display: "block",
+              direction: "rtl",
+              unicodeBidi: "normal",
+              textAlign: "right",
+              lineHeight: 1.24,
+            }}
+          >
+            {visible.map((w, idx) => {
+              const globalIdx = chunkStart + idx;
+              const spoken = now >= w.start;
+              const isKeyword = w.is_keyword === true;
+              const opacity = spoken ? 1 : 0.22;
+              const rtlWord = isRtlText(w.word);
+              return (
+                <React.Fragment key={globalIdx}>
+                  {idx > 0 ? " " : null}
+                  <span
+                    style={{
+                      display: "inline",
+                      fontFamily: rtlWord ? CAIRO_FONT_FAMILY : isKeyword ? fonts.serif : fonts.sans,
+                      fontStyle: rtlWord ? "normal" : isKeyword ? "italic" : "normal",
+                      fontSize: isKeyword ? 66 : 56,
+                      fontWeight: rtlWord ? (isKeyword ? 800 : 700) : isKeyword ? 400 : 700,
+                      letterSpacing: rtlWord ? "0em" : isKeyword ? "-0.01em" : "-0.03em",
+                      color: isKeyword ? DESK_COLORS.crimson : DESK_COLORS.ink,
+                      opacity,
+                    }}
+                  >
+                    {w.word}
+                  </span>
+                </React.Fragment>
+              );
+            })}
+          </div>
+        ) : null}
+      </div>
+    );
+  }
 
   return (
     <div

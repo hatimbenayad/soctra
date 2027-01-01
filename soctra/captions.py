@@ -98,6 +98,48 @@ _STOPWORDS = frozenset(
         "ever",
         "need",
         "needs",
+        # Arabic / Darija
+        "في",
+        "من",
+        "على",
+        "إلى",
+        "عن",
+        "هذا",
+        "هذه",
+        "أن",
+        "إن",
+        "ما",
+        "لا",
+        "مع",
+        "كان",
+        "هو",
+        "هي",
+        "و",
+        "أو",
+        "ديال",
+        "غير",
+        "باش",
+        "فاش",
+        # Spanish
+        "el",
+        "la",
+        "los",
+        "las",
+        "de",
+        "del",
+        "en",
+        "y",
+        "que",
+        "un",
+        "una",
+        "por",
+        "para",
+        "con",
+        "es",
+        "son",
+        "lo",
+        "se",
+        "su",
     }
 )
 
@@ -181,7 +223,7 @@ _ACTION_VERBS = frozenset(
     }
 )
 
-_CLEAN_RE = re.compile(r"^[^A-Za-z0-9]+|[^A-Za-z0-9]+$")
+_CLEAN_RE = re.compile(r"^[^\w\u064B-\u065F\u0670]+|[^\w\u064B-\u065F\u0670]+$", re.UNICODE)
 
 
 @dataclass(frozen=True)
@@ -203,7 +245,7 @@ class CaptionWord:
 
 
 def _score_word(raw: str) -> float:
-    cleaned = _CLEAN_RE.sub("", raw)
+    cleaned = _CLEAN_RE.sub("", raw).strip("_")
     low = cleaned.lower()
     if not low or low in _STOPWORDS:
         return 0.0
@@ -237,14 +279,14 @@ def classify_caption_keywords(
     if not words:
         return []
     cap = max(1, min(2, max_highlights_per_chunk))
-    forced = {_CLEAN_RE.sub("", k).lower() for k in (forced_keywords or set()) if k.strip()}
+    forced = {_CLEAN_RE.sub("", k).strip("_").lower() for k in (forced_keywords or set()) if k.strip()}
     result: list[CaptionWord] = []
 
     for start_idx in range(0, len(words), chunk_size):
         chunk = words[start_idx : start_idx + chunk_size]
         scored: list[tuple[float, int]] = []
         for idx, w in enumerate(chunk):
-            cleaned = _CLEAN_RE.sub("", w.word).lower()
+            cleaned = _CLEAN_RE.sub("", w.word).strip("_").lower()
             sc = _score_word(w.word)
             if cleaned and cleaned in forced:
                 sc = max(sc, 200.0)
@@ -254,7 +296,7 @@ def classify_caption_keywords(
         chosen = {idx for _, idx in positive[:cap]}
 
         for idx, w in enumerate(chunk):
-            cleaned = _CLEAN_RE.sub("", w.word).lower()
+            cleaned = _CLEAN_RE.sub("", w.word).strip("_").lower()
             is_kw = (idx in chosen) or (cleaned in forced and len(forced) > 0)
             result.append(
                 CaptionWord(

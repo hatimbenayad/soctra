@@ -1,49 +1,107 @@
 ---
 name: mode8
-description: Create a Soctra Mode 8 (Voice Studio — Audio-to-Video) vertical 1080x1920 video from the user's OWN voice recording, with local faster-whisper transcription, optional WhisperX alignment, 6 caption presets, Arabic/RTL support, and an interactive local Studio web UI. Never re-synthesize the user's voice with TTS.
+description: Create a Soctra Mode 8 (Voice Studio — Audio-to-Video) vertical 1080x1920 video OR direct any Soctra visual mode (Default, Modes 1-7) from the user's OWN voice recording, using faster-whisper + optional WhisperX alignment, Arabic/RTL BiDi support, and an interactive local Studio UI. Never re-synthesize the user's voice with TTS.
 ---
 
-# Mode 8 — Voice Studio (Audio-to-Video)
+# Mode 8 — Voice Studio (Audio-to-Video & Real-Voice Multi-Scene Bridge)
 
-Mode 8 is **audio-to-video**: the input is a **voice recording the user provides** (`.mp3`, `.wav`, `.m4a`, `.aac`, `.flac`), not a topic or script.
+Mode 8 is **audio-to-video**: the user supplies **their own voice recording** (`.mp3`, `.wav`, `.m4a`, `.aac`, `.flac`) instead of synthesizing a voice with Kokoro TTS.
 
 ## Non-negotiable Rules
 
-1. **Preserve the user's original recording.** The exact uploaded file (`project.audio.path`) is muxed into the final MP4. **NEVER** pass the recording through Kokoro TTS or replace it with a synthesized voice.
-2. **Preserve spoken words verbatim.** Transcription never translates and never rewrites the user's spoken language.
-3. **Real discrete stages only.** Report stage names (`loading_audio`, `transcribing`, `aligning_words`, `preparing_captions`, `ready`, `preparing_render`, `rendering_video`, `encoding_mp4`, `done`). Never show fake progress percentages.
-4. **Human approval before publishing.** Mode 8 produces an MP4 locally; publishing follows Soctra's standard draft-first, human-approved flow.
-5. **Honest engine reporting.** If `whisperx` is not installed or fails for a language, fall back automatically to `faster-whisper` native `word_timestamps=True` and tell the user via `alignment_warning`.
+1. **Preserve the user's original recording.** The exact uploaded/recorded audio file is muxed (or speech-duck mixed with CC0 SFX in multi-scene modes) into the final MP4. **NEVER** replace the user's voice with Kokoro TTS.
+2. **Preserve spoken words verbatim.** Transcription never translates and never rewrites the user's spoken words.
+3. **Real discrete stages only** in Voice Studio (`loading_audio`, `transcribing`, `aligning_words`, `preparing_captions`, `ready`, `preparing_render`, `rendering_video`, `encoding_mp4`, `done`) — never fake progress percentages.
+4. **Human approval before publishing.** Always show the rendered `.mp4` (and check frames for multi-scene renders) before publishing.
+5. **Honest engine reporting.** If `whisperx` is not installed or does not support a language, fall back automatically to `faster-whisper` native `word_timestamps=True` and surface `alignment_warning`.
 
-## When to Use Mode 8
+---
 
-- The user already recorded a voice memo, podcast intro, Reel voiceover, or narration and wants animated captions + background.
-- The user wants to click and edit caption segments/words, switch presets, and preview in real time before exporting.
-- Multilingual recordings (English, Spanish, French, Arabic, Darija, etc.) including **RTL Arabic**.
+## Workflow A: AI-Directed Multi-Scene Video from Your Own Voice (`Default`, `Mode 1`–`Mode 7`)
 
-## Two Ways to Run
+Use this workflow whenever the user gives you **their voice recording + a subject** (and optionally a style such as `default`, `mode5`/`desk`, `mode6`/`visual`, `mode7`/`creator`, `apple`, `style2`, `paper`/`swiss`/`ember`) and wants a full multi-scene animated Reel synced to their real voice!
 
-### 1. Interactive Soctra Studio (Recommended for editing & preview)
+### Step 1: Analyze the User's Voice to JSON Timestamps
+
+From CLI or Python:
 
 ```bash
+soctra voice-analyze path/to/my_voice.mp3 --language ar-MA --model small --out output/recording.timing.json
+```
+
+Or in Python:
+
+```python
+from pathlib import Path
+from soctra import voice_result_from_recording, build_video_from_recording, ScriptScene
+
+voice = voice_result_from_recording(
+    Path("path/to/my_voice.mp3"),
+    language="ar-MA",      # "auto", "en", "es", "ar", "ar-MA", ...
+    model_size="small",    # use "medium"/"large-v3" for Darija if available
+    output_dir=Path("output/demo"),
+    stem="my_reel",
+)
+```
+
+Read `voice.segments` / `voice.words` (or the JSON output) carefully. For Darija or noisy audio, ask the user (or apply corrections via `edited_segments=...`) if any dialect words need fixing before rendering.
+
+### Step 2: Storyboard Multi-Scene Visuals to Match What They Said
+
+Author `ScriptScene`s (with `narration` matching each portion of their transcript, OR `SceneSpec`s with exact `start`/`end` timestamps) using any Soctra mode (`default`, `mode1`–`mode7`).
+
+- For `mode7` (`creator`), set `avatar_pose`, `highlight_lines`, `insert_lines`, `code_annotations`, etc., just like Kokoro-voiced Mode 7 — the Mode 7 presenter head still lip-syncs directly to your real recording's `words`!
+- Arabic / Darija captions in **Default and Modes 1–7** automatically switch to RTL-safe BiDi layout (`Cairo` font, `dir="rtl"`, inline spans) when Arabic characters are present.
+
+### Step 3: Build Video Without Kokoro TTS
+
+```python
+scenes = [
+    ScriptScene(
+        type="creator_meme_hook",
+        title="Wait — don't ship raw API keys",
+        narration="Hello everyone today we stop shipping keys",
+        avatar_pose="shocked",
+        stamp_text="STOP",
+    ),
+    ScriptScene(
+        type="creator_code_walkthrough",
+        title="Load from env instead",
+        narration="Always load secrets from your environment file",
+        code="import os\nkey = os.environ['API_KEY']",
+        language="config.py",
+        highlight_lines=[2],
+        avatar_pose="pointing_one",
+    ),
+]
+
+result = build_video_from_recording(
+    title="Stop shipping keys",
+    scenes=scenes,                  # ScriptScene or explicit SceneSpec list
+    caption="Built with my real voice",
+    output_dir=Path("output/demo"),
+    voice_result=voice,             # or pass audio_path=Path("my_voice.mp3") directly
+    stem="my_reel",
+    theme_mode="mode7",             # default | paper | swiss | ember | style2 | apple | mode5 | mode6 | mode7
+)
+```
+
+`build_video_from_recording(...)` aligns all scenes to the user's real voice timeline, stages original audio with speech-ducked CC0 SFX, renders 1080×1920 Remotion video, extracts 0.5 s check frames, verifies motion QA, and pauses with `approved=False` for human review.
+
+---
+
+## Workflow B: Captions-Only Voice Studio (`soctra studio` / `soctra voice-studio`)
+
+Use this when the user wants animated captions + a single clean background (`Solid`, `Gradient`, uploaded `Image`/`Video`, or `Soctra Themes`) with interactive word-by-word editing:
+
+### 1. Interactive Studio UI
+```bash
 soctra studio
-# or custom bind/port without browser auto-open:
+# or without auto-opening a browser:
 soctra studio --host 127.0.0.1 --port 8765 --no-browser
 ```
 
-Opens `http://127.0.0.1:8765` bound strictly to localhost.
-
-Workflow:
-1. Upload an audio file (drag & drop or file picker; max 200 MB).
-2. Choose language (`Auto-detect`, `English`, `Spanish`, `Arabic`, `Moroccan Darija`), Whisper model (`tiny`..`large-v3`), and Silero VAD.
-3. Click **Generate Captions** and watch the discrete stage stepper.
-4. Edit segments (text, timestamps, word chips, Split, Merge, Re-align).
-5. Pick one of the 6 presets (`Classic`, `Bold TikTok`, `Word Highlight`, `Karaoke`, `Minimal Pro`, `Large Centered`) or customize font, colors, outline, shadow, position, background box, animation, and direction (`Auto`/`LTR`/`RTL`).
-6. Choose a background (`Solid`, `Gradient`, `Image`, `Video`, or `Soctra Themes`: `Paper Grid`, `Dark Navy Grid`, `Dark IDE`, `Editorial Desk`).
-7. Export with **Fast FFmpeg** (default, fast) or **Remotion Studio** (Mode 8 React component), then download the MP4.
-
 ### 2. CLI One-Shot
-
 ```bash
 soctra voice-studio my_voice.mp3 \
   --language auto \
@@ -54,49 +112,29 @@ soctra voice-studio my_voice.mp3 \
   --output output/voice_studio.mp4
 ```
 
-Flags: `--language auto|en|es|ar|...`, `--model tiny|base|small|medium|large-v3`, `--preset classic|bold_tiktok|word_highlight|karaoke|minimal_pro|large_centered`, `--bg-type solid|gradient|soctra_theme`, `--engine ffmpeg|remotion|auto`, `--no-vad`, `--no-use-whisperx`, `--fps 30|60`, `--config soctra.toml`.
-
-### 3. Python API
-
+### 3. Python API (Captions-Only Studio Project)
 ```python
 from pathlib import Path
 from soctra import VoiceStudioManager, render_voice_studio_video
+from soctra.voice_studio.transcribe_align import transcribe_and_align
 
 mgr = VoiceStudioManager(cache_dir=Path(".soctra_cache"), output_dir=Path("output"), temp_dir=Path(".soctra_tmp"))
 project = mgr.create_project_from_upload("recording.wav", Path("recording.wav").read_bytes())
 project.style.preset = "bold_tiktok"
-mgr.save_project_edits(project.project_id, style=project.style.to_dict())
-
-# Direct synchronous call for scripts:
-from soctra.voice_studio.transcribe_align import transcribe_and_align
-res = transcribe_and_align(
-    Path(project.audio.path),
-    temp_dir=mgr.temp_dir,
-    language="auto",
-    model_size="small",
-    vad_filter=True,
-    use_whisperx=True,
+res = transcribe_and_align(Path(project.audio.path), temp_dir=mgr.temp_dir, language="auto", model_size="small")
+project.segments, project.words = res["segments"], res["words"]
+project.detected_language, project.rtl = res["detected_language"], res["rtl"]
+mgr.save_project_edits(
+    project.project_id,
+    segments=[s.to_dict() for s in project.segments],
+    style=project.style.to_dict(),
 )
-project.segments = res["segments"]
-project.words = res["words"]
-project.detected_language = res["detected_language"]
-project.rtl = res["rtl"]
-mgr.save_project_edits(project.project_id, segments=[s.to_dict() for s in project.segments], style=project.style.to_dict())
-
 render_voice_studio_video(project, Path("output/my_video.mp4"), engine="ffmpeg")
 ```
 
-## Dependencies & Hardware
+## Dependencies, Hardware & Arabic / Darija Notes
 
-- Required Python packages (already in Soctra core): `faster-whisper`, `numpy`, `Pillow`.
-- Optional: `whisperx>=3.3.0` (`pip install "soctra[align]"`) for forced alignment. Arabic/other languages not supported by WhisperX alignment models automatically fall back to `faster-whisper` word timestamps.
-- System tools: `ffmpeg` (and `ffprobe`) for decoding non-WAV formats, waveform peaks, and FFmpeg MP4 rendering. Remotion engine requires `node`/`npx` and `video/node_modules`.
-- CPU runs `int8` with `small` recommended; CUDA GPU runs `float16` with `medium`/`large-v3` recommended. First run downloads Whisper weights into the HuggingFace cache (`~/.cache/huggingface/hub` or `HF_HOME`).
-
-## Arabic / Darija Notes & Limitations
-
-- Darija (Moroccan Arabic) is transcribed using Whisper language code `ar`. Word choice follows the spoken dialect; spelling in Arabic script may vary. No translation occurs.
-- RTL text direction is detected automatically (`ar`, `he`, `fa`, `ur`, and Arabic Unicode ranges) or can be forced via Direction = RTL.
-- For FFmpeg rendering, fonts such as `Cairo` or `Arial` give the cleanest Arabic glyph shaping when installed on the OS. Remotion mode loads `Cairo` and `Noto Sans Arabic` via `@remotion/google-fonts` automatically.
+- Required Python packages (in core): `faster-whisper`, `numpy`, `Pillow`. Optional WhisperX: `pip install "soctra[align]"`.
+- Arabic/Darija: `ar-MA` normalizes to Whisper `ar` with `rtl=True`. Spoken words are preserved verbatim. Explicit `ar-MA` is recommended over `auto` for dialect recordings; inspect transcripts before final export.
 
 See `docs/MODE8_VOICE_STUDIO.md` for full documentation and troubleshooting.
