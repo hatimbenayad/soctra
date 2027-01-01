@@ -68,6 +68,8 @@ VALID_SCENE_TYPES = frozenset(
         "default_message_compose",
         "default_copy_send",
         "default_cta_tiles",
+        # Mode 8 (Voice Studio) caption scene
+        "voice_studio_caption",
     }
 )
 MIN_DIAGRAM_STEPS = 2
@@ -267,6 +269,7 @@ def render_video(
     source_video: Path | None = None,
     apple_accent: str | None = None,
     presenter_image: Path | None = None,
+    voice_studio_config: dict[str, Any] | None = None,
 ) -> Path:
     """Render a 1080x1920 Remotion video synced to Kokoro voice, keyword captions, and SFX."""
     if not scenes:
@@ -286,12 +289,14 @@ def render_video(
         "mode6",
         "visual",
         "nanobanana",
+        "mode8",
+        "voice_studio",
         "dark",
         "light",
     }:
         raise SoctraError(
             f"Unsupported theme_mode '{theme_mode}'. "
-            "Must be 'default', 'paper', 'swiss', 'ember', 'style2', 'apple', 'mode5', or 'mode6'."
+            "Must be 'default', 'paper', 'swiss', 'ember', 'style2', 'apple', 'mode5', 'mode6', or 'mode8'."
         )
     if fps is not None and fps not in {30, 60}:
         raise SoctraError(f"Unsupported fps '{fps}'. Must be 30 or 60.")
@@ -324,7 +329,7 @@ def render_video(
     caption_words = [cw.to_dict() for cw in classify_caption_keywords(word_objs, forced_keywords=forced_kws or None)]
     total_duration = float(timing_data.get("total_duration", voice_result.total_duration))
 
-    motion_profile = "apple" if theme_mode == "apple" else "default"
+    motion_profile = "apple" if theme_mode == "apple" else ("voice_studio" if theme_mode in {"mode8", "voice_studio"} else "default")
     sound_events = (
         validate_motion_rules(scenes, total_duration, motion_profile=motion_profile)
         if enforce_motion_rules
@@ -443,6 +448,8 @@ def render_video(
                 props["avatarRows"] = avatar_rows
         if apple_accent is not None:
             props["appleAccent"] = apple_accent
+        if voice_studio_config is not None:
+            props["voiceStudio"] = voice_studio_config
         props_path.write_text(json.dumps(props, indent=2, ensure_ascii=False), encoding="utf-8")
 
         cmd = [

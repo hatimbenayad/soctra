@@ -33,6 +33,7 @@ HOOK_SCENE_TYPES = frozenset(
         "default_grid_scan",
         "default_profile_stack",
         "default_message_compose",
+        "voice_studio_caption",
     }
 )
 DEFAULT_SCENE_TYPES = frozenset(
@@ -83,6 +84,8 @@ def _scene_has_visual(scene: SceneSpec) -> bool:
         or getattr(scene, "compare_left", None)
         or getattr(scene, "image_path", None)
     ):
+        return True
+    if scene.type == "voice_studio_caption":
         return True
     if scene.type in DEFAULT_SCENE_TYPES:
         return bool(
@@ -279,6 +282,11 @@ def validate_motion_rules(
     """Validate hard motion rules and emit sync-ready SoundEvents."""
     if not scenes:
         raise MotionRuleError("Cannot validate an empty scene list.")
+
+    # Mode 8 (Voice Studio) is audio-to-video with continuous captions on one background.
+    # It intentionally does not cut between scenes, so scene-cut rules don't apply.
+    if motion_profile == "voice_studio" or all(s.type == "voice_studio_caption" for s in scenes):
+        return []
 
     first = scenes[0]
     if first.start > 0.1 or first.type not in HOOK_SCENE_TYPES:

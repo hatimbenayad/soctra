@@ -108,6 +108,20 @@ from soctra.video_3d import (
     render_blender_3d_video,
 )
 from soctra.voice import synthesize_voice
+from soctra.voice_studio.jobs import VoiceStudioManager
+from soctra.voice_studio.models import (
+    CAPTION_PRESETS,
+    AlignedWord,
+    AudioMetadata,
+    BackgroundSpec,
+    CaptionSegment,
+    CaptionStyle,
+    VoiceJobStatus,
+    VoiceStudioProject,
+)
+from soctra.voice_studio.render import render_voice_studio_video
+from soctra.voice_studio.transcribe_align import transcribe_and_align
+from soctra.studio_server import run_studio_server
 
 __version__ = "0.9.1"
 
@@ -208,4 +222,16 @@ __all__ = [
     "transcribe_batch",
     "validate_motion_rules",
     "verify_rendered_motion",
+    "VoiceStudioManager",
+    "VoiceStudioProject",
+    "CaptionStyle",
+    "BackgroundSpec",
+    "CAPTION_PRESETS",
+    "AudioMetadata",
+    "AlignedWord",
+    "CaptionSegment",
+    "VoiceJobStatus",
+    "transcribe_and_align",
+    "render_voice_studio_video",
+    "run_studio_server",
 ]

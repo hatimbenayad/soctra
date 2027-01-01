@@ -11,6 +11,7 @@ import { DefaultTactileVideo } from "./styles/default/DefaultVideo";
 import { Mode5DeskVideo } from "./styles/mode5/Mode5Video";
 import { Mode6VisualVideo } from "./styles/mode6/Mode6Video";
 import { Style2Video } from "./styles/style2/Style2Video";
+import { Mode8VoiceStudioVideo } from "./styles/mode8/Mode8Video";
 import { getPalette, THEME } from "./theme";
 import type { ExplainerProps, SceneSpec } from "./types";
 
@@ -147,6 +148,9 @@ const Style1Video: React.FC<ExplainerProps> = ({
 };
 
 export const ExplainerVideo: React.FC<ExplainerProps> = (props) => {
+  if (props.themeMode === "mode8" || props.themeMode === "voice_studio") {
+    return <Mode8VoiceStudioVideo {...props} />;
+  }
   if (props.themeMode === "default") {
     return <DefaultTactileVideo {...props} />;
   }

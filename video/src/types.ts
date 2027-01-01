@@ -44,7 +44,8 @@ export type SceneType =
   | "default_profile_stack"
   | "default_message_compose"
   | "default_copy_send"
-  | "default_cta_tiles";
+  | "default_cta_tiles"
+  | "voice_studio_caption";
 
 export interface WordTiming {
   word: string;
@@ -141,6 +142,59 @@ export interface SceneSpec {
   imageMode?: "cutout" | "framed" | "full";
 }
 
+export interface VoiceStudioWord {
+  text: string;
+  start: number;
+  end: number;
+  confidence?: number | null;
+}
+
+export interface VoiceStudioSegment {
+  id: string;
+  start: number;
+  end: number;
+  text: string;
+  words: VoiceStudioWord[];
+}
+
+export interface VoiceStudioStyle {
+  preset?: string;
+  font_family?: string;
+  font_size?: number;
+  font_weight?: number;
+  text_color?: string;
+  highlight_color?: string;
+  outline_color?: string;
+  outline_width?: number;
+  shadow_depth?: number;
+  position?: "top" | "center" | "bottom" | string;
+  max_words_per_caption?: number;
+  background_enabled?: boolean;
+  background_color?: string;
+  background_opacity?: number;
+  animation?: "pop" | "highlight" | "karaoke" | "fade" | "bounce" | "none" | string;
+  direction?: "auto" | "ltr" | "rtl" | string;
+}
+
+export interface VoiceStudioBackground {
+  kind?: "solid" | "gradient" | "image" | "video" | "soctra_theme" | string;
+  color?: string;
+  gradient_from?: string;
+  gradient_to?: string;
+  gradient_angle?: number;
+  media_path?: string | null;
+  soctra_theme?: "paper_grid" | "dark_navy_grid" | "dark_ide" | "editorial_desk" | string;
+}
+
+export interface VoiceStudioRemotionConfig {
+  segments?: VoiceStudioSegment[];
+  words?: VoiceStudioWord[];
+  style?: VoiceStudioStyle;
+  background?: VoiceStudioBackground;
+  rtl?: boolean;
+  audioFile?: string;
+}
+
 export type ExplainerProps = {
   title: string;
   audioFile: string;
@@ -155,4 +209,5 @@ export type ExplainerProps = {
   scenes: SceneSpec[];
   words: WordTiming[];
   resolvedAssets?: Record<string, ResolvedAssetPayload>;
+  voiceStudio?: VoiceStudioRemotionConfig;
 };

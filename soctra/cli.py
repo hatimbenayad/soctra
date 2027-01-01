@@ -102,10 +102,139 @@ def _run_publish_command(publish_argv: Sequence[str]) -> int:
     return 1 if had_failure else 0
 
 
+def _build_studio_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="soctra studio",
+        description="Launch the local Soctra Studio web UI (Voice Studio / Mode 8).",
+    )
+    parser.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1).")
+    parser.add_argument("--port", type=int, default=8765, help="Bind port (default: 8765).")
+    parser.add_argument("--no-browser", action="store_true", help="Do not open browser automatically.")
+    parser.add_argument("--config", type=Path, default=None, help="Path to soctra.toml config file.")
+    return parser
+
+
+def _build_voice_studio_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="soctra voice-studio",
+        description="Turn your own voice recording into a captioned 1080x1920 MP4 (Mode 8).",
+    )
+    parser.add_argument("audio_path", type=Path, help="Path to your voice recording (MP3, WAV, M4A, AAC, FLAC).")
+    parser.add_argument("--language", default="auto", help="Language code or 'auto' (auto, en, es, ar).")
+    parser.add_argument("--model", dest="model_size", default="small", help="Whisper model size (default: small).")
+    parser.add_argument("--preset", default="bold_tiktok", help="Caption preset (default: bold_tiktok).")
+    parser.add_argument("--bg-type", dest="bg_type", default="gradient", help="Background type: solid, gradient, soctra_theme.")
+    parser.add_argument("--engine", default="ffmpeg", choices=["ffmpeg", "remotion", "auto"], help="Render engine.")
+    parser.add_argument("--output", dest="output", type=Path, default=None, help="Output MP4 path.")
+    parser.add_argument("--no-vad", action="store_true", help="Disable Silero VAD filtering.")
+    parser.add_argument("--use-whisperx", action=argparse.BooleanOptionalAction, default=True, help="Try WhisperX forced alignment when available.")
+    parser.add_argument("--fps", type=int, default=30, help="Frame rate (default: 30).")
+    parser.add_argument("--config", type=Path, default=None, help="Path to soctra.toml config file.")
+    return parser
+
+
+def _run_studio_command(argv: Sequence[str]) -> int:
+    parser = _build_studio_parser()
+    args = parser.parse_args(list(argv))
+    from soctra.studio_server import run_studio_server
+
+    try:
+        run_studio_server(
+            host=args.host,
+            port=args.port,
+            open_browser=not args.no_browser,
+            config_path=args.config,
+        )
+    except Exception as exc:
+        print(f"Soctra Studio failed: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+def _run_voice_studio_command(argv: Sequence[str]) -> int:
+    parser = _build_voice_studio_parser()
+    args = parser.parse_args(list(argv))
+
+    from soctra.voice_studio.captions import regroup_project_segments
+    from soctra.voice_studio.jobs import VoiceStudioManager
+    from soctra.voice_studio.models import CAPTION_PRESETS, BackgroundSpec, CaptionStyle
+    from soctra.voice_studio.render import render_voice_studio_video
+    from soctra.voice_studio.transcribe_align import transcribe_and_align
+
+    try:
+        cfg = load_config(config_path=args.config)
+        manager = VoiceStudioManager(
+            cache_dir=cfg.cache_dir,
+            output_dir=cfg.output_dir,
+            temp_dir=cfg.temp_dir,
+        )
+        if not args.audio_path.is_file():
+            raise SoctraError(f"Audio file not found: {args.audio_path}")
+        audio_data = args.audio_path.read_bytes()
+        project = manager.create_project_from_upload(args.audio_path.name, audio_data)
+
+        preset_key = args.preset if args.preset in CAPTION_PRESETS else "bold_tiktok"
+        project.style = CaptionStyle.from_preset(preset_key)
+        project.model_size = args.model_size
+        project.language = args.language
+        project.vad_filter = not args.no_vad
+
+        if args.bg_type in {"solid", "gradient", "soctra_theme"}:
+            project.background = BackgroundSpec(kind=args.bg_type)
+        manager._save_project(project)  # type: ignore[attr-defined]
+
+        def on_stage(stage: str, message: str) -> None:
+            print(f"[{stage}] {message}")
+
+        result = transcribe_and_align(
+            Path(project.audio.path),
+            temp_dir=manager.temp_dir,
+            language=args.language,
+            model_size=args.model_size,
+            vad_filter=not args.no_vad,
+            use_whisperx=bool(args.use_whisperx),
+            max_words_per_caption=project.style.max_words_per_caption,
+            on_stage=on_stage,
+        )
+        project.segments = result["segments"]
+        project.words = result["words"]
+        project.detected_language = result.get("detected_language")
+        project.rtl = bool(result.get("rtl"))
+        project.alignment_engine = result.get("alignment_engine")
+        project.alignment_warning = result.get("alignment_warning")
+        if project.alignment_warning:
+            print(f"Note: {project.alignment_warning}")
+
+        # Ensure regroup respects preset max_words_per_caption
+        project.segments = regroup_project_segments(project.words, max_words=project.style.max_words_per_caption)
+        manager._save_project(project)  # type: ignore[attr-defined]
+
+        output = args.output or (cfg.output_dir / "voice_studio" / f"{project.project_id}.mp4")
+        out_path = render_voice_studio_video(
+            project,
+            output,
+            engine=args.engine,
+            fps=args.fps,
+            on_stage=on_stage,
+        )
+        print(f"Done: {out_path}")
+        return 0
+    except SoctraError as exc:
+        print(f"Voice Studio failed: {exc}", file=sys.stderr)
+        return 1
+    except Exception as exc:
+        print(f"Voice Studio error: {exc}", file=sys.stderr)
+        return 1
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     raw_argv = list(sys.argv[1:] if argv is None else argv)
     if raw_argv and raw_argv[0] == "publish":
         return _run_publish_command(raw_argv[1:])
+    if raw_argv and raw_argv[0] == "studio":
+        return _run_studio_command(raw_argv[1:])
+    if raw_argv and raw_argv[0] == "voice-studio":
+        return _run_voice_studio_command(raw_argv[1:])
 
     parser = _build_parser()
     args = parser.parse_args(raw_argv)
