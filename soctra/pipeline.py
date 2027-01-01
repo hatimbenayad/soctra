@@ -60,8 +60,6 @@ class ScriptScene:
     compare_right: list[str] = field(default_factory=list)
     callouts: list[dict[str, str]] = field(default_factory=list)
     accent_color: str | None = None
-    talking_head_mode: str | None = None
-    transition: str | None = None
     visual_kind: str | None = None
     screen_kind: str | None = None
     ink_markup: str | None = None
@@ -170,8 +168,6 @@ def _render_and_verify(
     illustration_family: str | None,
     allow_mixed_families: bool,
     fps: int | None,
-    source_video: Path | None,
-    apple_accent: str | None,
     presenter_image: Path | None,
     avatar_bodies_image: Path | None,
     avatar_emotions_image: Path | None,
@@ -188,8 +184,6 @@ def _render_and_verify(
         illustration_family=illustration_family,
         allow_mixed_families=allow_mixed_families,
         fps=fps,
-        source_video=source_video,
-        apple_accent=apple_accent,
         presenter_image=presenter_image,
         avatar_bodies_image=avatar_bodies_image,
         avatar_emotions_image=avatar_emotions_image,
@@ -198,9 +192,7 @@ def _render_and_verify(
     _emit(on_progress, "extracting_frames", 0.85, "Extracting 0.5s check frames and verifying motion")
     check_frames = extract_interval_frames(video_path, out_dir / f"{stem}_frames", interval_sec=0.5)
     if verify_motion:
-        if theme_mode == "apple":
-            verify_rendered_motion(check_frames, min_mean_abs_diff=0.15)
-        elif theme_mode in {"mode5", "desk", "mode6", "visual", "nanobanana", "mode7", "creator"}:
+        if theme_mode in {"mode5", "desk", "mode6", "visual", "nanobanana", "mode7", "creator"}:
             verify_rendered_motion(check_frames, min_mean_abs_diff=0.25)
         else:
             verify_rendered_motion(check_frames)
@@ -229,8 +221,6 @@ def build_video_from_script(
     illustration_family: str | None = None,
     allow_mixed_families: bool = False,
     fps: int | None = None,
-    source_video: Path | None = None,
-    apple_accent: str | None = None,
     presenter_image: Path | None = None,
     avatar_bodies_image: Path | None = None,
     avatar_emotions_image: Path | None = None,
@@ -322,8 +312,6 @@ def build_video_from_script(
                 compare_right=scene.compare_right,
                 callouts=scene.callouts,
                 accent_color=scene.accent_color,
-                talking_head_mode=scene.talking_head_mode,
-                transition=scene.transition,
                 visual_kind=scene.visual_kind,
                 screen_kind=scene.screen_kind,
                 ink_markup=scene.ink_markup,
@@ -355,8 +343,6 @@ def build_video_from_script(
         illustration_family=illustration_family,
         allow_mixed_families=allow_mixed_families,
         fps=fps,
-        source_video=source_video,
-        apple_accent=apple_accent,
         presenter_image=presenter_image,
         avatar_bodies_image=avatar_bodies_image,
         avatar_emotions_image=avatar_emotions_image,
@@ -384,8 +370,6 @@ def build_video_from_recording(
     illustration_family: str | None = None,
     allow_mixed_families: bool = False,
     fps: int | None = None,
-    source_video: Path | None = None,
-    apple_accent: str | None = None,
     presenter_image: Path | None = None,
     avatar_bodies_image: Path | None = None,
     avatar_emotions_image: Path | None = None,
@@ -444,8 +428,6 @@ def build_video_from_recording(
         illustration_family=illustration_family,
         allow_mixed_families=allow_mixed_families,
         fps=fps,
-        source_video=source_video,
-        apple_accent=apple_accent,
         presenter_image=presenter_image,
         avatar_bodies_image=avatar_bodies_image,
         avatar_emotions_image=avatar_emotions_image,
@@ -464,7 +446,7 @@ def _find_reveal_time(words: list[WordTiming], reveal_word: str | None, seg_star
 
 
 def beats_to_script_scenes(beats: list[LoopBeat], *, pause_ms: int = 250) -> list[ScriptScene]:
-    """Map validated LoopBeats 1-to-1 into Paper & Ink ScriptScenes with answer pauses."""
+    """Map validated LoopBeats 1-to-1 into ScriptScenes with answer pauses."""
     out: list[ScriptScene] = []
     for idx, b in enumerate(beats):
         scene_type = b.scene_type

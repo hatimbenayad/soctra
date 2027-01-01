@@ -1,6 +1,6 @@
 ---
 name: mode8
-description: Create a Soctra Mode 8 (Voice Studio — Audio-to-Video) vertical 1080x1920 video OR direct any Soctra visual mode (Default, Modes 1-7) from the user's OWN voice recording, using faster-whisper + optional WhisperX alignment, Arabic/RTL BiDi support, and an interactive local Studio UI. Never re-synthesize the user's voice with TTS.
+description: Create a Soctra Mode 8 (Voice Studio — Audio-to-Video) vertical 1080x1920 video OR direct any Soctra visual mode (Default, Modes 2, 5, 6, 7) from the user's OWN voice recording, using faster-whisper + optional WhisperX alignment, Arabic/RTL BiDi support, and an interactive local Studio UI. Never re-synthesize the user's voice with TTS.
 ---
 
 # Mode 8 — Voice Studio (Audio-to-Video & Real-Voice Multi-Scene Bridge)
@@ -17,9 +17,9 @@ Mode 8 is **audio-to-video**: the user supplies **their own voice recording** (`
 
 ---
 
-## Workflow A: AI-Directed Multi-Scene Video from Your Own Voice (`Default`, `Mode 1`–`Mode 7`)
+## Workflow A: AI-Directed Multi-Scene Video from Your Own Voice (`Default`, `Mode 2`, `Mode 5`, `Mode 6`, `Mode 7`)
 
-Use this workflow whenever the user gives you **their voice recording + a subject** (and optionally a style such as `default`, `mode5`/`desk`, `mode6`/`visual`, `mode7`/`creator`, `apple`, `style2`, `paper`/`swiss`/`ember`) and wants a full multi-scene animated Reel synced to their real voice!
+Use this workflow whenever the user gives you **their voice recording + a subject** (and optionally a style such as `default`, `style2`, `mode5`/`desk`, `mode6`/`visual`, `mode7`/`creator`) and wants a full multi-scene animated Reel synced to their real voice!
 
 ### Step 1: Analyze the User's Voice to JSON Timestamps
 
@@ -48,10 +48,10 @@ Read `voice.segments` / `voice.words` (or the JSON output) carefully. For Darija
 
 ### Step 2: Storyboard Multi-Scene Visuals to Match What They Said
 
-Author `ScriptScene`s (with `narration` matching each portion of their transcript, OR `SceneSpec`s with exact `start`/`end` timestamps) using any Soctra mode (`default`, `mode1`–`mode7`).
+Author `ScriptScene`s (with `narration` matching each portion of their transcript, OR `SceneSpec`s with exact `start`/`end` timestamps) using any Soctra mode (`default`, `style2`, `mode5`, `mode6`, `mode7`).
 
 - For `mode7` (`creator`), set `avatar_pose`, `highlight_lines`, `insert_lines`, `code_annotations`, etc., just like Kokoro-voiced Mode 7 — the Mode 7 presenter head still lip-syncs directly to your real recording's `words`!
-- Arabic / Darija captions in **Default and Modes 1–7** automatically switch to RTL-safe BiDi layout (`Cairo` font, `dir="rtl"`, inline spans) when Arabic characters are present.
+- Arabic / Darija captions in **Default, Mode 2, Mode 5, Mode 6, and Mode 7** automatically switch to RTL-safe BiDi layout (`Cairo` font, `dir="rtl"`, inline spans) when Arabic characters are present.
 
 ### Step 3: Build Video Without Kokoro TTS
 
@@ -82,7 +82,7 @@ result = build_video_from_recording(
     output_dir=Path("output/demo"),
     voice_result=voice,             # or pass audio_path=Path("my_voice.mp3") directly
     stem="my_reel",
-    theme_mode="mode7",             # default | paper | swiss | ember | style2 | apple | mode5 | mode6 | mode7
+    theme_mode="mode7",             # default | style2 | mode5 | mode6 | mode7
 )
 ```
 

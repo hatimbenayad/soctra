@@ -6,7 +6,6 @@ from unittest.mock import patch
 
 import pytest
 
-from soctra.apple_plan import load_apple_plan
 from soctra.models import AudioConfig, SoctraConfig, VoiceResult, VoiceSegment, WordTiming
 from soctra.motion_check import validate_motion_rules
 from soctra.pipeline import ScriptScene, build_video_from_script
@@ -207,23 +206,6 @@ def test_render_video_stages_mode5_and_optional_presenter_image(tmp_path: Path) 
 
     assert captured["themeMode"] == "mode5"
     assert captured["presenterImage"].startswith("staged_pres_")
-
-
-def test_load_plan_supports_mode5_and_optional_presenter(tmp_path: Path) -> None:
-    plan_file = tmp_path / "desk.json"
-    plan_file.write_text(
-        json.dumps(
-            {
-                "title": "Mode 5 Test",
-                "theme_mode": "mode5",
-                "scenes": [{"type": "desk_strike_swap", "title": "SOCTRA", "narration": "Local AI."}],
-            }
-        ),
-        encoding="utf-8",
-    )
-    plan = load_apple_plan(plan_file)
-    assert plan.theme_mode == "mode5"
-    assert plan.presenter_image is None
 
 
 def test_mode5_dynamic_subject_props_serialize_cleanly() -> None:

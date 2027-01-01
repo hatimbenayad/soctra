@@ -62,7 +62,7 @@ def test_build_video_from_script_syncs_scenes_and_requires_approval(
     events: list[PipelineStatus] = []
     scenes = [
         ScriptScene(type="kinetic_text", title="First", narration="Scene one.", icon="zap", body=["Point A"]),
-        ScriptScene(type="code", title="Second", narration="Scene two.", code="x = 1", language="py"),
+        ScriptScene(type="diagram", title="Second", narration="Scene two.", steps=["Step A", "Step B"]),
     ]
     res = build_video_from_script(
         title="My Short",

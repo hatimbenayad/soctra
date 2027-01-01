@@ -78,53 +78,6 @@ _EVENT_VARIANT_POOLS: dict[str, tuple[str, ...]] = {
     ),
 }
 
-_APPLE_EVENT_VARIANT_POOLS: dict[str, tuple[str, ...]] = {
-    "transition": (
-        "whoosh-fast-soft",
-        "whoosh-medium-soft",
-        "swish-medium",
-    ),
-    "element_appear": (
-        "click-tap-soft",
-        "click-hover-soft",
-        "shimmer-short-soft",
-    ),
-    "number_count": (
-        "data-tick",
-        "click-tap-soft",
-        "tone-ding-mid",
-    ),
-    "warning": (
-        "notification-attention-soft",
-        "click-tap-soft",
-    ),
-    "reveal": (
-        "shimmer-short-soft",
-        "whoosh-fast-soft",
-        "impact-light-soft",
-    ),
-    "keyword_pop": (
-        "click-hover-soft",
-        "click-tap-soft",
-    ),
-    "keystroke": (
-        "keyboard-letter-soft",
-        "click-tap-soft",
-    ),
-    "end_sting": (
-        "sting-minimal-short",
-        "sting-airy-short",
-    ),
-    "loop_open": (
-        "riser-1s-soft",
-        "data-tick",
-    ),
-    "loop_reveal": (
-        "shimmer-short-soft",
-        "impact-light-soft",
-    ),
-}
-
 _DESK_EVENT_VARIANT_POOLS: dict[str, tuple[str, ...]] = {
     "transition": (
         "swish-medium",
@@ -407,11 +360,7 @@ def plan_sound_cues(
     """Select, rotate, throttle, and sync-align SFX cues relative to voice loudness."""
     by_id = {entry.id: entry for entry in catalogue}
     min_micro_gap = _DENSITY_MIN_GAP_SEC.get(density, 0.45)
-    if profile == "apple":
-        min_micro_gap = max(min_micro_gap, 0.85)
-    if profile == "apple":
-        pools = _APPLE_EVENT_VARIANT_POOLS
-    elif profile == "desk":
+    if profile == "desk":
         pools = _DESK_EVENT_VARIANT_POOLS
     elif profile == "creator":
         pools = _CREATOR_EVENT_VARIANT_POOLS

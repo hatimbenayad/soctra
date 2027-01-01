@@ -14,7 +14,7 @@ Use this skill when the user invokes `/soctra-analyze-ref` or shares a reference
    - If given a raw video file (`.mp4`, `.mov`, `.webm`), Soctra invokes the optional `rea-video` CLI (`shell=False`) to produce `VIDEO.md` and extract `RefVideoReport` (shot count, average/min/max shot duration, production-method mix, OCR cues, and recommended Soctra mode).
 2. **Translate structure into an original Soctra plan**:
    - Use the pacing metrics (`avg_shot_duration`, beat cadence) to tune scene lengths and `soctra.motion_check` rules.
-   - Map `suggested_mode` (`mode5`, `apple`, `style2`, `paper`, or `mode3`) to the corresponding `/mode1`–`/mode5` skill.
+   - Map `suggested_mode` (`mode5`, `mode6`, `mode7`, `style2`, or `default`) to the corresponding `/default-mode`, `/mode2`, `/mode5`, `/mode6`, or `/mode7` skill.
 
 ## Strict Copyright & Safety Guardrails
 - **Structure and pacing only**: Never copy another creator's footage, voice, music, avatar, brand marks, or exact wording.

@@ -4,23 +4,8 @@ export type SceneType =
   | "kinetic_text"
   | "big_number"
   | "diagram"
-  | "code"
-  | "terminal"
   | "split"
-  | "table"
-  | "list"
-  | "icon_grid"
-  | "quote"
-  | "chart"
-  | "popup"
-  | "panel"
   | "stat"
-  | "apple_hero"
-  | "apple_callout"
-  | "apple_stat"
-  | "apple_compare"
-  | "apple_mockup"
-  | "apple_outro"
   | "desk_strike_swap"
   | "desk_repo_card"
   | "desk_monitor"
@@ -167,8 +152,6 @@ export interface SceneSpec {
   quoteAuthor?: string;
   callouts?: CalloutItem[];
   accentColor?: "blue" | "purple" | "amber" | "silver" | "electric" | "coral" | "emerald" | "gold" | "violet";
-  talkingHeadMode?: "full" | "pip_top" | "pip_corner" | "hidden";
-  transition?: "focus_fade" | "match_zoom" | "mask_wipe";
   visualKind?: "none" | "icon" | "screenshot" | "badge_grid" | "chart" | "orb";
   screenKind?: "app" | "code" | "inbox" | "chart" | "calendar" | "screenshot";
   inkMarkup?: "auto" | "strike" | "circle" | "underline" | "double_underline" | "cross_x" | "arrow" | "none";
@@ -244,7 +227,6 @@ export type ExplainerProps = {
   totalDuration: number;
   themeMode: ThemeMode;
   fps?: number;
-  sourceVideo?: string;
   presenterImage?: string;
   avatarCols?: number;
   avatarRows?: number;
@@ -254,7 +236,6 @@ export type ExplainerProps = {
   avatarEmotionsImage?: string;
   avatarEmotionsCols?: number;
   avatarEmotionsRows?: number;
-  appleAccent?: "blue" | "purple" | "amber" | "silver";
   scenes: SceneSpec[];
   words: WordTiming[];
   resolvedAssets?: Record<string, ResolvedAssetPayload>;

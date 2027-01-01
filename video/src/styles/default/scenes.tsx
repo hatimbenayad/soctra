@@ -823,7 +823,7 @@ const GridScanScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
     : ["Transcribe", "Voiceover", "Sound Mix", "Render 9:16"];
   const quotes = scene.body?.length
     ? scene.body.slice(0, 4)
-    : ["faster-whisper CPU", "Kokoro-82M 24kHz", "Wyzowl CC0 SFX", "Remotion + Blender"];
+    : ["faster-whisper CPU", "Kokoro-82M 24kHz", "Wyzowl CC0 SFX", "Remotion 9:16"];
 
   const scanStart = Math.round(fps * 1.15);
   const magX = interpolate(frame, [scanStart, scanStart + 28], [160, 680], CLAMP);
@@ -1454,21 +1454,16 @@ export const DefaultSceneRenderer: React.FC<{ scene: SceneSpec }> = ({ scene }) 
     case "default_cartridge":
       return <CartridgeScene scene={scene} />;
     case "default_command_palette":
-    case "terminal":
-    case "code":
       return <CommandPaletteScene scene={scene} />;
     case "default_url_extract":
       return <UrlExtractScene scene={scene} />;
     case "default_grid_scan":
     case "diagram":
-    case "icon_grid":
       return <GridScanScene scene={scene} />;
     case "default_profile_stack":
-    case "list":
-    case "table":
+    case "split":
       return <ProfileStackScene scene={scene} />;
     case "default_message_compose":
-    case "quote":
       return <MessageComposeScene scene={scene} />;
     case "default_copy_send":
       return <CopySendScene scene={scene} />;
@@ -1478,8 +1473,6 @@ export const DefaultSceneRenderer: React.FC<{ scene: SceneSpec }> = ({ scene }) 
     case "stat":
       return <MinimalStatScene scene={scene} />;
     case "kinetic_text":
-    case "popup":
-    case "panel":
     default:
       return <ProfileStackScene scene={scene} />;
   }

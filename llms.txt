@@ -7,7 +7,7 @@
 - **Repository:** https://github.com/hatimbenayad/soctra
 - **Category:** Local AI Video Generator / Self-Hosted Short-Form Video Automation / Open-Source AI Content Engine
 - **License:** MIT License (`LICENSE`)
-- **Primary Language & Runtime:** Python 3.11+, TypeScript/React (Remotion 4), Node.js 18+, FFmpeg, optional Blender 5.x
+- **Primary Language & Runtime:** Python 3.11+, TypeScript/React (Remotion 4), Node.js 18+, FFmpeg
 
 ## Core Capabilities
 - **Local Video Transcription (`soctra.api`, `soctra.media`, `soctra.transcriber`):** Transcribes YouTube, Instagram, TikTok, and X URLs using `yt-dlp` and local `faster-whisper` with Silero VAD, disk caching, batch queueing, and `.txt`, `.md`, `.srt`, `.json` export.
@@ -23,26 +23,26 @@
   - `faster-whisper` (CTranslate2 Whisper: `tiny` to `large-v3`, `turbo`, `distil-*`; default `small`, CPU `int8`) + Silero VAD
   - `Kokoro-82M` (Apache 2.0, `kokoro-v1.0.onnx` + `voices-v1.0.bin`)
   - Optional local `rembg` for Mode 6 background removal (falls back to pure Pillow/NumPy floodfill)
-- **Runs Offline (after initial package/weight caching):** Voiceover synthesis, CC0 SFX mixing, script loop validation, local background removal, Motion QA, Blender 3D rendering, and Remotion rendering (once fonts/Chromium are cached).
-- **Requires Internet:** Initial model/package/font downloads, remote URL transcription via `yt-dlp`, multi-platform discovery (`soctra discover`), optional Mode 6 Nano Banana cloud image generation, optional Poly Haven/Poly Pizza 3D asset lookups, and social publishing.
+- **Runs Offline (after initial package/weight caching):** Voiceover synthesis, CC0 SFX mixing, script loop validation, local background removal, Motion QA, and Remotion rendering (once fonts/Chromium are cached).
+- **Requires Internet:** Initial model/package/font downloads, remote URL transcription via `yt-dlp`, multi-platform discovery (`soctra discover`), optional Mode 6 Nano Banana cloud image generation, and social publishing.
 
 ## Supported Video Formats
 - **Output:** Vertical 9:16 `1080x1920` MP4 (H.264/AAC), 30 fps default (60 fps optional in Remotion modes), compatible with TikTok, Instagram Reels, and YouTube Shorts.
 
 ## Six Production Modes
-1. **Mode 1 (`paper` [default], `swiss`, `ember` — `video/src/`):** Cardless Editorial Motion with oversized typography, 4-layer stage, SVG reveals, and keyword captions.
+1. **Default (`default` — `video/src/styles/default/`):** Minimalist Tactile Motion with crisp off-white & deep blue square-grid UI animations, cursor/pencil motion, and synced SFX.
 2. **Mode 2 (`style2` — `video/src/styles/style2/`):** Swiss Minimalist Editorial with off-white canvas, mixed-weight typography, coral starbursts, and floating device mockups.
-3. **Mode 3 (`soctra.video_3d` + local Blender 5.x via `ahujasid/mcp-for-blender`):** Stylized 3D animated videos rendered locally with Blender EEVEE and composited with Kokoro audio and ASS captions.
-4. **Mode 4 (`apple` — `video/src/styles/apple/`, `soctra/apple_plan.py`):** Apple Keynote / Product Reveal with high-contrast dark/light themes, physics springs, 3D-tilted mockups, and optional talking-head footage.
-5. **Mode 5 (`mode5` / `desk` — `video/src/styles/mode5/`):** Dynamic Editorial Desk with graph-paper canvas, top-anchored mixed `Inter` + italic `Instrument Serif` captions, animated red-ink SVG markup, subject-driven monitor/terminal/diagram cutouts, and marker/keyboard SFX.
-6. **Mode 6 (`mode6` / `visual` / `nanobanana` — `video/src/styles/mode6/`, `soctra/image_prep.py`):** Visual Storyteller rendering user-provided local PNG/JPG images or optional cloud-generated Nano Banana artwork with automatic local transparent PNG cutouts and Ken Burns motion.
+3. **Mode 5 (`mode5` / `desk` — `video/src/styles/mode5/`):** Dynamic Editorial Desk with graph-paper canvas, top-anchored mixed `Inter` + italic `Instrument Serif` captions, animated red-ink SVG markup, subject-driven monitor/terminal/diagram cutouts, and marker/keyboard SFX.
+4. **Mode 6 (`mode6` / `visual` / `nanobanana` — `video/src/styles/mode6/`, `soctra/image_prep.py`):** Visual Storyteller rendering user-provided local PNG/JPG images or optional cloud-generated Nano Banana artwork with automatic local transparent PNG cutouts and Ken Burns motion.
+5. **Mode 7 (`mode7` / `creator` — `video/src/styles/mode7/`, `soctra/avatar.py`):** Creator mode combining a waist-up lip-synced presenter avatar (multi-pose/emotion sprites) with light graph-paper hooks and dark-IDE code walkthroughs.
+6. **Mode 8 (`mode8` / `voice_studio` — `soctra/voice_studio/`, `soctra/studio_ui/`):** Voice Studio audio-to-video pipeline & real-voice bridge (`build_video_from_recording`), preserving your real spoken voice across captions-only Studio renders or any visual mode with faster-whisper, optional WhisperX alignment, and Arabic/RTL BiDi support.
 
 ## Dependencies & Optional Integrations
 - **Python Core (`pyproject.toml`):** `yt-dlp>=2024.1.1`, `faster-whisper>=1.0.0`, `numpy>=1.26.0`, `Pillow>=10.0.0`, `httpx>=0.27.0`
 - **Python Optional Extras:** `[dev]` (`pytest`), `[voice]` (`kokoro-onnx`), `[publish]` (`keyring`, `praw`)
 - **Node Renderer (`video/package.json`):** `remotion`, `@remotion/cli`, `@remotion/google-fonts`, `@remotion/layout-utils`, `@remotion/paths`, `react`, `lucide-react`, `@iconify-json/ph`, `@iconify-json/tabler`, `svgo`
 - **System Tools:** `ffmpeg`, `yt-dlp`, Node.js 18+
-- **Optional External Tools:** Blender Desktop 5.x + `ahujasid/mcp-for-blender` (Mode 3), `Agent-Reach` (`soctra discover`), `rea-video` (`soctra analyze-ref`), Nano Banana (`image-generator` agent tool for Mode 6)
+- **Optional External Tools:** `Agent-Reach` (`soctra discover`), `rea-video` (`soctra analyze-ref`), Nano Banana (`image-generator` agent tool for Mode 6)
 
 ## Installation
 ```bash

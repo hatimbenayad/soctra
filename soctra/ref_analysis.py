@@ -46,7 +46,7 @@ class RefVideoReport:
     max_shot_duration: float
     methods: dict[str, int]
     shots: list[RefShot] = field(default_factory=list)
-    suggested_mode: str = "paper"
+    suggested_mode: str = "default"
     raw_markdown: str = ""
 
 
@@ -84,14 +84,14 @@ def _canonical_method(raw: str) -> str:
 
 def _suggest_soctra_mode(methods: dict[str, int], avg_shot: float, raw_lower: str) -> str:
     if methods.get("3d", 0) > 0:
-        return "mode3"
+        return "mode6"
     if methods.get("desk", 0) > 0 or any(k in raw_lower for k in ("graph paper", "red ink", "whiteboard", "desk")):
         return "mode5"
-    if any(k in raw_lower for k in ("keynote", "product reveal", "dark mode", "3d mockup", "talking head")):
-        return "apple"
+    if any(k in raw_lower for k in ("code walkthrough", "creator", "presenter", "meme hook")):
+        return "mode7"
     if methods.get("coded", 0) >= max(methods.values(), default=0) and avg_shot > 0 and avg_shot <= 3.0:
         return "style2"
-    return "paper"
+    return "default"
 
 
 def parse_video_md(content: str, *, source: str = "") -> RefVideoReport:

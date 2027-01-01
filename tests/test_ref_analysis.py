@@ -36,14 +36,14 @@ def test_parse_video_md_extracts_shots_pacing_and_suggests_mode5() -> None:
     assert report.shots[1].ocr_text == "pip install soctra"
 
 
-def test_parse_video_md_suggests_apple_mode_for_keynote_style() -> None:
+def test_parse_video_md_suggests_creator_mode_for_walkthrough_style() -> None:
     md = """
-- 0s - 3s: Product reveal keynote hero (coded)
-- 3s - 7s: Dark mode 3D mockup callout (coded)
+- 0s - 3s: Creator presenter intro (coded)
+- 3s - 7s: Dark IDE code walkthrough (coded)
 """
     report = parse_video_md(md)
     assert report.shot_count == 2
-    assert report.suggested_mode == "apple"
+    assert report.suggested_mode == "mode7"
 
 
 def test_analyze_reference_video_parses_existing_md_without_external_tool(tmp_path: Path) -> None:

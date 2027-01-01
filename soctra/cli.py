@@ -19,7 +19,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "targets",
         nargs="+",
-        help="Video URLs, 'update-ytdlp', 'render-plan <plan.json>', 'discover <source> <query>', or 'analyze-ref <path>'.",
+        help="Video URLs, 'update-ytdlp', 'discover <source> <query>', 'analyze-ref <path>', 'studio', 'voice-studio <audio>', or 'voice-analyze <audio>'.",
     )
     parser.add_argument("--config", type=Path, default=None, help="Path to soctra.toml config file.")
     parser.add_argument("--model", dest="model_size", default=None, help="Whisper model size (default: small).")
@@ -324,18 +324,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         stream = sys.stdout if ok else sys.stderr
         print(message, file=stream)
         return 0 if ok else 1
-
-    if len(args.targets) == 2 and args.targets[0] == "render-plan":
-        from soctra.apple_plan import render_apple_plan
-
-        try:
-            cfg = load_config(config_path=args.config)
-            res = render_apple_plan(Path(args.targets[1]), output_dir=args.output_dir, fps=args.fps, config=cfg)
-            print(f"Rendered video: {res.video_path}")
-            return 0
-        except SoctraError as exc:
-            print(f"Render failed: {exc}", file=sys.stderr)
-            return 1
 
     if len(args.targets) >= 3 and args.targets[0] == "discover":
         from soctra.discovery import discover_topics, discovery_items_to_facts

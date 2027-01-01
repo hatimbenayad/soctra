@@ -18,7 +18,7 @@
 
 ## Overview
 
-Soctra is a **local AI video generator** and **short-form video automation** pipeline built in Python, React (Remotion), and Blender. It turns topics, GitHub repositories, or reference social videos into finished **1080 × 1920** vertical MP4 videos with local transcription, fact-grounded script validation, neural AI voiceovers, synced CC0 sound effects, animated keyword captions, automated motion QA, and a mandatory human approval gate.
+Soctra is a **local AI video generator** and **short-form video automation** pipeline built in Python and React (Remotion). It turns topics, GitHub repositories, voice recordings, or reference social videos into finished **1080 × 1920** vertical MP4 videos with local transcription, fact-grounded script validation, neural AI voiceovers (or your own recording via Mode 8), synced CC0 sound effects, animated keyword captions, automated motion QA, and a mandatory human approval gate.
 
 Unlike cloud SaaS tools that charge monthly subscriptions for metered voiceovers and generic templates, Soctra is **MIT-licensed** and requires **no mandatory paid API keys**. You can run it as a Python library (`soctra.*`), a CLI (`soctra`), or an agent-driven workflow (`.agents/skills/`).
 
@@ -26,9 +26,9 @@ Unlike cloud SaaS tools that charge monthly subscriptions for metered voiceovers
 |---|---|---|
 | **License & Cost** | Proprietary, $30–$100+/mo | **MIT License, $0** (no mandatory paid APIs) |
 | **Speech-to-Text** | Metered cloud transcription | **Local `faster-whisper`** + Silero VAD + disk cache |
-| **AI Voiceover (TTS)** | Metered cloud voice API | **Local Kokoro-82M** (Apache 2.0, CPU, word timestamps) |
+| **AI Voiceover (TTS)** | Metered cloud voice API | **Local Kokoro-82M** (Apache 2.0, CPU, word timestamps) or **Real Voice (Mode 8)** |
 | **Sound Design** | Manual or paid stock | **Local Wyzowl CC0-1.0 SFX** + sync-point ducking |
-| **Visual Production** | 1–2 generic caption templates | **6 isolated `1080×1920` modes** (Remotion + Blender 3D) |
+| **Visual Production** | 1–2 generic caption templates | **6 isolated `1080×1920` Remotion modes** |
 | **Publishing Safety** | Auto-post black box | **Draft-first publishing**, idempotency ledger & human approval gate |
 
 ---
@@ -52,13 +52,11 @@ Every mode is isolated so you can switch visual direction per video without chan
 | Mode | `theme_mode` / Engine | Visual Aesthetic & Capabilities | Best For |
 |---|---|---|---|
 | **Default** | `default` *(default)*<br />(`video/src/styles/default/`) | **Minimalist Tactile Motion** — crisp white (`#FAFAF9`), black (`#111318`), and deep dark-blue (`#1E3A8A`) square-grid aesthetic with selective dark-navy flips, blur-to-sharp mixed `Inter` + italic `Instrument Serif` headers, 10 interactive UI animations (phone scroll, window clicks, cartridge dock, slash command, 2×2 scan, live pencil, `Copy → Copied`, keycap tiles), and an optional corner avatar sticker (`presenter_image` — omit if you don't want one). | Clean, high-retention product & tech explainers, repo showcases. |
-| **Mode 1** | `paper`, `swiss`, `ember`<br />(`video/src/`) | **Cardless Editorial Motion** — oversized typography, 4-layer living stage (spotlight, parallax ghost type, grain, vignette), SVG reveals, safe-zone keyword captions. | Developer explainers, repo spotlights, fast hooks. |
 | **Mode 2** | `style2`<br />(`video/src/styles/style2/`) | **Swiss Minimalist Editorial** — off-white canvas, mixed-weight typography, coral starbursts, thin grids, floating browser and smartphone mockups. | Design-led tech breakdowns, tool launches. |
-| **Mode 3** | `soctra.video_3d` + local Blender 5.x<br />(`ahujasid/mcp-for-blender`) | **Stylized 3D Animated Videos** — low-poly toy-proportioned characters, 3D room sets, multi-camera cuts, GPU EEVEE rendering, ASS word-highlighted captions via `ffmpeg`. | 3D cartoon skits, character dialogues, visual storytelling. |
-| **Mode 4** | `apple`<br />(`video/src/styles/apple/`, `soctra/apple_plan.py`) | **Apple Keynote / Product Reveal** — Obsidian Dark / Alabaster Light contrast, physics springs, 3D-tilted mockups, specular sweeps, animated callouts, optional talking-head footage. | Product reveals, feature launches, sleek vertical edits. |
 | **Mode 5** | `mode5` / `desk`<br />(`video/src/styles/mode5/`) | **Dynamic Editorial Desk** — warm ivory graph-paper canvas, top-anchored `Inter` + crimson italic `Instrument Serif` captions, animated red-ink SVG markup, subject-driven monitor/terminal/diagram cutouts, marker & keyboard SFX, optional presenter avatar. *(Shown in demo above.)* | Whiteboard breakdowns, architecture & repo deep dives. |
 | **Mode 6** | `mode6` / `visual` / `nanobanana`<br />(`video/src/styles/mode6/`, `soctra/image_prep.py`) | **Visual Storyteller & Cutouts** — renders custom high-resolution artwork per scene with automatic local transparent PNG cutout removal (`rembg` with Pillow/NumPy floodfill fallback), studio backdrops, and Ken Burns motion. Accepts any local PNG/JPG images or optional Nano Banana AI artwork. | Concept explainers, product spotlights, illustration-led stories. |
-| **Mode 8 — Voice Studio** | `mode8` / `voice_studio`<br />(`soctra/voice_studio/`, `soctra/studio_ui/`, `video/src/styles/mode8/`) | **Audio-to-Video Voice Studio** — upload your own voice recording (MP3, WAV, M4A, AAC, FLAC), transcribe locally with `faster-whisper` + Silero VAD (optional `whisperx` forced alignment with automatic fallback), edit segments/words interactively, choose 6 caption presets, style backgrounds, and preview live in 9:16 with Arabic/RTL support. **Your original voice is never re-synthesized.** | Podcasters, creators with recorded voice memos/voiceovers, multilingual & Arabic/Darija short-form videos. |
+| **Mode 7 — Creator** | `mode7` / `creator`<br />(`video/src/styles/mode7/`, `soctra/avatar.py`) | **Hybrid Waist-Up Presenter + Dark IDE Walkthrough** — combines a lip-synced waist-up character avatar (multi-pose & emotion sprites via `avatar_bodies_image` / `avatar_emotions_image`) on a crisp white graph-paper canvas with dark-mode annotated code walkthroughs (`highlight_lines`, `insert_lines`, `code_annotations`), UI zoom cards, and comic impact stamps. | Developer tutorials, live code walkthroughs, personality-led explainers. |
+| **Mode 8 — Voice Studio** | `mode8` / `voice_studio`<br />(`soctra/voice_studio/`, `soctra/studio_ui/`, `video/src/styles/mode8/`) | **Audio-to-Video Voice Studio & Bridge** — upload your own voice recording (MP3, WAV, M4A, AAC, FLAC), transcribe locally with `faster-whisper` + Silero VAD (optional `whisperx` forced alignment with automatic fallback), edit segments/words interactively, render captions-only Studio videos or drive any visual mode (`build_video_from_recording`) with Arabic/RTL BiDi support. **Your original voice is never re-synthesized.** | Podcasters, creators with recorded voiceovers, multilingual & Arabic/Darija short-form videos. |
 
 Theme palettes and isolated style modules live under [`video/src/theme.ts`](video/src/theme.ts) and [`video/src/styles/`](video/src/styles/).
 
@@ -68,12 +66,12 @@ Theme palettes and isolated style modules live under [`video/src/theme.ts`](vide
 
 ```mermaid
 flowchart TD
-    A["Topic / Source Material<br/>Video URLs, GitHub Repos, or Notes"] --> B["Research & Transcription<br/>yt-dlp + faster-whisper (Silero VAD) + local cache<br/>+ optional Agent-Reach / browser research"]
+    A["Topic / Source Material<br/>Voice Recording, Video URLs, or GitHub Repos"] --> B["Research & Transcription<br/>yt-dlp + faster-whisper (Silero VAD) + local cache<br/>+ optional Agent-Reach / browser research"]
     B --> C["Script Generation & Open-Loop Validation<br/>Fact-grounded curiosity beats (soctra.loops)"]
-    C --> D["Voice Generation<br/>Local Kokoro-82M CPU TTS + word timestamps (soctra.voice)"]
+    C --> D["Voice Layer<br/>Local Kokoro-82M CPU TTS or Real Voice Recording (Mode 8)"]
     D --> E["Sound Design<br/>Local Wyzowl CC0 SFX on sync points + voice ducking (soctra.sfx)"]
     E --> F["Visual Production<br/>Keyword captions + 6 isolated 9:16 styles<br/>+ local cutout prep (soctra.image_prep)"]
-    F --> G["Remotion / Blender Rendering<br/>Remotion React (Modes 1, 2, 4, 5, 6) or Blender EEVEE (Mode 3)<br/>+ 0.5s frame-diff Motion QA (soctra.motion_check)"]
+    F --> G["Remotion Rendering & QA<br/>Remotion React (Default, Modes 2, 5, 6, 7, 8)<br/>+ 0.5s frame-diff Motion QA (soctra.motion_check)"]
     G --> H["Final 9:16 MP4 (1080×1920)<br/>Human Approval Gate + Draft-First Publishing (soctra.publish / soctra.publishers)"]
 ```
 
@@ -98,8 +96,7 @@ Soctra is designed for **offline AI video production** at its core, while keepin
 | **Sound Effects (`Wyzowl CC0`) & Mixing** | **Yes (100% local)** | Bundled in `assets/sfx/`; mixed locally via `ffmpeg`. |
 | **Open-Loop Validation & Motion QA** | **Yes (100% local)** | Pure Python + `ffmpeg` frame-diff verification. |
 | **Background Removal (`soctra.image_prep`)** | **Yes (100% local)** | Runs on CPU via optional `rembg` or built-in Pillow/NumPy floodfill. |
-| **Remotion Rendering (Modes 1, 2, 4, 5, 6)** | **Local render** *(fonts cached)* | Renders locally in headless Chromium; `@remotion/google-fonts` fetches web fonts on first bundle unless cached. |
-| **Blender 3D Rendering (Mode 3)** | **Yes (local Blender 5.x)** | Renders locally with EEVEE. Optional Poly Haven / Poly Pizza asset lookups require internet. |
+| **Remotion Rendering (Default, Modes 2, 5, 6, 7, 8)** | **Local render** *(fonts cached)* | Renders locally in headless Chromium; `@remotion/google-fonts` fetches web fonts on first bundle unless cached. |
 | **Mode 6 AI Image Generation (Nano Banana)** | **Optional cloud integration** | When using the `/mode6` agent skill, Nano Banana (`image-generator`) is an optional cloud-backed image generator. Mode 6 also works offline with any local PNG/JPG images you supply. |
 | **Topic Research & Publishing** | **Requires internet** | Downloading social URLs (`yt-dlp`), `soctra discover` (`Agent-Reach`), and uploading via `soctra publish` require internet access. |
 
@@ -135,38 +132,6 @@ pytest -v
 soctra "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 ```
 
-<details>
-<summary><strong>Optional: Set up Mode 3 (Local Blender 5.x GPU 3D rendering via MCP)</strong></summary>
-
-Mode 3 drives your local **Blender Desktop (5.x)** via [`ahujasid/mcp-for-blender`](https://github.com/ahujasid/mcp-for-blender) for GPU-accelerated EEVEE rendering and live viewport framing:
-
-```powershell
-python -m venv "$env:USERPROFILE\.mcp-for-blender\.venv"
-& "$env:USERPROFILE\.mcp-for-blender\.venv\Scripts\pip.exe" install mcp-for-blender
-& "$env:USERPROFILE\.mcp-for-blender\.venv\Scripts\mcp-for-blender.exe" install-addon
-```
-
-Configure the MCP server with safe mode enabled and telemetry disabled:
-
-```json
-{
-  "mcpServers": {
-    "blender": {
-      "command": "C:\\Users\\<you>\\.mcp-for-blender\\.venv\\Scripts\\mcp-for-blender.exe",
-      "args": [],
-      "env": {
-        "BLENDER_MCP_SAFE_MODE": "1",
-        "BLENDER_MCP_DISABLE_TELEMETRY": "1"
-      }
-    }
-  }
-}
-```
-
-> Skip optional paid/cloud tools (`render_cloud`, Meshy, Tripo) to keep Mode 3 free and local.
-
-</details>
-
 ---
 
 ## Usage Examples
@@ -197,7 +162,7 @@ scenes = [
     ),
 ]
 
-# theme_mode: "paper" | "swiss" | "ember" | "style2" | "apple" | "mode5" | "mode6"
+# theme_mode: "default" | "style2" | "mode5" | "mode6" | "mode7" | "mode8"
 result = build_video_from_script(
     "SOCTRA ENGINE",
     scenes,
@@ -208,26 +173,7 @@ result = build_video_from_script(
 # result.approved stays False until you inspect result.video_path and approve
 ```
 
-### 2. Render a Mode 4 Plan JSON via CLI
-```powershell
-soctra render-plan path/to/plan.json --fps 30 --output output/apple_demo
-```
-
-### 3. Composite a Mode 3 Blender 3D Render with Kokoro Voice & Captions
-```python
-from pathlib import Path
-from soctra import synthesize_voice, render_blender_3d_video
-
-voice = synthesize_voice(["Built locally in Blender with zero paid APIs."], output_dir=Path("output/3d"))
-final_mp4 = render_blender_3d_video(
-    clip_or_frames=Path("output/3d/frames"),  # PNG sequence or MP4 clip
-    voice_result=voice,
-    output_path=Path("output/3d/final.mp4"),
-    fps=30,
-)
-```
-
-### 4. Transcribe Social Video Links (CLI & Python API)
+### 2. Transcribe Social Video Links (CLI & Python API)
 ```powershell
 # Single or batch links (YouTube, Instagram, TikTok, X)
 soctra "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
@@ -251,7 +197,7 @@ statuses = transcribe_batch(
 )
 ```
 
-### 5. Safe Multi-Platform Publishing (Draft-First)
+### 3. Safe Multi-Platform Publishing (Draft-First)
 Stage or upload rendered 9:16 videos to **TikTok, Instagram Reels, X, and Reddit** with built-in idempotency (`.soctra_cache/publish_ledger.jsonl`), daily rate caps, randomized jitter, OS Keyring / env-var secret isolation, and fail-closed approval gates:
 ```powershell
 # Preflight dry-run across platforms (zero side effects)
@@ -264,7 +210,7 @@ soctra publish output/demo/final.mp4 --to tiktok,x,reddit --caption "..." --titl
 ```
 Secrets are never stored in `soctra.toml` — use OS Keyring (`pip install -e ".[publish]"`) or `SOCTRA_<PLATFORM>_<KEY>` environment variables (e.g. `SOCTRA_TIKTOK_ACCESS_TOKEN`).
 
-### 6. Mode 8 — Voice Studio (Your Own Voice Recording → Captioned 9:16 Video)
+### 4. Mode 8 — Voice Studio (Your Own Voice Recording → Captioned 9:16 Video)
 
 Transform your own voice recordings into professionally captioned short-form videos — no TTS, no synthetic voice, and no Kokoro voiceover replacement.
 
@@ -273,7 +219,7 @@ Transform your own voice recordings into professionally captioned short-form vid
 soctra studio
 # Optional flags: --host 127.0.0.1 --port 8765 --no-browser --config soctra.toml
 
-# Analyze your recording into JSON timestamps so your AI agent can build multi-scene Default/Mode 1-7 videos:
+# Analyze your recording into JSON timestamps so your AI agent can build multi-scene Default/Mode 2/5/6/7 videos:
 soctra voice-analyze recording.mp3 --language auto --model small --out output/recording.timing.json
 
 # Or run a one-shot captions-only Voice Studio render from your own audio file:
@@ -290,12 +236,12 @@ soctra voice-studio recording.mp3 \
 - **Local transcription**: `faster-whisper` + Silero VAD with native word timestamps. Optional `whisperx` forced alignment via `pip install "soctra[align]"` — automatically falls back to `faster-whisper` word timestamps if unavailable.
 - **Interactive Studio UI**: Upload dropzone, canvas waveform with seek & segment highlights, discrete stage stepper (no fake percentages), segment/word editor (Split, Merge, Re-align), 6 presets (`Classic`, `Bold TikTok`, `Word Highlight`, `Karaoke`, `Minimal Pro`, `Large Centered`), full style controls, backgrounds (`Solid`, `Gradient`, `Image`, `Video`, `Soctra Themes`), live 9:16 preview with safe-zone overlay, and FFmpeg or Remotion MP4 export.
 - **Arabic & RTL**: Auto-detects RTL scripts/languages with Cairo/Noto Sans Arabic fonts and proper bidi handling. Moroccan Darija uses Whisper `ar` model code (transcribed verbatim in spoken dialect, never translated).
-- **AI-Directed Multi-Scene Bridge (`build_video_from_recording`)**: Give your AI agent a voice recording + subject — it runs `soctra voice-analyze` / `voice_result_from_recording` to inspect your real spoken timestamps, authors multi-scene storyboards across **any** Soctra mode (`default`, `mode1`–`mode7` including Mode 7 presenter lip-sync & speech-ducked SFX), and renders 9:16 video using **your exact voice** with RTL-safe Arabic/Darija captions.
+- **AI-Directed Multi-Scene Bridge (`build_video_from_recording`)**: Give your AI agent a voice recording + subject — it runs `soctra voice-analyze` / `voice_result_from_recording` to inspect your real spoken timestamps, authors multi-scene storyboards across **any** Soctra mode (`default`, `style2`, `mode5`, `mode6`, `mode7` including Mode 7 presenter lip-sync & speech-ducked SFX), and renders 9:16 video using **your exact voice** with RTL-safe Arabic/Darija captions.
 - **Full guide**: [`docs/MODE8_VOICE_STUDIO.md`](docs/MODE8_VOICE_STUDIO.md) · Agent skill: `.agents/skills/mode8/SKILL.md`.
 
-### 7. Modular Agent Skills
+### 5. Modular Agent Skills
 Invoke any visual mode or research/analysis stage directly in your coding agent via `.agents/skills/`:
-- `/mode1` (`paper`/`swiss`/`ember`), `/mode2` (`style2`), `/mode3` (Blender 3D), `/mode4` (Apple Keynote + launch-video pacing), `/mode5` (Editorial Desk graph-paper), `/mode6` (Visual Storyteller + transparent cutouts).
+- `/default-mode` (`default`), `/mode2` (`style2`), `/mode5` (Editorial Desk graph-paper), `/mode6` (Visual Storyteller + transparent cutouts), `/mode7` (Hybrid Waist-Up Presenter + Dark IDE).
 - `/mode8` — Voice Studio (audio-to-video from your own voice recording with local transcription & live Studio UI).
 - `/soctra-research` — multi-platform discovery (`soctra discover <reddit|x|youtube|github|web> <query>`) + budgeted Instagram Reels.
 - `/soctra-analyze-ref` — shot-by-shot reference video pacing forensics (`soctra analyze-ref <video_or_VIDEO.md>`).
@@ -351,12 +297,6 @@ pause_ms = 250            # 0 to 1000 ms pause before reveals
 max_open_gap = 2          # 1 or 2 beats
 max_retries = 3
 
-[blender]
-width = 1080
-height = 1920
-fps = 30
-render_dir = "output/blender"
-
 [publish]
 draft_only = true         # fail-closed: never auto-publish live without approval
 max_posts_per_day = 2     # per-platform UTC daily cap
@@ -380,8 +320,8 @@ Soctra is built with **AI-DLC + Spec-Driven Development** — every module has a
 
 - [`docs/FAQ.md`](docs/FAQ.md) — Frequently asked questions (pricing, offline use, hardware, AI models, OpusClip comparison, commercial use)
 - [`llms.txt`](llms.txt) — Concise machine-readable project index for AI assistants and crawlers
-- [`soctra/`](soctra/) — Python engine (transcription, research, open-loop validator, Kokoro TTS, Wyzowl SFX mixer, motion QA, Remotion & Blender 3D pipelines, draft-first publishers)
-- [`video/`](video/) — Remotion React composition engine for Modes 1, 2, 4, 5, and 6
+- [`soctra/`](soctra/) — Python engine (transcription, research, open-loop validator, Kokoro TTS, Wyzowl SFX mixer, motion QA, Remotion pipelines, Mode 8 Voice Studio, draft-first publishers)
+- [`video/`](video/) — Remotion React composition engine for Default, Mode 2, Mode 5, Mode 6, Mode 7, and Mode 8
 - [`assets/`](assets/) — Local CC0 sound effects (`assets/sfx/`), curated visual library (`assets/library/`), and demo media (`assets/demo/`)
 - [`.agents/skills/soctra-content-engine/SKILL.md`](.agents/skills/soctra-content-engine/SKILL.md) — End-to-end agent operating manual
 - [`specs/`](specs/) — Unit specifications (`01` through `34`)
@@ -404,7 +344,6 @@ By default, Soctra runs **without any login or cookies**.
 - **`yt-dlp` outdated or downloads fail:** Social platforms change frequently — run `soctra update-ytdlp`.
 - **"No speech detected":** The video is silent, music-only, or speech-free; Silero VAD intentionally avoids hallucinated transcripts.
 - **Slow CPU transcription:** Switch `model_size = "tiny"` or `"base"` in `soctra.toml`.
-- **Blender MCP connection refused (Mode 3):** Open Blender Desktop 5.x and verify `MCP for Blender` is enabled (`N` sidebar → **MCP for Blender** → **Start MCP Server**).
 - **Private video / login required:** Private accounts cannot be accessed without authorization; Soctra reports a plain-language error without crashing.
 
 </details>
