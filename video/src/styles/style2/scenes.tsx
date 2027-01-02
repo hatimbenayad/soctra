@@ -2,7 +2,10 @@ import React from "react";
 import { fitText } from "@remotion/layout-utils";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { activeIndex } from "../../anim";
-import type { SceneSpec } from "../../types";
+import { ResolvedAssetIcon } from "../../components/ResolvedAssetIcon";
+import { CUSTOM_SCENE_REGISTRY } from "../../custom/registry";
+import { ComposableMotionScene } from "../../motion";
+import type { ResolvedAssetPayload, SceneSpec } from "../../types";
 import { maskRise, ruleDrawProgress, smoothSpring } from "./animations";
 import { CoralStarburst, GeometricFlow, ThinRule } from "./graphics";
 import { BrowserMockup, FloatingScreenshot, SmartphoneMockup } from "./media";
@@ -57,10 +60,16 @@ function autoBreakLines(text: string, maxPerLine = 3): string[] {
   return tokensToMarkedLines(tokenizeAndBreak(text, maxPerLine));
 }
 
-/** Layout 1: Centered full-screen mixed-weight statement + coral starburst. */
-const CenteredStatementScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
+/** Layout 1: Centered full-screen mixed-weight statement + coral starburst or resolved SVG asset. */
+const CenteredStatementScene: React.FC<{ scene: SceneSpec; resolvedAsset?: ResolvedAssetPayload }> = ({
+  scene,
+  resolvedAsset,
+}) => {
+  const { fps } = useVideoConfig();
   const lines = autoBreakLines(scene.title, 3);
   const size = lines.length >= 3 ? 96 : 114;
+  const revealFrame =
+    scene.revealTime !== undefined ? Math.max(0, Math.round((scene.revealTime - scene.start) * fps)) : undefined;
 
   return (
     <div
@@ -77,7 +86,18 @@ const CenteredStatementScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
       }}
     >
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 26 }}>
-        <CoralStarburst size={84} delay={0} />
+        {resolvedAsset?.svg ? (
+          <ResolvedAssetIcon
+            asset={resolvedAsset}
+            size={92}
+            color={STYLE2.colors.ink}
+            accentColor={STYLE2.colors.coral}
+            animation={scene.illustrationAnimation}
+            delayFrames={2}
+          />
+        ) : (
+          <CoralStarburst size={84} delay={0} />
+        )}
         {scene.badge ? <EditorialLabel text={scene.badge} delay={4} align="center" /> : null}
       </div>
 
@@ -87,6 +107,7 @@ const CenteredStatementScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
         delay={6}
         align="center"
         accentKeywords={scene.revealWord ? [scene.revealWord] : []}
+        revealFrame={revealFrame}
       />
 
       <div style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: 20 }}>
@@ -100,8 +121,14 @@ const CenteredStatementScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
 };
 
 /** Layout 2: Asymmetric editorial composition (top bar, left headline, offset right accent). */
-const AsymmetricEditorialScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
+const AsymmetricEditorialScene: React.FC<{ scene: SceneSpec; resolvedAsset?: ResolvedAssetPayload }> = ({
+  scene,
+  resolvedAsset,
+}) => {
+  const { fps } = useVideoConfig();
   const lines = autoBreakLines(scene.title, 2);
+  const revealFrame =
+    scene.revealTime !== undefined ? Math.max(0, Math.round((scene.revealTime - scene.start) * fps)) : undefined;
   return (
     <div
       style={{
@@ -118,7 +145,18 @@ const AsymmetricEditorialScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => 
       <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <EditorialLabel text={scene.badge || "EDITORIAL"} delay={0} />
-          <CoralStarburst size={62} delay={4} />
+          {resolvedAsset?.svg ? (
+            <ResolvedAssetIcon
+              asset={resolvedAsset}
+              size={68}
+              color={STYLE2.colors.ink}
+              accentColor={STYLE2.colors.coral}
+              animation={scene.illustrationAnimation}
+              delayFrames={4}
+            />
+          ) : (
+            <CoralStarburst size={62} delay={4} />
+          )}
         </div>
         <ThinRule delay={4} />
       </div>
@@ -129,6 +167,7 @@ const AsymmetricEditorialScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => 
         delay={6}
         align="left"
         accentKeywords={scene.revealWord ? [scene.revealWord] : []}
+        revealFrame={revealFrame}
       />
 
       <div style={{ paddingLeft: 180, display: "flex", flexDirection: "column", gap: 18 }}>
@@ -377,7 +416,39 @@ const VisualComparisonScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
   );
 };
 
-export const Style2SceneRenderer: React.FC<{ scene: SceneSpec; index: number }> = ({ scene, index }) => {
+export const Style2SceneRenderer: React.FC<{
+  scene: SceneSpec;
+  index: number;
+  resolvedAssets?: Record<string, ResolvedAssetPayload>;
+  audioEnvelope?: number[];
+}> = ({ scene, index, resolvedAssets, audioEnvelope }) => {
+  const resolvedAsset = scene.illustrationId ? resolvedAssets?.[scene.illustrationId] : undefined;
+  const fonts = loadStyle2Fonts();
+  if (scene.type === "custom_motion") {
+    const CustomComp = scene.customId ? CUSTOM_SCENE_REGISTRY[scene.customId] : undefined;
+    if (CustomComp) {
+      return <CustomComp scene={scene} resolvedAssets={resolvedAssets} audioEnvelope={audioEnvelope} />;
+    }
+    return (
+      <ComposableMotionScene
+        scene={scene}
+        resolvedAssets={resolvedAssets}
+        audioEnvelope={audioEnvelope}
+        palette={{
+          bg: STYLE2.colors.bg,
+          surface: STYLE2.colors.surface,
+          ink: STYLE2.colors.ink,
+          muted: STYLE2.colors.muted,
+          accent: STYLE2.colors.coral,
+          accentInk: STYLE2.colors.coralInk,
+          border: STYLE2.colors.hairline,
+          sansFont: fonts.display,
+          serifFont: fonts.sans,
+          monoFont: fonts.mono,
+        }}
+      />
+    );
+  }
   const layout = scene.layout;
   if (layout === "mockup" || scene.mockup || scene.screenshot) {
     return <MockupShowcaseScene scene={scene} />;
@@ -386,7 +457,7 @@ export const Style2SceneRenderer: React.FC<{ scene: SceneSpec; index: number }> 
     return <VisualComparisonScene scene={scene} />;
   }
   if (layout === "asymmetric") {
-    return <AsymmetricEditorialScene scene={scene} />;
+    return <AsymmetricEditorialScene scene={scene} resolvedAsset={resolvedAsset} />;
   }
   if (scene.type === "big_number" || scene.type === "stat") {
     return <OversizedStatScene scene={scene} />;
@@ -394,5 +465,9 @@ export const Style2SceneRenderer: React.FC<{ scene: SceneSpec; index: number }> 
   if (scene.type === "diagram") {
     return <ConceptDiagramScene scene={scene} />;
   }
-  return index % 2 === 0 ? <CenteredStatementScene scene={scene} /> : <AsymmetricEditorialScene scene={scene} />;
+  return index % 2 === 0 ? (
+    <CenteredStatementScene scene={scene} resolvedAsset={resolvedAsset} />
+  ) : (
+    <AsymmetricEditorialScene scene={scene} resolvedAsset={resolvedAsset} />
+  );
 };

@@ -1,6 +1,8 @@
 import React from "react";
+import { noise2D } from "@remotion/noise";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import type { WordTiming } from "../../types";
+import { sampleAudioEnergy } from "../../utils/audioEnvelope";
 import { AvatarSticker } from "./AvatarSticker";
 import { DEFAULT_COLORS, DEFAULT_LAYOUT } from "./theme";
 
@@ -12,6 +14,7 @@ export const TactileStage: React.FC<{
   avatarCols?: number;
   avatarRows?: number;
   words?: WordTiming[];
+  audioEnvelope?: number[];
   children: React.ReactNode;
 }> = ({
   dark = false,
@@ -21,18 +24,22 @@ export const TactileStage: React.FC<{
   avatarCols,
   avatarRows,
   words,
+  audioEnvelope,
   children,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const t = frame / Math.max(1, fps);
+  const energy = sampleAudioEnergy(audioEnvelope, frame, 0);
 
   const bg = dark ? DEFAULT_COLORS.bgDark : DEFAULT_COLORS.bgLight;
   const gridColor = dark ? DEFAULT_COLORS.gridDark : DEFAULT_COLORS.gridLight;
   const ambient = dark ? DEFAULT_COLORS.ambientDark : DEFAULT_COLORS.ambientLight;
 
-  // Very subtle ambient drift so no background frame is ever completely static
-  const driftX = Math.sin(frame / (fps * 2.4)) * 22;
-  const driftY = Math.cos(frame / (fps * 3.1)) * 18;
+  // Organic noise2D ambient drift + subtle vocal energy bloom.
+  const driftX = noise2D("def-amb-x", t * 0.25, 0.1) * 32;
+  const driftY = noise2D("def-amb-y", 0.3, t * 0.22) * 26;
+  const glowScale = 1 + energy * 0.14;
 
   const totalBars = Math.max(1, sceneCount);
 
@@ -61,6 +68,7 @@ export const TactileStage: React.FC<{
           height: 780,
           borderRadius: "50%",
           background: `radial-gradient(circle, ${ambient} 0%, transparent 70%)`,
+          transform: `scale(${glowScale.toFixed(3)})`,
           pointerEvents: "none",
         }}
       />
@@ -73,6 +81,7 @@ export const TactileStage: React.FC<{
           height: 760,
           borderRadius: "50%",
           background: `radial-gradient(circle, ${ambient} 0%, transparent 72%)`,
+          transform: `scale(${(1 + energy * 0.1).toFixed(3)})`,
           pointerEvents: "none",
         }}
       />
@@ -121,6 +130,7 @@ export const TactileStage: React.FC<{
           cols={avatarCols}
           rows={avatarRows}
           words={words}
+          audioEnvelope={audioEnvelope}
           activeSceneIndex={activeIndex}
         />
       ) : null}

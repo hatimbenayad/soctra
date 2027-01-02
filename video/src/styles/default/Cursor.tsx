@@ -1,75 +1,19 @@
 import React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
+import { useCurrentFrame } from "remotion";
+import { BezierCursor } from "../../motion";
 import { DEFAULT_COLORS } from "./theme";
 
-const CLAMP = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
-
 /**
- * Crisp minimalist pointer cursor with optional click ripple ring.
+ * Crisp minimalist pointer cursor backed by shared BezierCursor physics.
  */
 export const PointerCursor: React.FC<{
   x: number;
   y: number;
   clickFrame?: number;
-}> = ({ x, y, clickFrame }) => {
-  const frame = useCurrentFrame();
-  const isClicking = clickFrame !== undefined && frame >= clickFrame && frame <= clickFrame + 16;
-  const pressScale =
-    clickFrame !== undefined && frame >= clickFrame && frame <= clickFrame + 6
-      ? interpolate(frame, [clickFrame, clickFrame + 3, clickFrame + 6], [1, 0.86, 1], CLAMP)
-      : 1;
-
-  const rippleProgress = isClicking
-    ? interpolate(frame, [clickFrame!, clickFrame! + 16], [0, 1], CLAMP)
-    : 0;
-
-  return (
-    <div
-      style={{
-        position: "absolute",
-        left: x,
-        top: y,
-        pointerEvents: "none",
-        zIndex: 50,
-      }}
-    >
-      {isClicking ? (
-        <div
-          style={{
-            position: "absolute",
-            left: -28,
-            top: -28,
-            width: 56,
-            height: 56,
-            borderRadius: "50%",
-            border: `3px solid ${DEFAULT_COLORS.navyBright}`,
-            opacity: 1 - rippleProgress,
-            transform: `scale(${0.4 + rippleProgress * 1.4})`,
-          }}
-        />
-      ) : null}
-
-      <svg
-        width="44"
-        height="48"
-        viewBox="0 0 28 32"
-        fill="none"
-        style={{
-          transform: `scale(${pressScale})`,
-          filter: "drop-shadow(0 6px 12px rgba(15, 23, 42, 0.25))",
-        }}
-      >
-        <path
-          d="M3 2L24 14.5L14.5 17.5L10.5 27.5L3 2Z"
-          fill="#111318"
-          stroke="#FFFFFF"
-          strokeWidth="2.4"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </div>
-  );
-};
+  tiltDeg?: number;
+}> = ({ x, y, clickFrame, tiltDeg = 0 }) => (
+  <BezierCursor x={x} y={y} clickFrame={clickFrame} tiltDeg={tiltDeg} rippleColor={DEFAULT_COLORS.navyBright} />
+);
 
 /**
  * Minimalist editorial pencil icon for live message typing scenes.

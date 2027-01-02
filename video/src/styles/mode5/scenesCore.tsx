@@ -1,6 +1,9 @@
 import React from "react";
 import { Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import type { SceneSpec } from "../../types";
+import { ResolvedAssetIcon } from "../../components/ResolvedAssetIcon";
+import { computeFittedFontSize } from "../../motion";
+import type { ResolvedAssetPayload, SceneSpec } from "../../types";
+import { sampleAudioEnergy } from "../../utils/audioEnvelope";
 import { DeskIcon } from "./icons";
 import { InkCircle, InkDashedArrow, InkStrike, InkUnderline, RedTapeBadge } from "./ink";
 import { DESK_COLORS, deskSpring, loadDeskFonts, paperCardEnter } from "./theme";
@@ -12,17 +15,27 @@ function getMeta(scene: SceneSpec): Record<string, any> {
 }
 
 /** 1. STRIKE & SWAP HERO — Adapts its focal visual to any subject (icon, screenshot, badge_grid, orb, or clean type). */
-export const DeskStrikeSwapScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
+export const DeskStrikeSwapScene: React.FC<{
+  scene: SceneSpec;
+  resolvedAsset?: ResolvedAssetPayload;
+  audioEnvelope?: number[];
+}> = ({ scene, resolvedAsset, audioEnvelope }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const fonts = loadDeskFonts();
   const meta = getMeta(scene);
+  const globalFrame = Math.round(scene.start * fps) + frame;
+  const energy = sampleAudioEnergy(audioEnvelope, globalFrame, 0);
 
   const oldWord = scene.before?.[0] || scene.compareLeft?.[0] || "";
   const newWord = scene.title.toUpperCase();
   const hasStrikeSwap = Boolean(oldWord) && scene.inkMarkup !== "none";
+  const revealOffsetFrame =
+    scene.revealTime !== undefined
+      ? Math.max(4, Math.min(Math.max(8, durationInFrames - 8), Math.round((scene.revealTime - scene.start) * fps)))
+      : null;
   const swapFrame = hasStrikeSwap
-    ? Math.min(Math.round(fps * 1.1), Math.max(12, Math.round(durationInFrames * 0.34)))
+    ? revealOffsetFrame ?? Math.min(Math.round(fps * 1.1), Math.max(12, Math.round(durationInFrames * 0.34)))
     : 0;
   const isSwapped = frame >= swapFrame;
 
@@ -40,14 +53,15 @@ export const DeskStrikeSwapScene: React.FC<{ scene: SceneSpec }> = ({ scene }) =
       ? "screenshot"
       : scene.tiles && scene.tiles.length > 0
         ? "badge_grid"
-        : scene.icon || meta.icon
+        : resolvedAsset || scene.icon || meta.icon
           ? "icon"
           : statBadge
             ? "none"
             : "icon");
 
-  const iconName = (meta.icon as string | undefined) ?? scene.icon ?? "sparkles";
-  const orbPulse = 1 + Math.sin(frame / 10) * 0.035;
+  const iconName = (meta.icon as string | undefined) ?? resolvedAsset?.lucideIcon ?? scene.icon ?? "sparkles";
+  const orbPulse = 1 + Math.sin(frame / 10) * 0.03 + energy * 0.065;
+  const newWordSize = computeFittedFontSize(newWord, 820, fonts.sans, "900", 54, 114);
   const ink = scene.inkMarkup ?? "auto";
 
   return (
@@ -106,7 +120,7 @@ export const DeskStrikeSwapScene: React.FC<{ scene: SceneSpec }> = ({ scene }) =
             <div
               style={{
                 fontFamily: fonts.sans,
-                fontSize: newWord.length > 14 ? 76 : newWord.length > 9 ? 94 : 114,
+                fontSize: newWordSize,
                 fontWeight: 900,
                 letterSpacing: "-0.04em",
                 color: DESK_COLORS.ink,
@@ -232,7 +246,19 @@ export const DeskStrikeSwapScene: React.FC<{ scene: SceneSpec }> = ({ scene }) =
               transform: `translateY(${visualEnter.y}px) rotate(${visualEnter.rotate}deg)`,
             }}
           >
-            <DeskIcon name={iconName} size={92} color={DESK_COLORS.crimson} strokeWidth={2.1} />
+            {resolvedAsset?.svg ? (
+              <ResolvedAssetIcon
+                asset={resolvedAsset}
+                size={104}
+                color={DESK_COLORS.crimson}
+                accentColor={DESK_COLORS.ink}
+                animation={scene.illustrationAnimation}
+                delayFrames={swapFrame + 4}
+                energy={energy}
+              />
+            ) : (
+              <DeskIcon name={iconName} size={92} color={DESK_COLORS.crimson} strokeWidth={2.1} />
+            )}
             {meta.icon_label ? (
               <span
                 style={{
@@ -297,7 +323,10 @@ export const DeskStrikeSwapScene: React.FC<{ scene: SceneSpec }> = ({ scene }) =
 };
 
 /** 2. REPO / DOC / PACKAGE CUTOUT CARD — Clean structured sheet with selectable ink highlight. */
-export const DeskRepoCardScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
+export const DeskRepoCardScene: React.FC<{ scene: SceneSpec; resolvedAsset?: ResolvedAssetPayload }> = ({
+  scene,
+  resolvedAsset,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const fonts = loadDeskFonts();
@@ -312,7 +341,7 @@ export const DeskRepoCardScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => 
         ? scene.steps
         : ["core/ — engine modules", "docs/ — specifications", "README.md — quick start"];
   const ink = scene.inkMarkup ?? "auto";
-  const iconName = (meta.icon as string | undefined) ?? scene.icon ?? "git";
+  const iconName = (meta.icon as string | undefined) ?? resolvedAsset?.lucideIcon ?? scene.icon ?? "git";
 
   return (
     <div style={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", gap: 28 }}>
@@ -337,7 +366,18 @@ export const DeskRepoCardScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => 
           }}
         >
           <div style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 14 }}>
-            <DeskIcon name={iconName} size={34} color={DESK_COLORS.ink} />
+            {resolvedAsset?.svg ? (
+              <ResolvedAssetIcon
+                asset={resolvedAsset}
+                size={36}
+                color={DESK_COLORS.ink}
+                accentColor={DESK_COLORS.crimson}
+                animation={scene.illustrationAnimation}
+                delayFrames={4}
+              />
+            ) : (
+              <DeskIcon name={iconName} size={34} color={DESK_COLORS.ink} />
+            )}
             <span
               style={{
                 fontFamily: fonts.sans,

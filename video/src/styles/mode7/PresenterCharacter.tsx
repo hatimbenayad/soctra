@@ -1,6 +1,8 @@
 import React from "react";
 import { Img, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import type { AvatarPose, WordTiming } from "../../types";
+import { sampleAudioEnergy } from "../../utils/audioEnvelope";
+import { pickVisemeIndex } from "../../utils/viseme";
 import { CREATOR_CLAMP, creatorSpring, MODE7_LAYOUT, resolveMediaSrc } from "./theme";
 
 const BODY_POSES = new Set<AvatarPose>(["neutral", "pointing_both", "shrug", "crossed_arms"]);
@@ -23,32 +25,6 @@ const EMOTION_INDEX: Record<string, number> = {
   pointing_one: 4,
   smirk: 5,
 };
-
-/**
- * Map a spoken word and normalized progress within that word to a 5x4 viseme cell (0..19).
- * Mirrors the studio lip-sync grid used by prepare_avatar_sheet (5 cols x 4 rows).
- */
-function pickVisemeIndex(word: string, progress: number, totalCells: number): number {
-  if (totalCells <= 1) return 0;
-  const clean = word.toLowerCase().replace(/[^a-z]/g, "");
-  if (!clean) return 18 % totalCells;
-  const charIdx = Math.min(clean.length - 1, Math.floor(progress * clean.length));
-  const ch = clean[charIdx];
-  const pair = clean.slice(charIdx, charIdx + 2);
-
-  let cell = 2;
-  if (pair === "oo" || pair === "ou" || ch === "w" || ch === "u") cell = 9;
-  else if (pair === "th" || ch === "l" || ch === "r") cell = 7;
-  else if (pair === "ee" || pair === "ch" || pair === "sh" || ch === "i" || ch === "y") cell = 6;
-  else if (ch === "f" || ch === "v") cell = 8;
-  else if (ch === "o") cell = 4;
-  else if (ch === "m" || ch === "b" || ch === "p") cell = 0;
-  else if (ch === "a") cell = charIdx % 2 === 0 ? 3 : 11;
-  else if (ch === "e") cell = charIdx % 2 === 0 ? 2 : 12;
-  else if ("sztcdn".includes(ch)) cell = 1;
-  else cell = 10;
-  return cell % totalCells;
-}
 
 const SpriteCell: React.FC<{
   src: string;
@@ -98,6 +74,7 @@ export interface PresenterCharacterProps {
   emotionsCols?: number;
   emotionsRows?: number;
   words?: WordTiming[];
+  audioEnvelope?: number[];
   poseStartFrame?: number;
 }
 
@@ -114,11 +91,13 @@ export const PresenterCharacter: React.FC<PresenterCharacterProps> = ({
   emotionsCols = 3,
   emotionsRows = 2,
   words = [],
+  audioEnvelope,
   poseStartFrame = 0,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const now = frame / fps;
+  const energy = sampleAudioEnergy(audioEnvelope, frame, 0);
 
   const headSrc = resolveMediaSrc(presenterImage);
   const bodiesSrc = resolveMediaSrc(bodiesImage);
@@ -126,7 +105,7 @@ export const PresenterCharacter: React.FC<PresenterCharacterProps> = ({
 
   if (pose === "hidden" || (!headSrc && !bodiesSrc && !emotionsSrc)) return null;
 
-  // Find active spoken word for lip-sync + speaking energy
+  // Find active spoken word for multilingual + audio-energy lip-sync + speaking energy
   let activeWord: WordTiming | null = null;
   for (const w of words) {
     if (now >= w.start - 0.03 && now <= w.end + 0.04) {
@@ -138,13 +117,13 @@ export const PresenterCharacter: React.FC<PresenterCharacterProps> = ({
   const wordProgress = activeWord ? Math.min(0.999, Math.max(0, (now - activeWord.start) / wordDur)) : 0;
   const headTotal = Math.max(1, Math.round(presenterCols) * Math.round(presenterRows));
   const viseme = activeWord
-    ? pickVisemeIndex(activeWord.word, wordProgress, headTotal)
+    ? pickVisemeIndex(activeWord.word, wordProgress, headTotal, audioEnvelope ? energy : undefined)
     : headTotal >= 19
       ? (Math.floor(frame / (fps * 2.2)) % 2 === 0 ? 18 : 14)
       : 0;
 
   const speakingEnergy = activeWord ? (activeWord.is_keyword ? 0.035 : 0.018) : 0;
-  const talkBounce = 1 + Math.sin(wordProgress * Math.PI) * speakingEnergy;
+  const talkBounce = 1 + Math.sin(wordProgress * Math.PI) * speakingEnergy + energy * 0.025;
   const breathBob = Math.sin(frame / (fps * 1.05)) * 4.0;
   // Smooth periodic eyelid micro-pulse (blink)
   const blinkPeriod = Math.round(fps * 2.7);

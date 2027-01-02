@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from soctra.assets import resolve_scene_illustrations
+from soctra.audio_envelope import compute_audio_envelope, resolve_scene_payload_anchors
 from soctra.avatar import load_avatar_meta
 from soctra.captions import classify_caption_keywords
 from soctra.config import load_config
@@ -61,6 +62,8 @@ VALID_SCENE_TYPES = frozenset(
         "default_cta_tiles",
         # Mode 8 (Voice Studio) caption scene
         "voice_studio_caption",
+        # Composable generative motion scene (atomic primitives + declarative motion tracks)
+        "custom_motion",
     }
 )
 MIN_DIAGRAM_STEPS = 2
@@ -127,6 +130,12 @@ class SceneSpec:
     insert_lines: list[dict[str, Any]] = field(default_factory=list)
     code_annotations: list[dict[str, Any]] = field(default_factory=list)
     part_badge: str | None = None
+    layers: list[dict[str, Any]] = field(default_factory=list)
+    depth_map_path: str | Path | None = None
+    camera_focus: dict[str, Any] | None = None
+    motion_tracks: list[dict[str, Any]] = field(default_factory=list)
+    trigger_word: str | None = None
+    custom_id: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
@@ -237,6 +246,18 @@ class SceneSpec:
             payload["codeAnnotations"] = self.code_annotations
         if self.part_badge is not None:
             payload["partBadge"] = self.part_badge
+        if self.layers:
+            payload["layers"] = [dict(layer) for layer in self.layers]
+        if self.depth_map_path is not None:
+            payload["depthMapPath"] = str(self.depth_map_path)
+        if self.camera_focus is not None:
+            payload["cameraFocus"] = dict(self.camera_focus)
+        if self.motion_tracks:
+            payload["motionTracks"] = [dict(tr) for tr in self.motion_tracks]
+        if self.trigger_word is not None:
+            payload["triggerWord"] = self.trigger_word
+        if self.custom_id is not None:
+            payload["customId"] = self.custom_id
         return payload
 
 
@@ -434,7 +455,12 @@ def render_video(
 
         serialized_scenes: list[dict[str, Any]] = []
         for idx, s in enumerate(scenes):
-            payload = s.to_dict()
+            payload = resolve_scene_payload_anchors(
+                s.to_dict(),
+                word_objs,
+                scene_start=s.start,
+                scene_end=s.end,
+            )
             if s.image_path is not None:
                 raw_img = str(s.image_path)
                 if raw_img.startswith(("http://", "https://", "data:")):
@@ -448,6 +474,35 @@ def render_video(
                     shutil.copy2(src_img, staged_img_path)
                     staged_scene_images.append(staged_img_path)
                     payload["imagePath"] = staged_img_name
+            if s.depth_map_path is not None:
+                raw_depth = str(s.depth_map_path)
+                if raw_depth.startswith(("http://", "https://", "data:")):
+                    payload["depthMapPath"] = raw_depth
+                else:
+                    src_depth = Path(raw_depth)
+                    if not src_depth.is_file():
+                        raise SoctraError(f"Scene {idx + 1} depth map file not found: {src_depth}")
+                    staged_depth_name = f"staged_depth_{run_id}_{idx}{src_depth.suffix}"
+                    staged_depth_path = public_dir / staged_depth_name
+                    shutil.copy2(src_depth, staged_depth_path)
+                    staged_scene_images.append(staged_depth_path)
+                    payload["depthMapPath"] = staged_depth_name
+            if s.layers:
+                staged_layers: list[dict[str, Any]] = []
+                for l_idx, layer in enumerate(s.layers):
+                    layer_copy = dict(layer)
+                    raw_lp = layer_copy.get("path")
+                    if raw_lp and not str(raw_lp).startswith(("http://", "https://", "data:")):
+                        src_layer = Path(str(raw_lp))
+                        if not src_layer.is_file():
+                            raise SoctraError(f"Scene {idx + 1} layer {l_idx + 1} file not found: {src_layer}")
+                        staged_layer_name = f"staged_layer_{run_id}_{idx}_{l_idx}{src_layer.suffix}"
+                        staged_layer_path = public_dir / staged_layer_name
+                        shutil.copy2(src_layer, staged_layer_path)
+                        staged_scene_images.append(staged_layer_path)
+                        layer_copy["path"] = staged_layer_name
+                    staged_layers.append(layer_copy)
+                payload["layers"] = staged_layers
             if s.media_path is not None:
                 raw_media = str(s.media_path)
                 if raw_media.startswith(("http://", "https://", "data:")):
@@ -463,6 +518,13 @@ def render_video(
                     payload["mediaPath"] = staged_media_name
             serialized_scenes.append(payload)
 
+        effective_fps = fps if fps in {30, 60} else 30
+        audio_envelope = compute_audio_envelope(
+            audio_src,
+            fps=effective_fps,
+            total_duration=total_duration,
+        )
+
         props: dict[str, Any] = {
             "title": title,
             "audioFile": staged_audio_name,
@@ -472,6 +534,8 @@ def render_video(
             "words": caption_words,
             "resolvedAssets": resolved_assets,
         }
+        if audio_envelope:
+            props["audioEnvelope"] = audio_envelope
         if fps is not None:
             props["fps"] = fps
         if staged_presenter_name is not None:

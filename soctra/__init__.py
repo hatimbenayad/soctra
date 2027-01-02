@@ -1,10 +1,17 @@
 """Soctra: Local, 100% free social media video link to timestamped transcript."""
 
 from soctra.api import TranscriptQueue, transcribe, transcribe_batch
+from soctra.audio_envelope import compute_audio_envelope, find_word_timestamp
 from soctra.avatar import AvatarAsset, load_avatar_meta, prepare_avatar_sheet
 from soctra.captions import CaptionWord, classify_caption_keywords
 from soctra.config import load_config
-from soctra.image_prep import prepare_scene_image, remove_image_background
+from soctra.image_prep import (
+    LayeredImageAssets,
+    generate_depth_map,
+    prepare_layered_parallax,
+    prepare_scene_image,
+    remove_image_background,
+)
 from soctra.discovery import (
     SUPPORTED_DISCOVERY_SOURCES,
     DiscoveryItem,
@@ -37,8 +44,11 @@ from soctra.models import (
     WordTiming,
 )
 from soctra.motion_check import (
+    MotionAuditReport,
     MotionRuleError,
+    audit_rendered_motion,
     extract_interval_frames,
+    generate_contact_sheet,
     validate_motion_rules,
     verify_rendered_motion,
 )
@@ -138,6 +148,8 @@ __all__ = [
     "IdempotencyLedger",
     "InstagramPublisher",
     "JobStatus",
+    "LayeredImageAssets",
+    "MotionAuditReport",
     "MotionRuleError",
     "NetworkError",
     "NoSpeechError",
@@ -185,15 +197,20 @@ __all__ = [
     "VoiceSegment",
     "WordTiming",
     "analyze_reference_video",
+    "audit_rendered_motion",
     "authorize_tiktok_publish",
     "build_video_from_script",
     "build_video_from_recording",
     "check_page_safety",
     "classify_caption_keywords",
     "collect_reel_observation",
+    "compute_audio_envelope",
     "discover_topics",
     "discovery_items_to_facts",
     "extract_interval_frames",
+    "find_word_timestamp",
+    "generate_contact_sheet",
+    "generate_depth_map",
     "get_publisher",
     "load_avatar_meta",
     "load_config",
@@ -204,6 +221,7 @@ __all__ = [
     "parse_video_md",
     "plan_sound_cues",
     "prepare_avatar_sheet",
+    "prepare_layered_parallax",
     "prepare_tiktok_publish",
     "publish_all",
     "rank_observations",

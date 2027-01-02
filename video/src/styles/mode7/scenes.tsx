@@ -1,6 +1,8 @@
 import React from "react";
 import { Img, interpolate, OffthreadVideo, useCurrentFrame, useVideoConfig } from "remotion";
-import type { SceneSpec, WordTiming } from "../../types";
+import { CUSTOM_SCENE_REGISTRY } from "../../custom/registry";
+import { ComposableMotionScene, computeFittedFontSize } from "../../motion";
+import type { ResolvedAssetPayload, SceneSpec, WordTiming } from "../../types";
 import { CodeBlock } from "./CodeBlock";
 import { BrushPartBadge, StampSlam } from "./SketchAnnotations";
 import { MotionBlurSwipe } from "./Stage";
@@ -191,7 +193,7 @@ const CreatorTitleBumper: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
           style={{
             fontFamily: MODE7_FONTS.serif,
             fontWeight: 700,
-            fontSize: 112,
+            fontSize: computeFittedFontSize(scene.title, 1280, MODE7_FONTS.serif, "700", 68, 114),
             lineHeight: 0.98,
             letterSpacing: "-0.03em",
             color: MODE7_COLORS.ink,
@@ -651,7 +653,59 @@ const CreatorOutroCta: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
 export const CreatorSceneRenderer: React.FC<{
   scene: SceneSpec;
   words: WordTiming[];
-}> = ({ scene, words }) => {
+  resolvedAssets?: Record<string, ResolvedAssetPayload>;
+  audioEnvelope?: number[];
+}> = ({ scene, words, resolvedAssets, audioEnvelope }) => {
+  if (scene.type === "custom_motion") {
+    const CustomComp = scene.customId ? CUSTOM_SCENE_REGISTRY[scene.customId] : undefined;
+    if (CustomComp) {
+      return (
+        <div
+          style={{
+            position: "absolute",
+            top: MODE7_LAYOUT.topBand.top,
+            left: MODE7_LAYOUT.topBand.left,
+            width: MODE7_LAYOUT.topBand.width,
+            height: MODE7_LAYOUT.topBand.height,
+          }}
+        >
+          <CustomComp scene={scene} resolvedAssets={resolvedAssets} audioEnvelope={audioEnvelope} />
+        </div>
+      );
+    }
+    const dark = Boolean(scene.invert);
+    return (
+      <div
+        style={{
+          position: "absolute",
+          top: MODE7_LAYOUT.topBand.top,
+          left: MODE7_LAYOUT.topBand.left,
+          width: MODE7_LAYOUT.topBand.width,
+          height: MODE7_LAYOUT.topBand.height,
+        }}
+      >
+        <ComposableMotionScene
+          scene={scene}
+          resolvedAssets={resolvedAssets}
+          audioEnvelope={audioEnvelope}
+          stageW={MODE7_LAYOUT.topBand.width}
+          stageH={MODE7_LAYOUT.topBand.height}
+          palette={{
+            bg: dark ? MODE7_COLORS.ide : MODE7_COLORS.paper,
+            surface: dark ? MODE7_COLORS.ideSurface : "#FFFFFF",
+            ink: dark ? MODE7_COLORS.white : MODE7_COLORS.ink,
+            muted: dark ? MODE7_COLORS.ideMuted : MODE7_COLORS.inkMuted,
+            accent: MODE7_COLORS.blueBrush,
+            accentInk: "#FFFFFF",
+            border: dark ? MODE7_COLORS.ideBorder : "rgba(15,23,42,0.12)",
+            sansFont: MODE7_FONTS.sans,
+            serifFont: MODE7_FONTS.serifItalic,
+            monoFont: MODE7_FONTS.mono,
+          }}
+        />
+      </div>
+    );
+  }
   switch (scene.type) {
     case "creator_meme_hook":
       return <CreatorMemeHook scene={scene} words={words} />;

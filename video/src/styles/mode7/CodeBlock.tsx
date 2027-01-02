@@ -1,6 +1,7 @@
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import type { CreatorCodeAnnotation, CreatorInsertLine } from "../../types";
+import { EASE_IN_OUT_CUBIC } from "../../motion";
 import { SketchArrowCallout, SketchBox, SketchOval } from "./SketchAnnotations";
 import { CREATOR_CLAMP, MODE7_COLORS, MODE7_FONTS } from "./theme";
 
@@ -130,7 +131,10 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
     maxScroll,
     Math.max(0, padY + focusIdx * lineHeight - visibleH * 0.35),
   );
-  const scrollY = interpolate(frame, [0, Math.min(28, Math.max(1, fps))], [0, desiredScroll], CREATOR_CLAMP);
+  const scrollY = interpolate(frame, [0, Math.min(28, Math.max(1, fps))], [0, desiredScroll], {
+    ...CREATOR_CLAMP,
+    easing: EASE_IN_OUT_CUBIC,
+  });
 
   return (
     <div

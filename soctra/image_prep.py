@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 from collections import deque
+from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Literal
 
@@ -15,6 +16,17 @@ if TYPE_CHECKING:
     from PIL import Image as PILImage
 
 BgRemovalMethod = Literal["auto", "rembg", "floodfill"]
+DepthMethod = Literal["auto", "depth_anything", "heuristic"]
+
+
+@dataclass(frozen=True)
+class LayeredImageAssets:
+    """Local 2.5D parallax asset bundle generated from a single source image."""
+
+    foreground_path: Path
+    background_path: Path
+    depth_map_path: Path
+    method: str
 
 
 def _load_pil_image():
@@ -209,3 +221,151 @@ def prepare_scene_image(
     if not remove_background:
         return src
     return remove_image_background(src, method=method, cache_dir=cache_dir)
+
+
+def _heuristic_depth_map(rgb: np.ndarray, alpha: np.ndarray | None = None) -> np.ndarray:
+    """Fast local depth estimate (0=far, 255=near) combining saliency, center prior, and alpha."""
+    h, w, _ = rgb.shape
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    xn = (xx / max(1.0, float(w - 1))) - 0.5
+    yn = (yy / max(1.0, float(h - 1))) - 0.5
+
+    # Vertical ground-plane gradient (lower pixels read slightly closer) + soft radial center prior.
+    radial = np.clip(1.0 - np.sqrt((xn * 1.45) ** 2 + (yn * 1.25) ** 2), 0.0, 1.0)
+    vertical = np.clip((yy / max(1.0, float(h - 1))) * 0.65 + 0.18, 0.0, 1.0)
+
+    # Local color-contrast saliency relative to border median RGB.
+    border = np.concatenate([rgb[0, :, :], rgb[-1, :, :], rgb[:, 0, :], rgb[:, -1, :]], axis=0)
+    bg_med = np.median(border, axis=0)
+    color_dist = np.linalg.norm(rgb - bg_med[None, None, :], axis=2)
+    max_dist = float(np.percentile(color_dist, 98)) if color_dist.size else 1.0
+    saliency = np.clip(color_dist / max(12.0, max_dist), 0.0, 1.0)
+
+    # Combine smoothly; if alpha foreground mask exists, elevate foreground pixels cleanly.
+    depth = 0.42 * saliency + 0.36 * radial + 0.22 * vertical
+    if alpha is not None and float(np.min(alpha)) < 240.0:
+        fg = np.clip(alpha / 255.0, 0.0, 1.0)
+        depth = 0.25 * vertical + 0.75 * fg
+
+    d_min, d_max = float(depth.min()), float(depth.max())
+    if d_max - d_min > 1e-5:
+        depth = (depth - d_min) / (d_max - d_min)
+    return np.clip(depth * 255.0, 0, 255).astype(np.uint8)
+
+
+def generate_depth_map(
+    input_path: Path | str,
+    output_path: Path | str | None = None,
+    *,
+    method: DepthMethod = "auto",
+    cache_dir: Path | str | None = None,
+) -> Path:
+    """Generate a local grayscale 2.5D depth map PNG (near=white, far=black).
+
+    Uses ``Depth Anything V2`` via ``depth_anything_v2`` or ``transformers`` when installed,
+    and falls back cleanly to a zero-dependency NumPy/Pillow saliency + alpha heuristic so
+    2.5D parallax works offline without extra heavyweight models.
+    """
+    from PIL import ImageFilter
+
+    src = Path(input_path)
+    if not src.is_file():
+        raise SoctraError(f"Scene image file not found: {src}")
+
+    if output_path is not None:
+        dest = Path(output_path)
+    elif cache_dir is not None:
+        digest = _sha256_file(src)
+        dest = Path(cache_dir) / f"{src.stem}_{digest}_depth.png"
+    else:
+        dest = src.with_name(f"{src.stem}_depth.png")
+
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if cache_dir is not None and output_path is None and dest.is_file():
+        return dest
+
+    Image = _load_pil_image()
+    with Image.open(src) as im:
+        im.load()
+        rgba = im.convert("RGBA")
+        arr = np.asarray(rgba, dtype=np.float32)
+        rgb_pil = rgba.convert("RGB")
+
+    # Optional Depth Anything V2 via transformers pipeline (100% local once cached).
+    if method in {"auto", "depth_anything"}:
+        try:
+            from transformers import pipeline  # type: ignore[import-not-found]
+
+            est = pipeline(task="depth-estimation", model="depth-anything/Depth-Anything-V2-Small-hf")
+            pred = est(rgb_pil)["depth"]
+            depth_img = pred.convert("L").resize(rgba.size, Image.Resampling.BILINEAR)
+            depth_img = depth_img.filter(ImageFilter.GaussianBlur(radius=1.5))
+            depth_img.save(dest, format="PNG")
+            return dest
+        except Exception:
+            if method == "depth_anything":
+                raise
+
+    depth_arr = _heuristic_depth_map(arr[:, :, :3], arr[:, :, 3])
+    depth_img = Image.fromarray(depth_arr, mode="L").filter(ImageFilter.GaussianBlur(radius=4.0))
+    depth_img.save(dest, format="PNG")
+    return dest
+
+
+def prepare_layered_parallax(
+    input_path: Path | str,
+    *,
+    cache_dir: Path | str | None = None,
+    bg_method: BgRemovalMethod = "auto",
+    depth_method: DepthMethod = "auto",
+) -> LayeredImageAssets:
+    """Split a static image into foreground cutout, infilled background plate, and depth map."""
+    from PIL import ImageFilter
+
+    src = Path(input_path)
+    if not src.is_file():
+        raise SoctraError(f"Scene image file not found: {src}")
+
+    out_dir = Path(cache_dir) if cache_dir is not None else src.parent
+    out_dir.mkdir(parents=True, exist_ok=True)
+    digest = _sha256_file(src)
+
+    fg_path = remove_image_background(
+        src,
+        output_path=out_dir / f"{src.stem}_{digest}_fg.png",
+        method=bg_method,
+    )
+    depth_path = generate_depth_map(
+        src,
+        output_path=out_dir / f"{src.stem}_{digest}_depth.png",
+        method=depth_method,
+    )
+    bg_path = out_dir / f"{src.stem}_{digest}_bg.png"
+
+    Image = _load_pil_image()
+    with Image.open(src) as im_src, Image.open(fg_path) as im_fg:
+        im_src.load()
+        im_fg.load()
+        src_rgb = np.asarray(im_src.convert("RGB"), dtype=np.float32)
+        fg_alpha = np.asarray(im_fg.convert("RGBA"), dtype=np.float32)[:, :, 3]
+
+    # Simple hole-fill plate: replace foreground region with blurred background median blend
+    # so 3-6% lateral parallax camera travel never exposes harsh background silhouettes.
+    bg_mask = fg_alpha < 40.0
+    if np.any(bg_mask):
+        fill_color = np.median(src_rgb[bg_mask], axis=0)
+    else:
+        fill_color = np.median(src_rgb.reshape(-1, 3), axis=0)
+    fg_weight = np.clip(fg_alpha / 255.0, 0.0, 1.0)[:, :, None]
+    plate = src_rgb * (1.0 - fg_weight * 0.85) + fill_color[None, None, :] * (fg_weight * 0.85)
+    plate_img = Image.fromarray(np.clip(plate, 0, 255).astype(np.uint8), mode="RGB")
+    plate_img = plate_img.filter(ImageFilter.GaussianBlur(radius=14.0))
+    plate_img.save(bg_path, format="PNG")
+
+    resolved_method = "depth_anything" if depth_method == "depth_anything" else "auto_local"
+    return LayeredImageAssets(
+        foreground_path=fg_path,
+        background_path=bg_path,
+        depth_map_path=depth_path,
+        method=resolved_method,
+    )

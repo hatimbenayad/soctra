@@ -11,16 +11,40 @@ import numpy as np
 
 from soctra.models import SoctraError, ToolMissingError
 
-SUPPORTED_AUDIO_EXTENSIONS = frozenset({".mp3", ".wav", ".m4a", ".aac", ".flac"})
+SUPPORTED_AUDIO_EXTENSIONS = frozenset({".mp3", ".wav", ".m4a", ".aac", ".flac", ".mp4"})
 SUPPORTED_BG_IMAGE_EXTENSIONS = frozenset({".png", ".jpg", ".jpeg", ".webp"})
 SUPPORTED_BG_VIDEO_EXTENSIONS = frozenset({".mp4", ".webm", ".mov"})
 
 
 def _safe_name(name: str) -> str:
     base = Path(name or "upload").name
-    # keep simple chars to avoid path surprises
     cleaned = "".join(ch if (ch.isalnum() or ch in " ._-()") else "_" for ch in base).strip(" .")
     return cleaned or "upload"
+
+
+def _has_audio_stream(media_path: Path) -> bool:
+    """Verify via ffprobe that an .mp4 container actually contains an audio stream."""
+    ffprobe = shutil.which("ffprobe")
+    if ffprobe is None:
+        return True  # Defer to ffmpeg decoding later if ffprobe is unavailable.
+    proc = subprocess.run(
+        [
+            ffprobe,
+            "-v",
+            "error",
+            "-select_streams",
+            "a:0",
+            "-show_entries",
+            "stream=codec_type",
+            "-of",
+            "default=noprint_wrappers=1:nokey=1",
+            str(media_path),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return proc.returncode == 0 and "audio" in (proc.stdout or "").lower()
 
 
 def validate_audio_file(path: Path) -> Path:
@@ -33,6 +57,8 @@ def validate_audio_file(path: Path) -> Path:
     if ext not in SUPPORTED_AUDIO_EXTENSIONS:
         allowed = ", ".join(sorted(SUPPORTED_AUDIO_EXTENSIONS))
         raise SoctraError(f"Unsupported audio format '{ext or '(none)'}'. Supported formats: {allowed}.")
+    if ext == ".mp4" and not _has_audio_stream(p):
+        raise SoctraError(f"MP4 file '{p.name}' does not contain an audio stream.")
     return p
 
 

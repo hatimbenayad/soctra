@@ -11,7 +11,12 @@ from soctra.config import load_config
 from soctra.image_prep import prepare_scene_image
 from soctra.loops import LoopBeat, ResearchFact, validate_loops
 from soctra.models import SoctraConfig, SoctraError, VoiceResult, WordTiming
-from soctra.motion_check import extract_interval_frames, verify_rendered_motion
+from soctra.motion_check import (
+    MotionAuditReport,
+    extract_interval_frames,
+    generate_contact_sheet,
+    verify_rendered_motion,
+)
 from soctra.video import SceneSpec, render_video
 from soctra.voice import synthesize_voice
 
@@ -75,6 +80,12 @@ class ScriptScene:
     insert_lines: list[dict[str, Any]] = field(default_factory=list)
     code_annotations: list[dict[str, Any]] = field(default_factory=list)
     part_badge: str | None = None
+    layers: list[dict[str, Any]] = field(default_factory=list)
+    depth_map_path: Path | str | None = None
+    camera_focus: dict[str, Any] | None = None
+    motion_tracks: list[dict[str, Any]] = field(default_factory=list)
+    trigger_word: str | None = None
+    custom_id: str | None = None
 
 
 @dataclass
@@ -86,6 +97,8 @@ class PipelineResult:
     check_frames: list[Path]
     caption: str
     approved: bool = False
+    contact_sheet_path: Path | None = None
+    motion_report: MotionAuditReport | None = None
 
 
 @dataclass
@@ -165,6 +178,8 @@ def _render_and_verify(
     cfg: SoctraConfig,
     on_progress: PipelineCallback | None,
     verify_motion: bool,
+    enforce_motion_rules: bool = True,
+    build_contact_sheet: bool = True,
     illustration_family: str | None,
     allow_mixed_families: bool,
     fps: int | None,
@@ -180,7 +195,7 @@ def _render_and_verify(
         title=title,
         theme_mode=theme_mode,
         config=cfg,
-        enforce_motion_rules=verify_motion,
+        enforce_motion_rules=enforce_motion_rules,
         illustration_family=illustration_family,
         allow_mixed_families=allow_mixed_families,
         fps=fps,
@@ -192,10 +207,22 @@ def _render_and_verify(
     _emit(on_progress, "extracting_frames", 0.85, "Extracting 0.5s check frames and verifying motion")
     check_frames = extract_interval_frames(video_path, out_dir / f"{stem}_frames", interval_sec=0.5)
     if verify_motion:
-        if theme_mode in {"mode5", "desk", "mode6", "visual", "nanobanana", "mode7", "creator"}:
+        if theme_mode in {"default", "mode5", "desk", "mode6", "visual", "nanobanana", "mode7", "creator"}:
             verify_rendered_motion(check_frames, min_mean_abs_diff=0.25)
         else:
             verify_rendered_motion(check_frames)
+
+    sheet_path: Path | None = None
+    if build_contact_sheet and video_path.is_file():
+        try:
+            sheet_path = generate_contact_sheet(
+                video_path,
+                out_dir / f"{stem}_contact_sheet.jpg",
+                scenes=scene_specs,
+                total_duration=voice_result.total_duration,
+            )
+        except Exception:
+            sheet_path = None
 
     result = PipelineResult(
         video_path=video_path,
@@ -203,6 +230,7 @@ def _render_and_verify(
         check_frames=check_frames,
         caption=caption,
         approved=False,
+        contact_sheet_path=sheet_path,
     )
     _emit(on_progress, "awaiting_approval", 1.0, "Ready for human review and approval", result=result)
     return result
@@ -218,6 +246,8 @@ def build_video_from_script(
     config: SoctraConfig | None = None,
     on_progress: PipelineCallback | None = None,
     verify_motion: bool = True,
+    enforce_motion_rules: bool = True,
+    build_contact_sheet: bool = True,
     illustration_family: str | None = None,
     allow_mixed_families: bool = False,
     fps: int | None = None,
@@ -326,6 +356,12 @@ def build_video_from_script(
                 insert_lines=scene.insert_lines,
                 code_annotations=scene.code_annotations,
                 part_badge=scene.part_badge,
+                layers=[dict(layer) for layer in scene.layers],
+                depth_map_path=scene.depth_map_path,
+                camera_focus=dict(scene.camera_focus) if scene.camera_focus is not None else None,
+                motion_tracks=[dict(tr) for tr in scene.motion_tracks],
+                trigger_word=scene.trigger_word,
+                custom_id=scene.custom_id,
             )
         )
 
@@ -340,6 +376,8 @@ def build_video_from_script(
         cfg=cfg,
         on_progress=on_progress,
         verify_motion=verify_motion,
+        enforce_motion_rules=enforce_motion_rules,
+        build_contact_sheet=build_contact_sheet,
         illustration_family=illustration_family,
         allow_mixed_families=allow_mixed_families,
         fps=fps,
@@ -367,6 +405,8 @@ def build_video_from_recording(
     config: SoctraConfig | None = None,
     on_progress: PipelineCallback | None = None,
     verify_motion: bool = True,
+    enforce_motion_rules: bool = True,
+    build_contact_sheet: bool = True,
     illustration_family: str | None = None,
     allow_mixed_families: bool = False,
     fps: int | None = None,
@@ -425,6 +465,8 @@ def build_video_from_recording(
         cfg=cfg,
         on_progress=on_progress,
         verify_motion=verify_motion,
+        enforce_motion_rules=enforce_motion_rules,
+        build_contact_sheet=build_contact_sheet,
         illustration_family=illustration_family,
         allow_mixed_families=allow_mixed_families,
         fps=fps,

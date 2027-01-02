@@ -1,13 +1,12 @@
 import React from "react";
-import { Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { SceneTransitionShell, ThemeFlipIris } from "../../motion";
 import { CAIRO_FONT_FAMILY, hasRtlWords, isRtlText } from "../../utils/rtl";
 import type { ExplainerProps, WordTiming } from "../../types";
 import { HeaderText } from "./HeaderText";
 import { DefaultSceneRenderer } from "./scenes";
 import { TactileStage } from "./Stage";
-import { DEFAULT_COLORS, DEFAULT_FONTS, DEFAULT_LAYOUT, tactileSpring } from "./theme";
-
-const CLAMP = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
+import { DEFAULT_COLORS, DEFAULT_FONTS, DEFAULT_LAYOUT } from "./theme";
 
 const TactileCaptions: React.FC<{ words: WordTiming[]; dark?: boolean }> = ({ words, dark = false }) => {
   const frame = useCurrentFrame();
@@ -151,27 +150,11 @@ const TactileCaptions: React.FC<{ words: WordTiming[]; dark?: boolean }> = ({ wo
   );
 };
 
-const TactileSceneWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-  const enter = tactileSpring(frame, fps, 0, 190, 24);
-  const exitStart = Math.max(8, durationInFrames - 6);
-  const exitOpacity = interpolate(frame, [exitStart, durationInFrames], [1, 0], CLAMP);
-  const gentlePush = interpolate(frame, [0, Math.max(1, durationInFrames)], [0.985, 1.035], CLAMP);
-
-  return (
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        opacity: interpolate(enter, [0, 0.3], [0, 1], CLAMP) * exitOpacity,
-        transform: `translateY(${interpolate(enter, [0, 1], [16, 0], CLAMP)}px) scale(${gentlePush})`,
-      }}
-    >
-      {children}
-    </div>
-  );
-};
+const TactileSceneWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <SceneTransitionShell enterFrames={10} exitFrames={7} pushFrom={0.985} pushTo={1.035} maxBlurPx={6}>
+    {children}
+  </SceneTransitionShell>
+);
 
 export const DefaultTactileVideo: React.FC<ExplainerProps> = ({
   audioFile,
@@ -180,6 +163,8 @@ export const DefaultTactileVideo: React.FC<ExplainerProps> = ({
   avatarRows,
   scenes,
   words,
+  resolvedAssets,
+  audioEnvelope,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -192,47 +177,78 @@ export const DefaultTactileVideo: React.FC<ExplainerProps> = ({
     }
   }
   const activeScene = scenes[activeIndex] || scenes[0];
+  const prevScene = activeIndex > 0 ? scenes[activeIndex - 1] : undefined;
   const isDarkFlip = Boolean(activeScene?.invert);
+  const prevIsDark = Boolean(prevScene?.invert);
+  const themeJustFlipped = activeIndex > 0 && isDarkFlip !== prevIsDark;
+  const flipStartFrame = activeScene ? Math.round(activeScene.start * fps) : 0;
 
   return (
-    <TactileStage
-      dark={isDarkFlip}
-      sceneCount={scenes.length}
-      activeIndex={activeIndex}
-      presenterImage={presenterImage}
-      avatarCols={avatarCols}
-      avatarRows={avatarRows}
-      words={words}
-    >
-      {audioFile ? <Audio src={staticFile(audioFile)} /> : null}
+    <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden" }}>
+      {themeJustFlipped ? (
+        <div style={{ position: "absolute", inset: 0 }}>
+          <TactileStage
+            dark={prevIsDark}
+            sceneCount={scenes.length}
+            activeIndex={activeIndex}
+            words={words}
+            audioEnvelope={audioEnvelope}
+          >
+            <div />
+          </TactileStage>
+        </div>
+      ) : null}
 
-      {scenes.map((scene, idx) => {
-        const baseFrom = Math.max(0, Math.round(scene.start * fps));
-        const baseDur = Math.max(1, Math.round((scene.end - scene.start) * fps));
-        const overlap = idx < scenes.length - 1 ? 4 : 0;
-        const dark = Boolean(scene.invert);
-        return (
-          <Sequence key={idx} from={baseFrom} durationInFrames={baseDur + overlap}>
-            <HeaderText line1={scene.title} line2={scene.sublabel} dark={dark} />
-            <div
-              style={{
-                position: "absolute",
-                top: DEFAULT_LAYOUT.stageTop,
-                bottom: DEFAULT_LAYOUT.stageBottom,
-                left: DEFAULT_LAYOUT.left,
-                right: DEFAULT_LAYOUT.right,
-                zIndex: 10,
-              }}
-            >
-              <TactileSceneWrapper>
-                <DefaultSceneRenderer scene={scene} />
-              </TactileSceneWrapper>
-            </div>
-          </Sequence>
-        );
-      })}
+      <ThemeFlipIris activeFlip={themeJustFlipped} startFrame={flipStartFrame} durationFrames={14}>
+        <TactileStage
+          dark={isDarkFlip}
+          sceneCount={scenes.length}
+          activeIndex={activeIndex}
+          presenterImage={presenterImage}
+          avatarCols={avatarCols}
+          avatarRows={avatarRows}
+          words={words}
+          audioEnvelope={audioEnvelope}
+        >
+          {audioFile ? <Audio src={staticFile(audioFile)} /> : null}
 
-      <TactileCaptions words={words} dark={isDarkFlip} />
-    </TactileStage>
+          {scenes.map((scene, idx) => {
+            const baseFrom = Math.max(0, Math.round(scene.start * fps));
+            const baseDur = Math.max(1, Math.round((scene.end - scene.start) * fps));
+            const overlap = idx < scenes.length - 1 ? 5 : 0;
+            const dark = Boolean(scene.invert);
+            const revealFrame =
+              scene.revealTime !== undefined
+                ? Math.max(0, Math.round((scene.revealTime - scene.start) * fps))
+                : undefined;
+            return (
+              <Sequence key={idx} from={baseFrom} durationInFrames={baseDur + overlap}>
+                <HeaderText line1={scene.title} line2={scene.sublabel} dark={dark} revealFrame={revealFrame} />
+                <div
+                  style={{
+                    position: "absolute",
+                    top: DEFAULT_LAYOUT.stageTop,
+                    bottom: DEFAULT_LAYOUT.stageBottom,
+                    left: DEFAULT_LAYOUT.left,
+                    right: DEFAULT_LAYOUT.right,
+                    zIndex: 10,
+                  }}
+                >
+                  <TactileSceneWrapper>
+                    <DefaultSceneRenderer
+                      scene={scene}
+                      resolvedAssets={resolvedAssets}
+                      audioEnvelope={audioEnvelope}
+                    />
+                  </TactileSceneWrapper>
+                </div>
+              </Sequence>
+            );
+          })}
+
+          <TactileCaptions words={words} dark={isDarkFlip} />
+        </TactileStage>
+      </ThemeFlipIris>
+    </div>
   );
 };

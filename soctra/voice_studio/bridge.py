@@ -316,6 +316,9 @@ def _align_scene_specs_to_voice(scenes: Sequence[SceneSpec], total_duration: flo
                 highlight_lines=list(scene.highlight_lines),
                 insert_lines=[dict(x) for x in scene.insert_lines],
                 code_annotations=[dict(x) for x in scene.code_annotations],
+                layers=[dict(x) for x in scene.layers],
+                camera_focus=dict(scene.camera_focus) if scene.camera_focus is not None else None,
+                motion_tracks=[dict(x) for x in scene.motion_tracks],
             )
         )
         cursor = aligned[-1].end
@@ -594,6 +597,12 @@ def _align_script_scenes_to_voice(
                 insert_lines=[dict(x) for x in scene.insert_lines],
                 code_annotations=[dict(x) for x in scene.code_annotations],
                 part_badge=scene.part_badge,
+                layers=[dict(x) for x in scene.layers],
+                depth_map_path=scene.depth_map_path,
+                camera_focus=dict(scene.camera_focus) if scene.camera_focus is not None else None,
+                motion_tracks=[dict(x) for x in scene.motion_tracks],
+                trigger_word=scene.trigger_word,
+                custom_id=scene.custom_id,
             )
         )
     if specs:

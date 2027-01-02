@@ -19,11 +19,50 @@ import {
   Zap,
 } from "lucide-react";
 import { Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import type { SceneSpec } from "../../types";
+import { ResolvedAssetIcon } from "../../components/ResolvedAssetIcon";
+import { CUSTOM_SCENE_REGISTRY } from "../../custom/registry";
+import {
+  ComposableMotionScene,
+  EASE_IN_OUT_CUBIC,
+  EASE_OUT_CUBIC,
+  EASE_OUT_EXPO,
+  pressScaleForTarget,
+  sampleCursorWaypoints,
+  SPRING_CARD,
+  SPRING_CHIP,
+  SPRING_HEAVY,
+  SPRING_SLAM,
+  SPRING_SNAPPY,
+  springWithPreset,
+  steppedProgress,
+  typedTextAtFrame,
+} from "../../motion";
+import type { ResolvedAssetPayload, SceneSpec } from "../../types";
 import { PointerCursor, WritingPencil } from "./Cursor";
-import { DEFAULT_COLORS, DEFAULT_FONTS, tactileSpring } from "./theme";
+import { DEFAULT_COLORS, DEFAULT_FONTS } from "./theme";
 
 const CLAMP = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
+
+function renderSceneIcon(
+  scene: SceneSpec,
+  fallbackIcon: string,
+  size: number,
+  color: string,
+  resolvedAsset?: ResolvedAssetPayload,
+) {
+  if (resolvedAsset?.svg) {
+    return (
+      <ResolvedAssetIcon
+        asset={resolvedAsset}
+        size={size}
+        color={color}
+        accentColor={DEFAULT_COLORS.navyOnDark}
+        animation={scene.illustrationAnimation}
+      />
+    );
+  }
+  return renderIcon(resolvedAsset?.lucideIcon || scene.icon || fallbackIcon, size, color);
+}
 
 function renderIcon(name: string | undefined, size = 34, color = "#FFFFFF") {
   const key = (name || "").toLowerCase().trim();
@@ -71,11 +110,17 @@ function renderIcon(name: string | undefined, size = 34, color = "#FFFFFF") {
 /**
  * 1. default_phone_scroll — Scrolling minimal phone feed + orbiting icon badges + focus badge
  */
-const PhoneScrollScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
+const PhoneScrollScene: React.FC<{ scene: SceneSpec; resolvedAsset?: ResolvedAssetPayload }> = ({
+  scene,
+  resolvedAsset,
+}) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
-  const phoneEnter = tactileSpring(frame, fps, 0, 170, 22);
-  const scrollY = interpolate(frame, [6, Math.max(24, durationInFrames)], [0, -320], CLAMP);
+  const phoneEnter = springWithPreset(frame, fps, 0, SPRING_HEAVY);
+  const scrollY = interpolate(frame, [6, Math.max(24, durationInFrames)], [0, -320], {
+    ...CLAMP,
+    easing: EASE_IN_OUT_CUBIC,
+  });
 
   const items = scene.steps?.length
     ? scene.steps
@@ -89,7 +134,7 @@ const PhoneScrollScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
     <div style={{ width: "100%", height: "100%", position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
       {/* Orbiting minimalist monochrome/navy icon badges */}
       {badgeIcons.slice(0, 4).map((ic, idx) => {
-        const pop = tactileSpring(frame, fps, 6 + idx * 7, 190, 20);
+        const pop = springWithPreset(frame, fps, 6 + idx * 5, SPRING_CHIP);
         const isLeft = idx % 2 === 0;
         const row = Math.floor(idx / 2);
         const x = isLeft ? 48 : 736;
@@ -131,26 +176,49 @@ const PhoneScrollScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
           boxShadow: DEFAULT_COLORS.shadowHeavy,
           overflow: "hidden",
           position: "relative",
+          display: "flex",
+          flexDirection: "column",
           transform: `translateY(${interpolate(phoneEnter, [0, 1], [34, 0], CLAMP)}px) scale(${interpolate(phoneEnter, [0, 1], [0.94, 1], CLAMP)})`,
         }}
       >
-        {/* Top notch pill */}
+        {/* Fixed status bar header so scrolled cards clip cleanly below the notch pill */}
         <div
           style={{
-            position: "absolute",
-            top: 16,
-            left: "50%",
-            transform: "translateX(-50%)",
-            width: 118,
-            height: 24,
-            borderRadius: 99,
-            backgroundColor: "#111318",
+            height: 56,
+            flexShrink: 0,
+            backgroundColor: "#FFFFFF",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            position: "relative",
             zIndex: 10,
           }}
-        />
+        >
+          <div
+            style={{
+              width: 118,
+              height: 24,
+              borderRadius: 99,
+              backgroundColor: "#111318",
+            }}
+          />
+        </div>
 
-        {/* Scrolling feed cards inside phone */}
-        <div style={{ padding: "64px 24px 24px", transform: `translateY(${scrollY}px)` }}>
+        {/* Clipped scrolling feed viewport below the notch */}
+        <div style={{ flex: 1, overflow: "hidden", position: "relative" }}>
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              height: 20,
+              background: "linear-gradient(to bottom, #FFFFFF 0%, rgba(255,255,255,0) 100%)",
+              zIndex: 5,
+              pointerEvents: "none",
+            }}
+          />
+          <div style={{ padding: "12px 24px 24px", transform: `translateY(${scrollY}px)` }}>
           {[...items, ...items].slice(0, 6).map((label, idx) => {
             const isNavy = idx % 2 === 1;
             return (
@@ -207,6 +275,7 @@ const PhoneScrollScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
               </div>
             );
           })}
+          </div>
         </div>
       </div>
 
@@ -225,11 +294,11 @@ const PhoneScrollScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          transform: `rotate(${interpolate(phoneEnter, [0, 1], [-12, -5], CLAMP)}deg) scale(${tactileSpring(frame, fps, 10, 190, 22)})`,
+          transform: `rotate(${interpolate(phoneEnter, [0, 1], [-12, -5], CLAMP)}deg) scale(${springWithPreset(frame, fps, 10, SPRING_CHIP)})`,
           zIndex: 20,
         }}
       >
-        {renderIcon(scene.icon || "sparkles", 52, "#FFFFFF")}
+        {renderSceneIcon(scene, "sparkles", 52, "#FFFFFF", resolvedAsset)}
       </div>
     </div>
   );
@@ -238,10 +307,13 @@ const PhoneScrollScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
 /**
  * 2. default_window_click — Minimal macOS window + segmented tab toggle + animated cursor click + link pill
  */
-const WindowClickScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
+const WindowClickScene: React.FC<{ scene: SceneSpec; resolvedAsset?: ResolvedAssetPayload }> = ({
+  scene,
+  resolvedAsset,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const winEnter = tactileSpring(frame, fps, 0, 180, 24);
+  const winEnter = springWithPreset(frame, fps, 0, SPRING_CARD);
 
   const tabA = scene.before?.[0] || "Chat";
   const tabB = scene.after?.[0] || "Code";
@@ -253,20 +325,17 @@ const WindowClickScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
   const tabBActive = frame >= clickTabFrame;
   const linkVisible = frame >= pasteFrame;
 
-  const cursorX = interpolate(
+  const cursor = sampleCursorWaypoints(
+    [
+      { x: 680, y: 520, frame: 4 },
+      { x: 540, y: 255, frame: clickTabFrame, click: true },
+      { x: 540, y: 255, frame: clickTabFrame + 6 },
+      { x: 620, y: 495, frame: pasteFrame },
+    ],
     frame,
-    [4, clickTabFrame - 2, clickTabFrame + 6, pasteFrame - 2],
-    [680, 540, 540, 620],
-    CLAMP,
   );
-  const cursorY = interpolate(
-    frame,
-    [4, clickTabFrame - 2, clickTabFrame + 6, pasteFrame - 2],
-    [520, 255, 255, 495],
-    CLAMP,
-  );
-
-  const linkPop = tactileSpring(frame, fps, pasteFrame, 210, 22);
+  const linkPop = springWithPreset(frame, fps, pasteFrame, SPRING_SNAPPY);
+  const tabPressScale = pressScaleForTarget(frame, clickTabFrame);
 
   return (
     <div style={{ width: "100%", height: "100%", position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -336,6 +405,7 @@ const WindowClickScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
                     fontSize: 28,
                     fontWeight: 700,
                     color: active ? (i === 1 ? DEFAULT_COLORS.navy : DEFAULT_COLORS.inkLight) : DEFAULT_COLORS.mutedLight,
+                    transform: i === 1 ? `scale(${tabPressScale})` : undefined,
                   }}
                 >
                   {tab}
@@ -364,7 +434,7 @@ const WindowClickScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
                 justifyContent: "center",
               }}
             >
-              {renderIcon(scene.icon || "terminal", 24, "#FFFFFF")}
+              {renderSceneIcon(scene, "terminal", 24, "#FFFFFF", resolvedAsset)}
             </div>
             <span
               style={{
@@ -420,7 +490,7 @@ const WindowClickScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
         </div>
       </div>
 
-      <PointerCursor x={cursorX} y={cursorY} clickFrame={clickTabFrame} />
+      <PointerCursor x={cursor.x} y={cursor.y} tiltDeg={cursor.tiltDeg} clickFrame={cursor.activeClickFrame} />
     </div>
   );
 };
@@ -428,17 +498,26 @@ const WindowClickScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
 /**
  * 3. default_cartridge — Tactile hardware cartridge dropping into dark reader dock + live progress bar
  */
-const CartridgeScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
+const CartridgeScene: React.FC<{ scene: SceneSpec; resolvedAsset?: ResolvedAssetPayload }> = ({
+  scene,
+  resolvedAsset,
+}) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
 
-  const cardDrop = tactileSpring(frame, fps, 0, 160, 22);
-  const insertFrame = Math.round(fps * 1.1);
-  const insertY = interpolate(frame, [insertFrame, insertFrame + 16], [0, 140], CLAMP);
-  const pct = Math.round(
-    interpolate(frame, [insertFrame + 8, Math.max(insertFrame + 24, durationInFrames - 8)], [0, 100], CLAMP),
-  );
-  const badgePop = tactileSpring(frame, fps, 14, 210, 20);
+  const cardDrop = springWithPreset(frame, fps, 0, SPRING_HEAVY);
+  const insertFrame = Math.round(fps * 1.0);
+  const insertSpring = springWithPreset(frame, fps, insertFrame, SPRING_HEAVY);
+  const insertY = interpolate(insertSpring, [0, 1], [0, 140], CLAMP);
+  // Subtle dock recoil when cartridge seats into the slot.
+  const seatFrame = insertFrame + 7;
+  const dockRecoil =
+    frame >= seatFrame && frame <= seatFrame + 14
+      ? interpolate(frame, [seatFrame, seatFrame + 3, seatFrame + 14], [0, 10, 0], { ...CLAMP, easing: EASE_OUT_CUBIC })
+      : 0;
+  const rawPct = interpolate(frame, [insertFrame + 6, Math.max(insertFrame + 22, durationInFrames - 8)], [0, 1], CLAMP);
+  const pct = Math.round(steppedProgress(rawPct) * 100);
+  const badgePop = springWithPreset(frame, fps, 14, SPRING_CHIP);
 
   const moduleName = scene.body?.[0] || scene.title;
   const moduleTag = scene.badge || "LOCAL MODULE";
@@ -493,7 +572,7 @@ const CartridgeScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
               justifyContent: "center",
             }}
           >
-            {renderIcon(scene.icon || "cpu", 36, DEFAULT_COLORS.navy)}
+            {renderSceneIcon(scene, "cpu", 36, DEFAULT_COLORS.navy, resolvedAsset)}
           </div>
           <div style={{ fontFamily: DEFAULT_FONTS.sans, fontSize: 30, fontWeight: 800, color: DEFAULT_COLORS.inkLight }}>
             {moduleName}
@@ -547,6 +626,7 @@ const CartridgeScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
           display: "flex",
           alignItems: "center",
           gap: 32,
+          transform: `translateY(${dockRecoil.toFixed(1)}px)`,
           zIndex: 15,
         }}
       >
@@ -598,16 +678,18 @@ const CartridgeScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
 /**
  * 4. default_command_palette — Chat input typing `/command` + crisp autocomplete card
  */
-const CommandPaletteScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
+const CommandPaletteScene: React.FC<{ scene: SceneSpec; resolvedAsset?: ResolvedAssetPayload }> = ({
+  scene,
+  resolvedAsset,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
   const cmd = scene.command || "/soctra";
   const desc = scene.body?.[0] || "Run local 9:16 video pipeline";
-  const winEnter = tactileSpring(frame, fps, 0, 180, 24);
-  const typedLen = Math.min(cmd.length, Math.max(0, Math.floor((frame - 10) / 2)));
-  const typed = cmd.slice(0, typedLen);
-  const cardPop = tactileSpring(frame, fps, 16, 195, 22);
+  const winEnter = springWithPreset(frame, fps, 0, SPRING_CARD);
+  const typed = typedTextAtFrame(cmd, frame, 8, fps, 17, 13);
+  const cardPop = springWithPreset(frame, fps, 14, SPRING_SNAPPY);
 
   return (
     <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -668,7 +750,7 @@ const CommandPaletteScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
                 flexShrink: 0,
               }}
             >
-              {renderIcon(scene.icon || "terminal", 36, "#FFFFFF")}
+              {renderSceneIcon(scene, "terminal", 36, "#FFFFFF", resolvedAsset)}
             </div>
             <div>
               <div style={{ fontFamily: DEFAULT_FONTS.mono, fontSize: 34, fontWeight: 700, color: DEFAULT_COLORS.inkLight }}>
@@ -709,9 +791,9 @@ const UrlExtractScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const p1 = tactileSpring(frame, fps, 0, 185, 24);
-  const p2 = tactileSpring(frame, fps, 10, 185, 24);
-  const p3 = tactileSpring(frame, fps, 20, 185, 24);
+  const p1 = springWithPreset(frame, fps, 0, SPRING_SNAPPY);
+  const p2 = springWithPreset(frame, fps, 8, SPRING_CARD);
+  const p3 = springWithPreset(frame, fps, 16, SPRING_CARD);
 
   const cmdText = scene.command || "/analyze github.com/hatimbenayad/soctra";
   const siteTitle = scene.body?.[0] || "100% Local AI Video Engine";
@@ -825,17 +907,23 @@ const GridScanScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
     ? scene.body.slice(0, 4)
     : ["faster-whisper CPU", "Kokoro-82M 24kHz", "Wyzowl CC0 SFX", "Remotion 9:16"];
 
-  const scanStart = Math.round(fps * 1.15);
-  const magX = interpolate(frame, [scanStart, scanStart + 28], [160, 680], CLAMP);
-  const magY = interpolate(frame, [scanStart, scanStart + 14, scanStart + 28], [260, 560, 420], CLAMP);
+  const scanStart = Math.round(fps * 1.1);
+  const magX = interpolate(frame, [scanStart, scanStart + 28], [160, 680], {
+    ...CLAMP,
+    easing: EASE_IN_OUT_CUBIC,
+  });
+  const magY = interpolate(frame, [scanStart, scanStart + 14, scanStart + 28], [260, 560, 420], {
+    ...CLAMP,
+    easing: EASE_IN_OUT_CUBIC,
+  });
   const showMag = frame >= scanStart - 4;
 
   return (
     <div style={{ width: "100%", height: "100%", position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
       <div style={{ width: 840, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
         {titles.map((t, idx) => {
-          const cardPop = tactileSpring(frame, fps, 6 + idx * 6, 190, 22);
-          const revealPop = tactileSpring(frame, fps, scanStart + 6 + idx * 5, 200, 22);
+          const cardPop = springWithPreset(frame, fps, 5 + idx * 5, SPRING_CARD);
+          const revealPop = springWithPreset(frame, fps, scanStart + 6 + idx * 5, SPRING_SNAPPY);
           const revealed = frame >= scanStart + 6 + idx * 5;
           return (
             <div
@@ -935,11 +1023,14 @@ const GridScanScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
 /**
  * 7. default_profile_stack — Subject header + 3 stacked elevated callout cards
  */
-const ProfileStackScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
+const ProfileStackScene: React.FC<{ scene: SceneSpec; resolvedAsset?: ResolvedAssetPayload }> = ({
+  scene,
+  resolvedAsset,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const headerEnter = tactileSpring(frame, fps, 0, 180, 24);
+  const headerEnter = springWithPreset(frame, fps, 0, SPRING_SNAPPY);
   const items = scene.callouts?.length
     ? scene.callouts.slice(0, 3)
     : (scene.body?.length ? scene.body : ["Zero monthly subscriptions", "Local Kokoro-82M voiceover", "Draft-first safety gate"]).slice(0, 3).map((d, i) => ({
@@ -976,7 +1067,7 @@ const ProfileStackScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
             boxShadow: DEFAULT_COLORS.shadowSoft,
           }}
         >
-          {renderIcon(scene.icon || "layers", 44, "#FFFFFF")}
+          {renderSceneIcon(scene, "layers", 44, "#FFFFFF", resolvedAsset)}
         </div>
         <div>
           <div style={{ fontFamily: DEFAULT_FONTS.sans, fontSize: 42, fontWeight: 800, color: scene.invert ? "#FFFFFF" : DEFAULT_COLORS.inkLight }}>
@@ -990,7 +1081,7 @@ const ProfileStackScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
 
       {/* 3 stacked callout cards */}
       {items.map((item, idx) => {
-        const pop = tactileSpring(frame, fps, 8 + idx * 10, 185, 22);
+        const pop = springWithPreset(frame, fps, 7 + idx * 8, SPRING_CARD);
         return (
           <div
             key={idx}
@@ -1052,16 +1143,16 @@ const MessageComposeScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
         "Motion QA checks every 0.5 seconds.",
       ];
 
-  const stampFrame = Math.round(fps * 1.8);
-  const stampPop = tactileSpring(frame, fps, stampFrame, 240, 20);
+  const stampFrame = Math.round(fps * 1.9);
+  const stampPop = springWithPreset(frame, fps, stampFrame, SPRING_SLAM);
   const activeIdx = Math.min(lines.length - 1, Math.floor(frame / Math.max(12, Math.round(fps * 0.65))));
 
   return (
     <div style={{ width: "100%", height: "100%", position: "relative", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 22 }}>
       {lines.map((msg, idx) => {
         const startF = idx * Math.round(fps * 0.55);
-        const pop = tactileSpring(frame, fps, startF, 185, 22);
-        const chars = Math.min(msg.length, Math.max(0, Math.floor((frame - startF) * 1.4)));
+        const pop = springWithPreset(frame, fps, startF, SPRING_CARD);
+        const shownMsg = typedTextAtFrame(msg, frame, startF + 3, fps, 32, 31 + idx * 7);
         return (
           <div
             key={idx}
@@ -1098,7 +1189,7 @@ const MessageComposeScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
               0{idx + 1}
             </div>
             <div style={{ fontFamily: DEFAULT_FONTS.sans, fontSize: 30, fontWeight: 700, lineHeight: 1.28, color: DEFAULT_COLORS.inkLight }}>
-              {msg.slice(0, chars)}
+              {shownMsg}
             </div>
           </div>
         );
@@ -1148,9 +1239,18 @@ const CopySendScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
   const isCopied = frame >= copyClickFrame;
   const isSent = frame >= sendClickFrame;
 
-  const cursorX = interpolate(frame, [4, copyClickFrame, copyClickFrame + 8, sendClickFrame], [500, 720, 720, 755], CLAMP);
-  const cursorY = interpolate(frame, [4, copyClickFrame, copyClickFrame + 8, sendClickFrame], [210, 325, 325, 645], CLAMP);
-  const bubblePop = tactileSpring(frame, fps, sendClickFrame, 200, 22);
+  const cursor = sampleCursorWaypoints(
+    [
+      { x: 500, y: 210, frame: 4 },
+      { x: 720, y: 325, frame: copyClickFrame, click: true },
+      { x: 720, y: 325, frame: copyClickFrame + 8 },
+      { x: 755, y: 645, frame: sendClickFrame, click: true },
+    ],
+    frame,
+  );
+  const copyPress = pressScaleForTarget(frame, copyClickFrame);
+  const sendPress = pressScaleForTarget(frame, sendClickFrame);
+  const bubblePop = springWithPreset(frame, fps, sendClickFrame, SPRING_SNAPPY);
 
   return (
     <div style={{ width: "100%", height: "100%", position: "relative", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 30 }}>
@@ -1184,6 +1284,7 @@ const CopySendScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
               display: "inline-flex",
               alignItems: "center",
               gap: 10,
+              transform: `scale(${copyPress})`,
             }}
           >
             {isCopied ? <Check size={24} color="#FFFFFF" strokeWidth={2.8} /> : null}
@@ -1258,6 +1359,7 @@ const CopySendScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
+              transform: `scale(${sendPress})`,
             }}
           >
             <ArrowRight size={26} color="#FFFFFF" />
@@ -1265,7 +1367,7 @@ const CopySendScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
         </div>
       </div>
 
-      <PointerCursor x={cursorX} y={cursorY} clickFrame={frame >= sendClickFrame - 2 ? sendClickFrame : copyClickFrame} />
+      <PointerCursor x={cursor.x} y={cursor.y} tiltDeg={cursor.tiltDeg} clickFrame={cursor.activeClickFrame} />
     </div>
   );
 };
@@ -1284,7 +1386,15 @@ const CtaTilesScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
 
   const clickFrame = Math.round(fps * 0.75);
   const starred = frame >= clickFrame;
-  const cardPop = tactileSpring(frame, fps, 14, 185, 22);
+  const cardPop = springWithPreset(frame, fps, 14, SPRING_CARD);
+  const starPress = pressScaleForTarget(frame, clickFrame);
+  const cursor = sampleCursorWaypoints(
+    [
+      { x: 620, y: 240, frame: 4 },
+      { x: 760, y: 128, frame: clickFrame, click: true },
+    ],
+    frame,
+  );
 
   return (
     <div style={{ width: "100%", height: "100%", position: "relative", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 32 }}>
@@ -1319,6 +1429,7 @@ const CtaTilesScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
             fontFamily: DEFAULT_FONTS.sans,
             fontSize: 26,
             fontWeight: 700,
+            transform: `scale(${starPress})`,
           }}
         >
           {starred ? "Starred ★" : "Star Repo"}
@@ -1328,7 +1439,7 @@ const CtaTilesScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
       {/* Tactile black keyboard letter tiles */}
       <div style={{ display: "flex", gap: 14, justifyContent: "center" }}>
         {keyword.split("").map((ch, idx) => {
-          const p = tactileSpring(frame, fps, 6 + idx * 3, 210, 20);
+          const p = springWithPreset(frame, fps, 6 + idx * 3, SPRING_CHIP);
           return (
             <div
               key={idx}
@@ -1394,11 +1505,7 @@ const CtaTilesScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
         </div>
       </div>
 
-      <PointerCursor
-        x={interpolate(frame, [4, clickFrame], [620, 760], CLAMP)}
-        y={interpolate(frame, [4, clickFrame], [240, 128], CLAMP)}
-        clickFrame={clickFrame}
-      />
+      <PointerCursor x={cursor.x} y={cursor.y} tiltDeg={cursor.tiltDeg} clickFrame={cursor.activeClickFrame} />
     </div>
   );
 };
@@ -1409,9 +1516,11 @@ const CtaTilesScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
 const MinimalStatScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const pop = tactileSpring(frame, fps, 2, 180, 24);
+  const pop = springWithPreset(frame, fps, 2, SPRING_CARD);
   const rawVal = scene.number ?? scene.stats?.[0]?.value ?? 0;
-  const shownVal = Math.round(interpolate(frame, [4, 24], [0, Number(rawVal)], CLAMP));
+  const shownVal = Math.round(
+    interpolate(frame, [4, 26], [0, Number(rawVal)], { ...CLAMP, easing: EASE_OUT_EXPO }),
+  );
   const prefix = scene.prefix ?? scene.stats?.[0]?.prefix ?? "";
   const suffix = scene.suffix ?? scene.stats?.[0]?.suffix ?? "";
   const label = scene.stats?.[0]?.label ?? scene.body?.[0] ?? scene.badge ?? "";
@@ -1445,16 +1554,47 @@ const MinimalStatScene: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
   );
 };
 
-export const DefaultSceneRenderer: React.FC<{ scene: SceneSpec }> = ({ scene }) => {
+export const DefaultSceneRenderer: React.FC<{
+  scene: SceneSpec;
+  resolvedAssets?: Record<string, ResolvedAssetPayload>;
+  audioEnvelope?: number[];
+}> = ({ scene, resolvedAssets, audioEnvelope }) => {
+  const resolvedAsset = scene.illustrationId ? resolvedAssets?.[scene.illustrationId] : undefined;
+  if (scene.type === "custom_motion") {
+    const CustomComp = scene.customId ? CUSTOM_SCENE_REGISTRY[scene.customId] : undefined;
+    if (CustomComp) {
+      return <CustomComp scene={scene} resolvedAssets={resolvedAssets} audioEnvelope={audioEnvelope} />;
+    }
+    const dark = Boolean(scene.invert);
+    return (
+      <ComposableMotionScene
+        scene={scene}
+        resolvedAssets={resolvedAssets}
+        audioEnvelope={audioEnvelope}
+        palette={{
+          bg: dark ? DEFAULT_COLORS.bgDark : DEFAULT_COLORS.bgLight,
+          surface: dark ? DEFAULT_COLORS.surfaceDarkCard : "#FFFFFF",
+          ink: dark ? DEFAULT_COLORS.inkDark : DEFAULT_COLORS.inkLight,
+          muted: dark ? DEFAULT_COLORS.mutedDark : DEFAULT_COLORS.mutedLight,
+          accent: dark ? DEFAULT_COLORS.navyOnDark : DEFAULT_COLORS.navy,
+          accentInk: dark ? "#0E1525" : "#FFFFFF",
+          border: dark ? DEFAULT_COLORS.borderDark : DEFAULT_COLORS.borderLight,
+          sansFont: DEFAULT_FONTS.sans,
+          serifFont: DEFAULT_FONTS.serifItalic,
+          monoFont: DEFAULT_FONTS.mono,
+        }}
+      />
+    );
+  }
   switch (scene.type) {
     case "default_phone_scroll":
-      return <PhoneScrollScene scene={scene} />;
+      return <PhoneScrollScene scene={scene} resolvedAsset={resolvedAsset} />;
     case "default_window_click":
-      return <WindowClickScene scene={scene} />;
+      return <WindowClickScene scene={scene} resolvedAsset={resolvedAsset} />;
     case "default_cartridge":
-      return <CartridgeScene scene={scene} />;
+      return <CartridgeScene scene={scene} resolvedAsset={resolvedAsset} />;
     case "default_command_palette":
-      return <CommandPaletteScene scene={scene} />;
+      return <CommandPaletteScene scene={scene} resolvedAsset={resolvedAsset} />;
     case "default_url_extract":
       return <UrlExtractScene scene={scene} />;
     case "default_grid_scan":
@@ -1462,7 +1602,7 @@ export const DefaultSceneRenderer: React.FC<{ scene: SceneSpec }> = ({ scene }) 
       return <GridScanScene scene={scene} />;
     case "default_profile_stack":
     case "split":
-      return <ProfileStackScene scene={scene} />;
+      return <ProfileStackScene scene={scene} resolvedAsset={resolvedAsset} />;
     case "default_message_compose":
       return <MessageComposeScene scene={scene} />;
     case "default_copy_send":
@@ -1474,6 +1614,6 @@ export const DefaultSceneRenderer: React.FC<{ scene: SceneSpec }> = ({ scene }) 
       return <MinimalStatScene scene={scene} />;
     case "kinetic_text":
     default:
-      return <ProfileStackScene scene={scene} />;
+      return <ProfileStackScene scene={scene} resolvedAsset={resolvedAsset} />;
   }
 };

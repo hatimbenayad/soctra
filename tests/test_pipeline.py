@@ -57,7 +57,7 @@ def test_build_video_from_script_syncs_scenes_and_requires_approval(
     )
     (tmp_path / "f1.jpg").write_bytes(b"1")
     (tmp_path / "f2.jpg").write_bytes(b"2")
-    monkeypatch.setattr("soctra.pipeline.verify_rendered_motion", lambda frames: [5.0])
+    monkeypatch.setattr("soctra.pipeline.verify_rendered_motion", lambda frames, min_mean_abs_diff=0.5: [5.0])
 
     events: list[PipelineStatus] = []
     scenes = [
@@ -158,7 +158,7 @@ def test_script_scene_steps_and_stats_reach_scene_specs(
         "soctra.pipeline.extract_interval_frames",
         lambda vp, fd, interval_sec=0.5: [tmp_path / "a.jpg", tmp_path / "b.jpg"],
     )
-    monkeypatch.setattr("soctra.pipeline.verify_rendered_motion", lambda frames: [5.0])
+    monkeypatch.setattr("soctra.pipeline.verify_rendered_motion", lambda frames, min_mean_abs_diff=0.5: [5.0])
 
     scenes = [
         ScriptScene(type="diagram", title="Flow", narration="Flow.", steps=["A", "B"]),

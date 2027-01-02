@@ -86,6 +86,7 @@ export const MixedWeightHeadline: React.FC<{
   delay?: number;
   align?: "left" | "center";
   accentKeywords?: string[];
+  revealFrame?: number;
   useDisplayFont?: boolean;
 }> = ({
   lines,
@@ -93,12 +94,14 @@ export const MixedWeightHeadline: React.FC<{
   delay = 4,
   align = "left",
   accentKeywords = [],
+  revealFrame,
   useDisplayFont = true,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const fonts = loadStyle2Fonts();
   const kwSet = new Set(accentKeywords.map((k) => k.toLowerCase().replace(/[^a-z0-9]/g, "")).filter(Boolean));
+  const revealActive = revealFrame === undefined || frame >= revealFrame;
 
   return (
     <div
@@ -127,19 +130,27 @@ export const MixedWeightHeadline: React.FC<{
                 opacity: rise.opacity,
               }}
             >
-              {segs.map((seg, sIdx) => (
-                <span
-                  key={sIdx}
-                  style={{
-                    fontWeight: seg.bold ? 700 : 300,
-                    color: seg.bold && kwSet.size > 0 && kwSet.has(seg.text.trim().toLowerCase().replace(/[^a-z0-9]/g, ""))
-                      ? STYLE2.colors.ink
-                      : STYLE2.colors.ink,
-                  }}
-                >
-                  {seg.text}
-                </span>
-              ))}
+              {segs.map((seg, sIdx) => {
+                const normSeg = seg.text.trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+                const matchesKeyword =
+                  kwSet.size > 0 &&
+                  (kwSet.has(normSeg) ||
+                    seg.text
+                      .trim()
+                      .split(/\s+/)
+                      .some((tok) => kwSet.has(tok.toLowerCase().replace(/[^a-z0-9]/g, ""))));
+                return (
+                  <span
+                    key={sIdx}
+                    style={{
+                      fontWeight: seg.bold ? 700 : 300,
+                      color: seg.bold && matchesKeyword && revealActive ? STYLE2.colors.coral : STYLE2.colors.ink,
+                    }}
+                  >
+                    {seg.text}
+                  </span>
+                );
+              })}
             </div>
           </div>
         );

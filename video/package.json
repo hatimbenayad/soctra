@@ -7,14 +7,17 @@
     "render": "remotion render ExplainerVideo out/video.mp4"
   },
   "dependencies": {
-    "@remotion/cli": "^4.0.0",
-    "@remotion/google-fonts": "^4.0.550",
-    "@remotion/layout-utils": "^4.0.550",
-    "@remotion/paths": "^4.0.550",
+    "@remotion/cli": "^4.0.553",
+    "@remotion/google-fonts": "^4.0.553",
+    "@remotion/layout-utils": "^4.0.553",
+    "@remotion/motion-blur": "^4.0.553",
+    "@remotion/noise": "^4.0.553",
+    "@remotion/paths": "^4.0.553",
+    "@remotion/transitions": "^4.0.553",
     "lucide-react": "^1.94.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "remotion": "^4.0.0"
+    "remotion": "^4.0.553"
   },
   "devDependencies": {
     "@iconify-json/ph": "^1.2.2",

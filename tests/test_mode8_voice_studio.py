@@ -208,7 +208,7 @@ class TestModels:
         assert st2.outline_width >= 0 and st2.background_opacity > 0
 
     def test_extensions_constants(self):
-        assert SUPPORTED_AUDIO_EXTENSIONS == frozenset({".mp3", ".wav", ".m4a", ".aac", ".flac"})
+        assert SUPPORTED_AUDIO_EXTENSIONS == frozenset({".mp3", ".wav", ".m4a", ".aac", ".flac", ".mp4"})
         assert ".png" in SUPPORTED_BG_IMAGE_EXTENSIONS and ".webp" in SUPPORTED_BG_IMAGE_EXTENSIONS
         assert ".mp4" in SUPPORTED_BG_VIDEO_EXTENSIONS and ".webm" in SUPPORTED_BG_VIDEO_EXTENSIONS
 

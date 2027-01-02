@@ -7,7 +7,13 @@ import { Style2SceneRenderer } from "./scenes";
 import { getStyle2CaptionPalette, STYLE2 } from "./theme";
 import { EditorialTransition } from "./transitions";
 
-export const Style2Video: React.FC<ExplainerProps> = ({ audioFile, scenes, words }) => {
+export const Style2Video: React.FC<ExplainerProps> = ({
+  audioFile,
+  scenes,
+  words,
+  resolvedAssets,
+  audioEnvelope,
+}) => {
   const { fps } = useVideoConfig();
   const captionPalette = getStyle2CaptionPalette();
 
@@ -29,9 +35,14 @@ export const Style2Video: React.FC<ExplainerProps> = ({ audioFile, scenes, words
           const baseFrom = Math.max(0, Math.round(scene.start * fps));
           const baseDur = Math.max(1, Math.round((scene.end - scene.start) * fps));
           return (
-            <Sequence key={idx} from={baseFrom} durationInFrames={baseDur + 4}>
+            <Sequence key={idx} from={baseFrom} durationInFrames={baseDur + 5}>
               <EditorialTransition>
-                <Style2SceneRenderer scene={scene} index={idx} />
+                <Style2SceneRenderer
+                  scene={scene}
+                  index={idx}
+                  resolvedAssets={resolvedAssets}
+                  audioEnvelope={audioEnvelope}
+                />
               </EditorialTransition>
             </Sequence>
           );
